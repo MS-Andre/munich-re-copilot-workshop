@@ -1,0 +1,16 @@
+Fictional workshop data. The external reports are simulated and do not refer to actual publications.
+
+External signals
+[T01] An industry forum discusses how to trace internal assistants' answers back to individual sources.
+[T02] A research network studies barriers to filing claims online, including confusing forms.
+[T03] An industry conference recommends running joint recovery drills to prepare for cloud outages.
+
+Internal updates
+[N01] Team North is piloting a source log for its internal assistant.
+[N02] Team South is also testing whether citations from its internal assistant can be traced to their sources.
+[N03] The service team is standardizing the fields on a claims form. There is no record of accessibility testing.
+[N04] The next internal technical office hours have been scheduled.
+
+Portfolio (extension)
+[P01] Traceable answers: Show source IDs in every assistant. Currently in pilot.
+[P02] Claims form: Standardize the fields. No accessibility testing planned.

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail · Make Copilot yours</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/fx.css">
+</head>
+<body>
+<nav class="rail" aria-label="Trail progress"><ol class="wrap" id="rail"></ol></nav>
+<main id="main"><div class="wrap" id="page"></div></main>
+
+<script src="assets/content.js"></script>
+<script src="assets/skills-data.js"></script>
+<script src="assets/texts-data.js"></script>
+<script src="assets/facts-data.js"></script>
+<script src="assets/clips-data.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/fx.js"></script>
+<script>
+(function () {
+  ADV.shell({ active: 'trail' });
+  const $ = ADV.$, esc = ADV.esc;
+  const key = ADV.param('t') || ADV.state.trail || 'xls';
+  const T = ADV.trails[key];
+  if (!T) { location.replace('index.html#choose'); return; }
+  const lvl = ADV.param('level');
+  ADV.update((st) => {
+    st.trail = key;
+    if (lvl && ADV.levels[lvl]) st.level = lvl;
+  });
+  const sParam = ADV.param('s');
+  const s = sParam === 'quests' || sParam === 'share' ? sParam : Math.max(0, Math.min(T.steps.length, parseInt(sParam || '0', 10) || 0));
+  const url = (x) => `trail.html?t=${key}&s=${x}`;
+  const isDone = (i) => !!ADV.state.done[`${key}-${i}`];
+  const level = ADV.state.level || null;
+  document.title = `${T.name} · Make Copilot yours`;
+
+  // ---------- progress rail ----------
+  const rail = () => {
+    const items = [['0', 'Base camp', null]].concat(T.steps.map((st, i) => [String(i + 1), st.title, i + 1]), [['quests', 'Side quests', 'q'], ['share', 'Share-out', 'share']]);
+    $('#rail').innerHTML = items.map(([id, label, n]) => {
+      const done = n === 'q' ? T.sideQuests.some((q) => ADV.state.quests[q.id]) : n === 'share' ? !!ADV.state.seen[`${key}-share`] : n ? isDone(n) : false;
+      const opt = false;
+      const cur = String(s) === id;
+      const icon = done ? '✓' : n === 'q' ? '★' : n === 'share' ? '🎤' : n || '⌂';
+      return `<li class="${done ? 'done' : ''} ${opt ? 'opt' : ''}"><a href="${url(id)}" ${cur ? 'aria-current="step"' : ''}><span class="dot" aria-hidden="true">${icon}</span><span>${esc(label)}</span>${done ? '<span class="sr-only">(done)</span>' : ''}</a></li>`;
+    }).join('');
+  };
+  rail();
+
+  // ---------- building blocks ----------
+  const media = (m) => {
+    if (!m) return '';
+    if (Array.isArray(m)) return `<ol class="use-steps">${m.map((x) => `<li>${x.caption}</li>`).join('')}</ol>`;
+    if (m.type === 'compare') return `<figure><div class="device"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="compare" style="--pos:50%"><img src="${m.before}" alt="Before: the slide without the skill"><img class="after" src="${m.after}" alt="After: the same slide with the skill">
+      <span class="tag l">Before</span><span class="tag r">With skill</span><span class="handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div></div><figcaption>${m.caption}</figcaption></figure>`;
+    if (m.type === 'morph') return '<div data-fx="scrub"></div>';
+    if (m.type === 'panel') return '<div data-fx="panel"></div>';
+    if (m.type === 'viz') return `<figure class="viz-fig"><div data-viz="${m.viz}"></div>${m.caption ? `<figcaption>${m.caption}</figcaption>` : ''}</figure>`;
+    return `<p class="small muted">${esc(m.caption)}</p>`;
+  };
+  const nav = (prev, next) => `<div class="next-nav">${prev ? `<a class="btn ghost" href="${prev[0]}">← ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a class="btn red" href="${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
+  const clipsFor = (step, task) => Object.values(ADV.clips || {}).filter((c) => c.trail === key && c.step === step && (c.task || null) === task);
+  const clipBox = (list) => list.map((c) => ADV.clickSteps(c)).join('');
+  const clickGuide = (g) => g ? `<details class="open-how click-guide"><summary>Where to click: ${esc(g.title)}</summary>
+      <ol class="use-steps">${g.steps.map((text) => `<li>${text}</li>`).join('')}</ol>
+      <p class="small muted">Menu labels and available features can vary by organisation.</p></details>` : '';
+  const fileBtn = ([href, label]) => `<a class="file-chip" href="${href}" download><span aria-hidden="true">${/\.xlsx$/.test(href) ? '📗' : /\.pptx$/.test(href) ? '📙' : /\.docx$/.test(href) ? '📘' : '📄'}</span>${esc(label)}<span class="dl" aria-hidden="true">↓</span></a>`;
+  // Text files (transcript, sample emails, notes) can also be read and copied right on the page.
+  const peek = ([href, label]) => { const t = (window.TEXT_FILES || {})[href]; return t ? `<details class="peek"><summary>📖 Show the text: ${esc(label)}</summary><div class="peek-body"><button type="button" class="btn small ghost peek-copy" data-copy="${esc(t)}">Copy all</button><pre>${esc(t)}</pre></div></details>` : ''; };
+  const filesRow = (list) => `<div class="files">${list.map(fileBtn).join('')}</div>${list.map(peek).join('')}`;
+  const variant = ([label, p, x]) => `<p class="v-label">${esc(label)}</p>${x && x.files ? filesRow(x.files) : ''}${x && x.how ? `<p class="how">${x.how}</p>` : ''}${ADV.promptBox(p, x && x.why)}`;
+  // Case cards: each sets a fill-in field (e.g. {call}) and offers its own file pack; a case without a value points to the field.
+  const casesBox = (c) => `<div class="cases">${c.list.map((x) => `<article class="card case"><h3>${esc(x.title)}</h3><p class="muted">${x.what}</p>
+      ${x.zip ? `<p class="small muted">${x.contents}</p><p class="row"><a class="btn small red" href="${x.zip}" download>Download the pack ↓</a>` : '<p class="row">'}
+      ${x.value ? `<button type="button" class="idea fill-opt ${ADV.fieldVal(c.field) === x.value ? 'on' : ''}" data-field-set="${c.field}" data-value="${esc(x.value)}" aria-pressed="${ADV.fieldVal(c.field) === x.value}">Use this case</button>` : `<a class="idea" href="#f-${c.field}">Type it below ↓</a>`}</p></article>`).join('')}</div>`;
+  const switchBox = (w) => `<div class="switch card"><span aria-hidden="true">↗️</span><div><b>${w.title}</b><p>${w.text}</p><a class="btn small red" href="${w.url}" target="_blank" rel="noopener">${w.cta} ↗</a></div></div>`;
+  const trouble = () => `<details class="trouble"><summary>🛠️ Something not working? Troubleshooting</summary>
+      <dl>${ADV.troubleFor(key).map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></details>`;
+  const skillDownloads = (keys) => `<div class="pack-files">${keys.map((k) => { const sk = ADV.skills[k]; return `<div class="pack-file"><span class="pf-ic" aria-hidden="true">${(ADV.gear[k] || ['🎒'])[0]}</span><span><b>${sk.title}</b><code>${k}</code></span>
+      <span class="pf-links">${sk.zip ? `<a href="${sk.zip}" download>ZIP ↓</a>` : ''}${sk.md ? `<a href="${sk.md}" download>SKILL.md ↓</a>` : ''}</span></div>`; }).join('')}</div>`;
+  const uploadBlock = (u) => {
+    const U = ADV.upload[u.app];
+    const ks = u.skills || [u.skill];
+    return `<div class="upload card"><p class="eyebrow">🎒 Add the skill${ks.length > 1 ? 's' : ''}</p>
+      ${skillDownloads(ks)}
+      <p class="small muted">${u.app === 'ppt' ? `PowerPoint takes each ZIP as it is. Keep ${ks.length > 1 ? 'them' : 'it'} zipped${ks.length > 1 ? ' and upload them one by one' : ''}. They’re also in the kit’s <code>skills-upload-as-zip</code> folder.` : 'For the tested Excel route, unzip the template and upload the folder containing SKILL.md to the dedicated OneDrive skills folder.'}</p>
+      ${u.explore ? '<details class="open-how"><summary>Curious? What’s behind <b>Add</b>: four ways to add a skill</summary><p class="small muted">Try the menu and select each option.</p><div data-fx="addmenu"></div></details>' : ''}
+      <ol class="pack-steps">${U.steps.map((x) => `<li><div><p>${x.text}</p></div></li>`).join('')}</ol>
+      <p class="small muted">While it uploads, read the skill: open the SKILL.md you downloaded.</p>
+      <p class="small" style="margin-top:12px"><b>Check:</b> find the skill under Custom skills, select Refresh after an upload, and choose it explicitly from the picker. A chat answer about available skills is not enough to prove it loaded.</p></div>`;
+  };
+  // Progress bar: one dot per step, joined by a line that turns red as steps are done. Replaces the old altitude chart.
+  const trailBar = (n) => {
+    const info = ADV.fx.altitude(key);
+    const dots = T.steps.map((x, i) => {
+      const k = i + 1, d = isDone(k), on = k === n, hero = T.hero === k;
+      return `<li class="${d ? 'done' : ''} ${on ? 'on' : ''} ${hero ? 'showcase' : ''}"><a href="${url(k)}" ${on ? 'aria-current="step"' : ''} title="Step ${k}: ${esc(x.title)}${hero ? ' (showcase)' : ''}${d ? ' (done)' : ''}"><span aria-hidden="true">${d ? '✓' : k}</span><span class="sr-only">Step ${k}: ${esc(x.title)}${d ? ', done' : ''}</span></a></li>`;
+    }).join('');
+    return `<nav class="trailbar" aria-label="Your progress on this trail"><ol>
+        <li class="done tb-base ${n === 0 ? 'on' : ''}"><a href="${url(0)}" title="Base camp" ${n === 0 ? 'aria-current="step"' : ''}><span aria-hidden="true">⌂</span><span class="sr-only">Base camp</span></a></li>${dots}
+        <li class="tb-quest"><a href="${url('quests')}" title="Side quests"><span aria-hidden="true">★</span><span class="sr-only">Side quests</span></a></li></ol>
+      <p class="tb-read" aria-live="polite"><span aria-hidden="true">⛰️</span> <b>${info.alt.toLocaleString('en-GB')} m</b> · ${info.core} of ${info.total} done</p></nav>`;
+  };
+  const refreshBar = () => { const b = document.querySelector('.trailbar'); if (b) b.outerHTML = trailBar(typeof s === 'number' ? s : -1); };
+  const levelNote = () => {
+    if (!T.levels) return '';
+    const rows = Object.entries(T.levels).map(([k, v]) => `<li class="${level === k ? 'mine' : ''}"><b>${ADV.levels[k]}</b>${level === k ? ' <span class="pill red">you</span>' : ''}: ${v}</li>`).join('');
+    return `<ul class="levels">${rows}</ul>`;
+  };
+
+  // ---------- pages ----------
+  const baseCamp = () => {
+    return `<header class="step-head bc-head"><div><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Group 1 · ${T.app}</span><span class="pill">${esc(T.useCase)}</span></div>
+      <h1 class="display">${T.name}</h1><p class="lede">${T.mission}</p></div><div data-fx="duo"></div></header>
+      ${trailBar(0)}
+      <div class="beat"><h3><b>1</b>Before you start</h3><div>
+        <div class="basics">${ADV.basicsFor(key).map(([ic, h, t]) => `<div class="basic"><span aria-hidden="true">${ic}</span><div><b>${h}</b><p>${t}</p></div></div>`).join('')}</div>
+        <p class="row" style="margin-top:18px"><a class="btn red" href="${T.web[1]}" target="_blank" rel="noopener">Open ${T.web[0]} ↗</a></p></div></div>
+      <div class="beat"><h3><b>2</b>Get the files</h3><div>
+        <p>${T.workbook || T.startFile ? 'Download the practice file using the button below. The ZIP contains optional material' : 'Everything for this trail in one download'} (${T.kit.size}): ${T.kit.contents.map((c) => `<code>${c}</code>`).join(', ')}.</p>
+        <p class="row">${T.workbook || T.startFile ? `<a class="btn red" href="${(T.workbook || T.startFile).file}" download>${(T.workbook || T.startFile).name} ↓</a><a class="btn ghost" href="${T.kit.file}" download>Whole kit (ZIP) ↓</a>` : `<a class="btn red" href="${T.kit.file}" download>Get the kit ↓</a>`}<span class="small muted">${ADV.label}.</span></p>
+        <ol class="muted">${T.setup.map((x) => `<li>${x}</li>`).join('')}</ol>
+        ${clipBox(clipsFor(0, null))}
+        ${clickGuide(T.clickGuide)}
+        <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
+      <div class="beat"><h3><b>3</b>The route</h3><div>
+        <p class="muted">Prompts first, skills later. You try each task by hand; when it’s something you’d do again and again, you turn it into a skill${key === 'cos' ? ' or a scheduled prompt' : ''}.</p>
+        <div class="path-line">${T.steps.map((x, i) => `<a class="node ${T.hero === i + 1 ? 'showcase' : ''}" href="${url(i + 1)}"><b>${i + 1}. ${x.title}</b><span>${x.time} min · ${ADV.taskCount(x)} task${ADV.taskCount(x) > 1 ? 's' : ''}${T.hero === i + 1 ? ' · ⭐ showcase' : ''}</span></a>`).join('')}</div>
+        ${levelNote()}
+        <p class="small muted">Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.</p></div></div>
+      ${trouble()}
+      <p class="small muted" style="margin-top:18px"><a href="print.html?t=${key}">Print view or PDF of this trail</a> · <a href="clicks.html#t-${key}">All click-throughs</a> · <a href="library.html#t-${key}">Prompt library</a> · <a href="anatomy.html?next=${key}">What is a skill? (3 min)</a></p>
+      ${nav(['index.html', 'Start'], [url(1), 'Step 1: ' + T.steps[0].title])}`;
+  };
+
+  const taskBits = (x) => [
+    x.open ? `<p class="t-open">Open <b>${esc(x.open)}</b>.</p>` : '',
+    x.switchTo ? switchBox(x.switchTo) : '',
+    x.upload ? uploadBlock(x.upload) : '',
+    x.intro ? `<p>${x.intro}</p>` : '',
+    x.how ? `<div class="how">${x.how}</div>` : '',
+    x.cases ? casesBox(x.cases) : '',
+    x.fields && !x.fieldsAfter ? ADV.fieldsBox(x.fields) : '',
+    x.prompt ? `<p class="muted">Copy this into Copilot:</p>${ADV.promptBox(x.prompt, x.why)}` : '',
+    x.prompt2 ? `<p class="v-label">Then</p>${ADV.promptBox(x.prompt2)}` : '',
+    (x.variants || []).map(variant).join(''),
+    x.fields && x.fieldsAfter ? `<p class="v-label">${esc(x.fieldsAfter)}</p>${ADV.fieldsBox(x.fields)}` : '',
+    x.build ? `<div class="byo-parts build">${x.build.map(([h, t], i) => `<div><span class="num">${i + 1}</span><b>${h}</b><p>${t}</p></div>`).join('')}</div>` : '',
+    x.use ? `<p class="v-label">${esc(x.use.label)}</p><ol class="use-steps">${x.use.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : '',
+    x.more ? variant([x.more.label, x.more.prompt, x.more]) : '',
+    x.ideas ? `<p class="v-label">Make it yours: add one idea at a time</p><div class="ideas">${x.ideas.map((s) => { const [l, q] = Array.isArray(s) ? s : [s, s]; return `<button type="button" class="idea" data-copy="${esc(q)}" title="${esc(q)}">${esc(l)} <span aria-hidden="true">⧉</span></button>`; }).join('')}${x.ideas.some(Array.isArray) ? '<p class="small muted" style="margin:6px 0 0">Each button copies the full prompt: it asks Copilot to update the existing dashboard and show it rendered, not only as code.</p>' : ''}</div>` : '',
+    x.waiting ? `<div class="waiting card"><span aria-hidden="true">⏳</span><div><b>While you wait</b><p>${x.waiting.text}</p>
+      ${x.waiting.ideas ? `<p class="v-label">Ask Copilot in another tab: copy one</p><div class="ideas">${x.waiting.ideas.map(([l, q]) => `<button type="button" class="idea" data-copy="${esc(q)}" title="${esc(q)}">${esc(l)} <span aria-hidden="true">⧉</span></button>`).join('')}</div>` : ''}
+      ${x.waiting.tips ? `<p class="v-label">Or try PowerPoint itself</p><ul class="wait-tips">${x.waiting.tips.map(([h, t]) => `<li><b>${h}</b> ${t}</li>`).join('')}</ul>` : ''}</div></div>` : '',
+    // Backups never show until someone opens them.
+    [].concat(x.alt || []).map((a) => `<details class="alt card fold"><summary class="eyebrow">Plan B · ${esc(a.label)}</summary>${a.switchTo ? switchBox(a.switchTo) : ''}${a.files ? filesRow(a.files) : ''}<p>${a.text}</p>${a.cases ? casesBox(a.cases) : ''}${a.prompt ? ADV.promptBox(a.prompt) : ''}${a.then ? `<p class="v-label">${esc(a.then.label)}</p><p class="muted">${a.then.text}</p>${a.then.prompt ? ADV.promptBox(a.then.prompt) : ''}` : ''}</details>`).join(''),
+    x.skillFiles ? `<p class="v-label">Skill files</p>${skillDownloads(x.skillFiles)}` : '',
+    x.note ? `<div class="note-line"><span aria-hidden="true">👉</span><p>${x.note}</p></div>` : '',
+    media(x.media),
+  ].join('');
+
+  const pollMsg = (k) => `Badge unlocked: <b>${ADV.badges[k].icon} ${esc(ADV.badges[k].title)}</b>. ${ADV.badges[k].what}`;
+  const pollBox = (p) => {
+    const cur = (ADV.state.polls || {})[p.id];
+    return `<div class="beat poll" data-poll="${p.id}"><h3><b>♥</b>Your pick</h3><div><p class="poll-q">${esc(p.q)}</p><p class="small muted" style="margin:0 0 12px">${p.help}</p>
+      <div class="pt-opts">${p.options.map(([k, l]) => `<button type="button" class="pt-btn ${k === cur ? 'on' : ''}" data-poll-pick="${k}" aria-pressed="${k === cur}">${ADV.badges[k].icon} ${esc(l)}</button>`).join('')}</div>
+      <p class="poll-out" aria-live="polite">${cur ? pollMsg(cur) : ''}</p></div></div>`;
+  };
+
+  const stepPage = (n) => {
+    const st = T.steps[n - 1];
+    const letters = 'ABCDEFGH';
+    const files = st.files || [];
+    const wb = T.workbook;
+    const openBits = [
+      wb ? `<details class="get-files"><summary>📥 Need the workbook again? Download it here</summary><div class="gf-body"><div class="files">${fileBtn([wb.file, wb.name])}${files.map(fileBtn).join('')}</div><p class="small muted">The same workbook all session. Already have it open? Just switch to the sheet below.</p></div></details>${files.map(peek).join('')}` : '',
+      !wb && files.length ? `<details class="get-files"><summary>📥 Skipped ahead or missing a file? Get the files for this step</summary><div class="gf-body"><div class="files">${files.map(fileBtn).join('')}</div><p class="small muted">${files.some(([h]) => /\.(txt|md)$/.test(h)) ? 'Already in the kit. Text files also open right here: select <b>Show the text</b>.' : 'Already downloaded with the kit. Upload to OneDrive if you haven’t yet.'}</p></div></details>${files.map(peek).join('')}` : '',
+      T.openHow ? `<details class="open-how"><summary>First time? How to open the workbook in Excel for the web</summary><ol>${T.setup.map((x) => `<li>${x}</li>`).join('')}</ol></details>` : '',
+      st.sheet ? `<p class="sheet-line">📄 Sheet: <b>${esc(st.sheet)}</b></p>` : '',
+      st.open ? `<p style="font-size:19px">Open <b>${esc(st.open)}</b>.</p>` : '',
+      st.intro ? `<p class="intro-line">${st.intro}</p>` : '',
+      clipBox(clipsFor(n, null)),
+      clickGuide(st.clickGuide),
+    ].join('');
+    const pathOf = (x) => x.path || '';
+    const letterOf = (i) => { const p = pathOf(st.tasks[i]); return letters[st.tasks.slice(0, i).filter((y) => !pathOf(y) || !p || pathOf(y) === p).length]; };
+    const active = st.toggle ? (ADV.state.agentPath || st.toggle.options[0][0]) : '';
+    const toggleBox = st.toggle ? `<div class="path-toggle card" role="group" aria-label="Choose your path"><p style="margin:0 0 10px">${st.toggle.question}</p>
+        <div class="pt-opts">${st.toggle.options.map(([k, l]) => `<button type="button" class="pt-btn ${k === active ? 'on' : ''}" data-path-pick="${k}" aria-pressed="${k === active}">${esc(l)}</button>`).join('')}</div>
+        <p class="small muted" style="margin:10px 0 0">${st.toggle.help}</p></div>` : '';
+    const tasks = st.tasks.map((x, i) => `<section class="task ${x.level === 'advanced' ? 'adv' : ''} ${x.extra ? 'extra' : ''}" id="task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><h2 class="task-h"><span class="t-letter">${letterOf(i)}</span>${esc(x.title)}${x.level === 'advanced' ? ' <span class="pill">Advanced</span>' : ''}${x.extra ? ' <span class="pill extra">If you have time</span>' : ''}${x.switchTo ? ` <span class="pill red">↗ ${esc(x.switchTo.pill)}</span>` : ''}</h2>${clipBox(clipsFor(n, 'ABCDEFGH'[i]))}${taskBits(x)}</section>`).join('');
+    const must = st.tasks.map((x, i) => (x.level === 'advanced' || x.extra || (st.toggle && x.path && x.path !== active) ? null : letterOf(i))).filter(Boolean);
+    const roomChip = `<span class="pill room">Group 1</span>`;
+    const nextHref = n < T.steps.length ? url(n + 1) : url('quests');
+    const nextLabel = n < T.steps.length ? `Step ${n + 1}: ${T.steps[n].title}` : 'Side quests';
+    return `<header class="step-head"><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Step ${n} of ${T.steps.length}</span><span class="pill">${st.time} min</span>${must.length && must.length < ADV.taskCount(st) ? `<span class="pill must">Must-do: ${must.join(' + ')}</span>` : `<span class="pill">${ADV.taskCount(st)} task${ADV.taskCount(st) > 1 ? 's' : ''}</span>`}${T.hero === n ? '<span class="pill red">⭐ Showcase step</span>' : ''}${roomChip}</div>
+        <h1 class="display">${st.title}</h1><p class="lede">${st.goal}</p></header>
+      ${trailBar(n)}
+      ${openBits ? `<div class="beat"><h3><b>①</b>Open</h3><div>${openBits}</div></div>` : ''}
+      <div class="beat"><h3><b>${openBits ? '②' : '①'}</b>Ask Copilot</h3><div>
+        <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"` : ''}>${toggleBox}
+        ${st.tasks.length > 1 ? `<nav class="task-nav" aria-label="Tasks in this step">${st.tasks.map((x, i) => `<a href="#task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><b>${letterOf(i)}</b> ${esc(x.title)}</a>`).join('')}</nav>` : ''}
+        ${tasks}</div>
+        ${st.viz ? `<div class="viz-after"><p class="v-label">What just happened</p><figure class="viz-fig"><div data-viz="${st.viz}"></div></figure></div>` : ''}
+        ${st.skills && st.skills.length ? `<div class="uses"><span class="small muted">Look for:</span>${st.skills.map((s) => `<span class="pill red">${ADV.skills[s].kind === 'agent' ? '' : 'Loaded '}${ADV.skills[s].title}</span>`).join('')}</div>` : ''}
+        <p class="wow">${st.wow}</p>
+        ${st.explain ? `<details class="explain card"><summary>${esc(st.explain.q)}</summary><div class="explain-body"><p>${st.explain.lead}</p>${st.explain.viz ? `<div data-viz="${st.explain.viz}"></div>` : ''}
+          <div class="explain-cols">${st.explain.cols.map(([h, items]) => `<div><b>${h}</b><ul>${items.map((s) => `<li>${s}</li>`).join('')}</ul></div>`).join('')}</div>
+          <p>${st.explain.tip}</p></div></details>` : ''}
+      </div></div>
+      ${st.poll ? pollBox(st.poll) : ''}
+      ${st.yours ? `<div class="beat"><h3><b>★</b>Make it yours</h3><div><p>${st.yours.text}</p>${st.yours.prompt ? ADV.promptBox(st.yours.prompt) : ''}</div></div>` : ''}
+      <div class="beat"><h3><b>✓</b>Done?</h3><div>
+        <p class="muted">Tick what you see. When everything is ticked, the step counts as done.</p><ul class="checks tickable">${st.check.map((c, i) => `<li><label><input type="checkbox" data-check="${key}-${n}-${i}" ${ADV.state.checks && ADV.state.checks[`${key}-${n}-${i}`] ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul>
+        <div class="done-row" style="margin-top:22px"><a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a>
+        <button class="linkish done-btn ${isDone(n) ? 'is-done' : ''}" type="button" aria-pressed="${isDone(n)}">${isDone(n) ? 'Undo done' : 'Mark as done and stay here'}</button></div>
+        <p class="small muted" style="margin-top:8px">Not finished? <a href="${nextHref}">Skip ahead without marking it done</a>.</p></div></div>
+      ${trouble()}
+      <div class="next-nav"><a class="btn ghost" href="${n === 1 ? url(0) : url(n - 1)}">← ${n === 1 ? 'Base camp' : `Step ${n - 1}`}</a><a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a></div>`;
+  };
+
+  const byoCard = (q) => {
+    const B = T.byo, done = !!ADV.state.quests[q.id];
+    return `<article class="card byo" style="grid-column:1/-1">
+      <div class="row" style="justify-content:space-between"><span class="pill">${q.time} min · Advanced groups can start here</span>${done ? '<span class="pill red">✓ Completed</span>' : ''}</div>
+      <h2 style="font-size:clamp(30px,4vw,44px);margin-top:12px">${q.title}</h2>
+      <p class="lede" style="margin:0 0 20px">${B.why}</p>
+      <h3>What’s in the skill</h3>
+      <div class="byo-parts">${B.parts.map(([h, t], i) => `<div><span class="num">${i + 1}</span><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+      <p class="small muted">More on the four parts: <a href="anatomy.html?next=${key}">Anatomy of a skill</a>.</p>
+      <h3 style="margin-top:26px">Download the template</h3>
+      <div class="files" style="margin-top:10px">${B.files.map(fileBtn).join('')}</div>
+      <p class="small muted">The second messy register is already in your workbook, on the <b>Register_Q3</b> sheet.</p>
+      <h3 style="margin-top:26px">Step by step</h3>
+      <ol class="byo-steps">${B.steps.map((x) => `<li>${x}</li>`).join('')}</ol>
+      ${ADV.promptBox(B.prompt)}
+      ${uploadBlock({ skill: q.skill, app: key, explore: false })}
+      <details class="alt card fold"><summary class="eyebrow">Plan B · No time to edit a file?</summary><p>Let Copilot write the skill for you. Do steps 4–6 in one conversation, then send:</p>${ADV.promptBox(B.builder)}</details>
+      <h3 style="margin-top:26px">Ideas for your own skill</h3>
+      <div class="grid three">${B.ideas.map(([h, t]) => `<div class="idea-card"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+      <p class="wow" style="margin-top:22px">✅ ${B.success}</p>
+      <button class="btn small ${done ? 'is-done done-btn' : 'ghost'}" type="button" data-quest="${q.id}" aria-pressed="${done}">${done ? '✓ Completed' : 'Mark as completed'}</button></article>`;
+  };
+
+  const quests = () => `<header class="step-head"><p class="eyebrow">For fast finishers</p><h1 class="display" style="font-size:clamp(40px,7vw,84px)">Side quests</h1>
+      <p class="lede">Optional. Pick any, in any order.</p></header>
+      <div class="grid two" style="margin-bottom:30px">${T.sideQuests.map((q) => {
+        if (q.type === 'byo') return byoCard(q);
+        if (q.type === 'link') return `<article class="card glass"><h3>${q.title}</h3><p class="muted">${q.what}</p><a class="btn small red" href="${q.href}">${q.cta}</a></article>`;
+        const done = !!ADV.state.quests[q.id];
+        return `<article class="card"><div class="row" style="justify-content:space-between"><span class="pill">${q.time} min</span>${done ? '<span class="pill red">✓ Completed</span>' : ''}</div>
+          <h3 style="margin-top:12px">${q.title}</h3><p class="muted">${q.what}</p>${ADV.promptBox(q.prompt)}${media(q.media)}
+          <button class="btn small ${done ? 'is-done done-btn' : 'ghost'}" type="button" data-quest="${q.id}" aria-pressed="${done}">${done ? '✓ Completed' : 'Mark as completed'}</button></article>`;
+      }).join('')}
+      ${T.noBonus ? '' : `<article class="card bonus ${level === 'advanced' ? 'mine' : ''}" style="grid-column:1/-1"><p class="eyebrow">Bonus track · any trail · <span class="pill red">Advanced focus</span></p><h3>📓 ${ADV.bonus.title.replace('Bonus: ', '')}</h3>
+        <p class="muted">${ADV.bonus.advanced} ${ADV.bonus.text}</p>
+        <ol class="use-steps">${ADV.bonus.steps.map((x) => `<li>${x}</li>`).join('')}</ol>
+        ${ADV.bonus.prompts.map((x) => ADV.promptBox(x)).join('')}</article>`}</div>
+      ${nav([url(T.steps.length), `Step ${T.steps.length}`], [url('share'), 'Prepare your share-out'])}`;
+
+  const share = () => {
+    const S = ADV.shareOut;
+    const others = Object.keys(ADV.trails).filter((x) => x !== key);
+    return `<header class="step-head"><p class="eyebrow">Last 10 minutes</p><h1 class="display" style="font-size:clamp(40px,7vw,84px)">Prepare your 2-minute share-out</h1>
+      <p class="lede">${S.intro}</p></header>
+      <div class="grid two" style="margin-bottom:26px">${S.parts.map(([h, t], i) => `<article class="card"><p class="eyebrow">${i + 1}</p><h3>${h}</h3><p class="muted">${t}</p></article>`).join('')}
+        <article class="card glass"><p class="eyebrow">Let Copilot help</p>${ADV.promptBox(S.prompt)}</article></div>
+      <div class="card stay"><p><b>${S.stayLive}</b></p>
+        <p class="row">${others.map((x) => `<a class="btn small ghost" href="trail.html?t=${x}">${ADV.trails[x].app}: ${ADV.trails[x].name}</a>`).join('')}<a class="btn small ghost" href="print.html?t=${key}">Print view / PDF of this trail</a><a class="btn small ghost" href="library.html">All prompts</a></p></div>
+      ${nav([url('quests'), 'Side quests'], ['finale.html', 'Finale'])}`;
+  };
+
+  $('#page').innerHTML = s === 'quests' ? quests() : s === 'share' ? share() : s === 0 ? baseCamp() : stepPage(s);
+  if (s === 'share') ADV.update((st) => { st.seen[`${key}-share`] = true; });
+
+  // ---------- behaviour ----------
+  document.querySelectorAll('.compare').forEach((c) => {
+    const r = c.querySelector('input'); const set = () => c.style.setProperty('--pos', r.value + '%'); r.addEventListener('input', set); set();
+  });
+
+  const fx = ADV.fx;
+  const stepObj = typeof s === 'number' && s > 0 ? T.steps[s - 1] : null;
+  const scrubEl = document.querySelector('[data-fx="scrub"]'); if (scrubEl) fx.scrub(scrubEl, stepObj.tasks.map((x) => x.media).find((m) => m && m.type === 'morph'));
+  const panelEl = document.querySelector('[data-fx="panel"]'); if (panelEl) fx.panel(panelEl);
+  const duoEl = document.querySelector('[data-fx="duo"]'); if (duoEl) fx.duoHero(duoEl, key);
+  const amEl = document.querySelector('[data-fx="addmenu"]'); if (amEl) fx.addmenu(amEl, { pick: 'upload' });
+  document.querySelectorAll('[data-viz]').forEach((el) => { const f = fx.viz && fx.viz[el.dataset.viz]; if (f) f(el); });
+
+  $('#page').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-path-pick]'); if (!b) return;
+    const k = b.dataset.pathPick;
+    ADV.update((st) => { st.agentPath = k; });
+    document.querySelectorAll('.tasks-wrap[data-active]').forEach((w) => { w.dataset.active = k; });
+    document.querySelectorAll('[data-path-pick]').forEach((x) => { const on = x.dataset.pathPick === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    ADV.toast(k === 'agent' ? 'Showing the Agent Builder path.' : 'Showing the prompt path: no Agent Builder needed.');
+  });
+
+  $('#page').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-poll-pick]'); if (!b) return;
+    const box = b.closest('[data-poll]'), id = box.dataset.poll, k = b.dataset.pollPick, prev = (ADV.state.polls || {})[id];
+    if (prev === k) return;
+    ADV.update((st) => { st.polls = Object.assign({}, st.polls, { [id]: k }); if (prev && st.badges) delete st.badges[prev]; });
+    ADV.award(k);
+    box.querySelectorAll('[data-poll-pick]').forEach((x) => { const on = x.dataset.pollPick === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    box.querySelector('.poll-out').innerHTML = pollMsg(k);
+  });
+
+  // Marking a step done: from "Done · next" (celebrate on the next page), from ticking every check, or from the stay-here button.
+  const markDone = (n, on = true) => {
+    const k = `${key}-${n}`;
+    if (!!ADV.state.done[k] === on) return '';
+    ADV.update((st) => { if (on) st.done[k] = true; else delete st.done[k]; });
+    return on ? ADV.collectSkills(ADV.stepSkills(T.steps[n - 1]), { quiet: true }) : '';
+  };
+  const celebrate = (n, gear) => {
+    const all = T.steps.every((x, i) => ADV.state.done[`${key}-${i + 1}`]);
+    if (all && !ADV.state.seen[`${key}-complete`]) { ADV.update((st) => { st.seen[`${key}-complete`] = true; }); ADV.confetti(); fx.highFive(key, 'Summit! Time to prepare your share-out.', gear); }
+    else fx.highFive(key, `High five! Step ${n} done.`, gear);
+  };
+  const syncDoneUi = () => {
+    const d = isDone(s);
+    document.querySelectorAll('.done-next').forEach((a) => { a.textContent = a.textContent.replace(/^(✓ )?Done/, d ? '✓ Done' : 'Done'); });
+    const b = $('.done-btn:not([data-quest])'); if (b) { b.classList.toggle('is-done', d); b.textContent = d ? 'Undo done' : 'Mark as done and stay here'; b.setAttribute('aria-pressed', d); }
+    rail(); refreshBar();
+  };
+  if (ADV.state.justDone && ADV.state.justDone.key === key) {
+    const j = ADV.state.justDone; ADV.update((st) => { delete st.justDone; });
+    setTimeout(() => celebrate(j.n, j.gear), 350);
+  }
+  document.querySelectorAll('[data-done-next]').forEach((a) => a.addEventListener('click', () => {
+    const n = Number(a.dataset.doneNext);
+    if (isDone(n)) return;
+    const gear = markDone(n, true);
+    ADV.update((st) => { st.justDone = { key, n, gear }; });
+  }));
+  $('#page').addEventListener('change', (e) => {
+    const c = e.target.closest('[data-check]'); if (!c || !stepObj) return;
+    ADV.update((st) => { st.checks = Object.assign({}, st.checks, { [c.dataset.check]: c.checked }); });
+    const boxes = [...document.querySelectorAll('[data-check]')];
+    if (boxes.every((x) => x.checked) && !isDone(s)) { const gear = markDone(s, true); syncDoneUi(); const dot = document.querySelectorAll('#rail .dot')[s]; if (dot) dot.classList.add('stamp'); celebrate(s, gear); }
+  });
+  const doneBtn = $('.done-btn:not([data-quest])');
+  if (doneBtn && stepObj) doneBtn.addEventListener('click', () => {
+    const now = !isDone(s);
+    const gear = markDone(s, now);
+    syncDoneUi();
+    if (now) { const dot = document.querySelectorAll('#rail .dot')[s]; if (dot) dot.classList.add('stamp'); celebrate(s, gear); }
+    else ADV.toast('Marked as not done.');
+  });
+  // Long rails scroll: keep the current step in view.
+  const cur = document.querySelector('#rail [aria-current]'), railOl = $('#rail');
+  if (cur && railOl) railOl.scrollLeft += cur.getBoundingClientRect().left - railOl.getBoundingClientRect().left - railOl.clientWidth / 2 + cur.offsetWidth / 2;
+  $('#page').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quest]'); if (!b) return;
+    const id = b.dataset.quest; const now = !ADV.state.quests[id];
+    ADV.update((st) => { if (now) st.quests[id] = true; else delete st.quests[id]; });
+    const q = T.sideQuests.find((x) => x.id === id);
+    const gear = now && q && q.skill ? ADV.collectSkills([q.skill], { quiet: true }) : '';
+    ADV.checkQuests(key);
+    $('#page').innerHTML = quests(); rail();
+    const again = document.querySelector(`[data-quest="${id}"]`); if (again) again.focus();
+    if (now) ADV.fx.highFive(key, 'High five! Side quest done.', gear); else ADV.toast('Marked as not completed.');
+  });
+})();
+</script>
+</body>
+</html>

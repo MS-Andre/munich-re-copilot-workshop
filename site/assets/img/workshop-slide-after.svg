@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Workshop-styled slide: Premiums beat plan; the combined ratio is above target</title>
+  <rect width="960" height="540" fill="white"/>
+  <path d="M56 202H464V402H56z M496 202H904V402H496z" fill="#eef2ff"/>
+  <g fill="#21377c" font-family="Segoe UI, sans-serif">
+    <text x="904" y="55" font-size="19" text-anchor="end">Munich Re Copilot Workshop</text>
+    <text x="56" y="113" font-size="38" font-weight="600">Premiums beat plan;</text>
+    <text x="56" y="159" font-size="38" font-weight="600">the combined ratio is above target</text>
+    <text x="82" y="252" font-size="23">Written premiums</text>
+    <text x="522" y="252" font-size="23">Combined ratio</text>
+    <text x="82" y="323" font-size="44" font-weight="600">EUR 4,125m</text>
+    <text x="522" y="323" font-size="44" font-weight="600">96.4%</text>
+    <text x="82" y="369" font-size="22">Plan: EUR 4,060m</text>
+    <text x="522" y="369" font-size="22">Plan: 93.9%</text>
+    <text x="56" y="494" font-size="16">Fictional practice figures</text>
+  </g>
+</svg>
