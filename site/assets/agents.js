@@ -79,9 +79,12 @@
     checks.forEach((check, i) => { check.disabled = next !== -1 && i > next && !check.checked; });
   });
 
+  let allCasesDone = false;
   checklist('case', 'munich-re-agent-builder-v1', (checks, completed) => {
+    allCasesDone = completed === checks.length;
     document.querySelector('#case-count').textContent = `${completed} of ${checks.length} use cases completed`;
-    document.querySelector('#bonus').hidden = completed !== checks.length;
+    document.querySelector('#case-locked').hidden = allCasesDone;
+    document.querySelectorAll('[data-all-cases]').forEach((item) => { item.hidden = !allCasesDone; });
   });
 
   checklist('check', 'munich-re-agent-checks-v1', () => {});
@@ -89,6 +92,7 @@
   const stages = [...document.querySelectorAll('[data-stage]')];
   const links = [...document.querySelectorAll('.mr-agent-rail a')];
   const progress = document.querySelector('#agent-progress');
+  const bonus = document.querySelector('#bonus');
   const bonusDone = document.querySelector('#agent-bonus-done');
   const storageKey = 'munich-re-agent-stages-v1';
   const done = new Set();
@@ -99,15 +103,18 @@
     saved.filter((id) => id === 'bonus' || stages.some((stage) => stage.id === id)).forEach((id) => done.add(id));
     if (stored === null) {
       if (!document.querySelector('[data-ready]:not(:checked)')) done.add('try');
-      if (document.querySelector('[data-case]:checked')) done.add('use-cases');
     }
+    if (allCasesDone) done.add('use-cases');
+    else done.delete('use-cases');
   } catch {
     status.textContent = 'Saved progress could not be loaded.';
   }
 
   const controls = stages.map((stage) => {
     const next = stage.querySelector('[data-next]');
+    const gated = next?.hasAttribute('data-all-cases');
     const label = next?.textContent;
+    const nextStep = next ? stages.findIndex(({ id }) => next.hash === `#${id}`) + 1 : 0;
     const completion = document.createElement('div');
     completion.className = 'mr-agent-completion';
     const row = document.createElement('div');
@@ -120,26 +127,43 @@
     toggle.addEventListener('click', () => setDone(stage.id, !done.has(stage.id)));
 
     if (next) {
-      const skip = document.createElement('a');
-      skip.href = next.getAttribute('href');
-      skip.textContent = 'Skip ahead without marking it done';
-      const note = document.createElement('p');
-      note.className = 'small muted';
-      note.append('Not finished? ', skip, '.');
-      completion.append(note);
+      if (!gated) {
+        const skip = document.createElement('a');
+        skip.href = next.getAttribute('href');
+        skip.textContent = 'Skip ahead without marking it done';
+        const note = document.createElement('p');
+        note.className = 'small muted';
+        note.append('Not finished? ', skip, '.');
+        completion.append(note);
+      }
       next.addEventListener('click', () => setDone(stage.id, true));
-      row.append(next);
     }
-
-    row.append(toggle);
+    if (!gated) row.append(toggle);
+    if (next) row.append(next);
     stage.append(completion);
-    return { stage, next, label, toggle };
+    return { stage, next, nextStep, label, toggle };
   });
 
+  let current;
+  function showStage(moveFocus) {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* Leave malformed anchors unmatched. */ }
+    const target = document.getElementById(id);
+    current = target?.closest('[data-stage], #bonus') || stages[0];
+    const locked = !allCasesDone && (current.id === 'one-chat' || current === bonus);
+    if (locked) current = document.querySelector('#use-cases');
+    [...stages, bonus].forEach((stage) => { stage.hidden = stage !== current; });
+    renderProgress();
+    if (!moveFocus || id === 'main') return;
+    const heading = current.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    const destination = !locked && target && target !== current && current.contains(target) ? target : current;
+    destination.scrollIntoView({ block: 'start' });
+  }
+
   function renderProgress() {
-    const target = document.getElementById(location.hash.slice(1));
-    const current = target?.closest('[data-stage]') || (target?.closest('#bonus') ? null : stages[0]);
-    controls.forEach(({ stage, next, label, toggle }, index) => {
+    controls.forEach(({ stage, next, nextStep, label, toggle }, index) => {
       const completed = done.has(stage.id);
       const link = links[index];
       link.parentElement.classList.toggle('done', completed);
@@ -150,7 +174,7 @@
       else link.removeAttribute('aria-current');
       toggle.textContent = completed ? 'Undo done' : next ? 'Mark as done and stay here' : 'Mark as done';
       toggle.setAttribute('aria-pressed', String(completed));
-      if (next) next.textContent = `${completed ? '✓ Done' : 'Done'} · ${label} →`;
+      if (next) next.textContent = `${completed ? '✓ Done' : 'Done'} · Step ${nextStep}: ${label} →`;
     });
     progress.textContent = `${stages.filter(({ id }) => done.has(id)).length} of ${stages.length} steps done`;
     bonusDone.textContent = done.has('bonus') ? 'Undo bonus completion' : 'Mark bonus as done';
@@ -171,12 +195,14 @@
   stages.forEach((stage) => {
     const checks = [...stage.querySelectorAll('[data-check], [data-ready], [data-case]')];
     checks.forEach((check) => check.addEventListener('change', () => {
-      if (check.checked && (check.hasAttribute('data-case') || checks.every((item) => item.checked))) {
+      if (check.hasAttribute('data-case')) {
+        setDone(stage.id, allCasesDone);
+      } else if (check.checked && checks.every((item) => item.checked)) {
         setDone(stage.id, true);
       }
     }));
   });
   bonusDone.addEventListener('click', () => setDone('bonus', !done.has('bonus')));
-  window.addEventListener('hashchange', renderProgress);
-  renderProgress();
+  window.addEventListener('hashchange', () => showStage(true));
+  showStage(Boolean(location.hash));
 })();

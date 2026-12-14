@@ -1,0 +1,45 @@
+.agent-workshop [hidden] { display: none !important; }
+.agent-hero { padding-block: clamp(24px, 4vw, 46px); }
+.agent-hero::before { display: none; }
+.agent-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 360px); gap: 16px; align-items: center; }
+.agent-hero .mr-lede { margin-bottom: 0; }
+.agent-illustration { position: relative; color: var(--cp-accent); }
+.agent-illustration svg { display: block; width: 100%; }
+.agent-illustration img { position: absolute; top: 50%; left: 48.61%; width: 12.22%; height: auto; transform: translate(-50%, -50%); }
+
+.agent-workshop .mr-agent-rail { background: var(--cp-surface); }
+.agent-workshop .mr-agent-rail .trailbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.agent-workshop .mr-agent-rail .tb-read { white-space: nowrap; }
+.agent-workshop .mr-section > .mr-kicker { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--cp-accent-soft); }
+.agent-workshop .mr-section > h2 { border-inline-start: 4px solid var(--cp-accent); padding-inline-start: 14px; }
+.agent-workshop .mr-card { border-radius: 12px; box-shadow: var(--cp-shadow); }
+.agent-card-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 12px; border-radius: 12px; background: var(--cp-accent-soft); font-size: 21px; }
+.agent-workshop .mr-shot:has(img) { border: 1px solid var(--cp-border); border-radius: 8px; overflow: hidden; }
+.agent-workshop .mr-shot img { border-radius: 5px; }
+.agent-workshop .mr-prompt { border-color: var(--cp-accent); background: var(--cp-accent-soft); border-radius: 0 8px 8px 0; }
+.agent-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.agent-case-grid .mr-card { border-block-start: 3px solid var(--cp-accent); }
+.agent-chat { counter-reset: chat-turn; }
+.agent-chat > .mr-card { counter-increment: chat-turn; display: flow-root; }
+.agent-chat > .mr-card::before {
+  content: counter(chat-turn);
+  float: inline-start;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  font-weight: 700;
+}
+.agent-chat > .mr-card h3 { min-height: 28px; }
+.agent-workshop .mr-agent-completion { border-top: 1px solid var(--cp-border); padding-top: 12px; }
+.agent-workshop .mr-agent-completion .primary { margin-inline-start: auto; }
+.agent-workshop .mr-agent-completion .small { margin-block: 0; }
+@media (max-width: 600px) {
+  .agent-hero-layout { grid-template-columns: minmax(0, 1fr) minmax(100px, 33%); gap: 8px; }
+  .agent-hero h1 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .agent-workshop .mr-agent-rail .trailbar { display: block; }
+}
