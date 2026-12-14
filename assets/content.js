@@ -115,7 +115,7 @@ ADV.trails = {
     web: ['Excel for the web', 'https://excel.cloud.microsoft'],
     hero: 5,
     mission: 'A messy half-year performance register lands on your desk before the leadership meeting. Understand it, clean it, make the formulas do the thinking, and turn it into a dashboard. All in one workbook.',
-    kit: { file: 'downloads/excel-kit.zip', size: 'about 150 KB', contents: ['kpi-workbook.xlsx', 'project-updates.txt', 'skill template'] },
+    kit: { file: 'downloads/excel-kit.zip', size: 'about 80 KB', contents: ['kpi-workbook.xlsx', 'project-updates.txt', 'skill template'] },
     setup: [
       'Download <code>kpi-workbook.xlsx</code> using the button above. It lands in your Downloads folder.',
       'Open OneDrive in the browser: <a href="https://onedrive.cloud.microsoft" target="_blank" rel="noopener">onedrive.cloud.microsoft</a>. Select <b>+ Create or upload</b> → <b>Files upload</b> and choose <code>kpi-workbook.xlsx</code>, or drag the file into the OneDrive window.',
@@ -346,15 +346,15 @@ ADV.trails = {
   // Trail 2 · PowerPoint · Executive Presentation
   // ======================================================================
   ppt: {
-    app: 'PowerPoint', tool: 'PowerPoint', logo: 'assets/img/brands/powerpoint.png', name: 'The Board Meeting', persona: 'Storyteller', group: 2, useCase: 'Executive Presentation',
+    app: 'PowerPoint', tool: 'PowerPoint', logo: 'assets/img/brands/powerpoint.png', name: 'The Board Meeting', persona: 'Storyteller', group: 1, useCase: 'Executive Presentation',
     web: ['PowerPoint for the web', 'https://powerpoint.cloud.microsoft'],
     hero: 3,
     mission: 'The board meets next week. Get your Munich Re skills loading, rehearse the questions, shape the deck, then apply the Munich Re workshop style. One deck, start to finish.',
-    kit: { file: 'downloads/powerpoint-kit.zip', size: 'about 300 KB', contents: ['board-memo.docx', 'q3-figures.xlsx', 'board-pack-ready.pptx', 'skills-upload-as-zip/ (5 skill ZIPs)', 'START-HERE.txt'] },
+    kit: { file: 'downloads/powerpoint-kit.zip', size: 'about 145 KB', contents: ['board-memo.docx', 'q3-figures.xlsx', 'board-pack-ready.pptx', 'skills-upload-as-zip/ (5 skill ZIPs)', 'START-HERE.txt'] },
     // The one file people need: a direct download, so nobody has to unzip anything. Skills download one by one in step 1.
     startFile: { file: 'downloads/board-pack-ready.pptx', name: 'board-pack-ready.pptx' },
     basics: {
-      skip: ['Skip whenever you like', 'It’s one deck all the way through. If you skip step 1, add the two Munich Re skills first: step 3 shows how.'],
+      skip: ['Skip whenever you like', 'It’s one deck all the way through. If you skip step 1, add the two Munich Re skills first. Step 1 shows how.'],
     },
     setup: [
       'Download <code>board-pack-ready.pptx</code> using the button above. It lands in your Downloads folder. That one deck is all you need for the whole lab.',
@@ -744,6 +744,10 @@ ADV.trails = {
     ],
   },
 };
+
+// The public workshop covers Excel and PowerPoint only; drop every other trail from the original material.
+ADV.publicTrails = ['xls', 'ppt'];
+Object.keys(ADV.trails).filter((k) => !ADV.publicTrails.includes(k)).forEach((k) => { delete ADV.trails[k]; });
 
 // Fill-in fields: a {key} in any prompt is replaced live with what the attendee types (or the default).
 ADV.fields = {
