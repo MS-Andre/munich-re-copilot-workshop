@@ -12,7 +12,7 @@ Preview: <http://127.0.0.1:8765/>. The Excel, PowerPoint and Agent Builder exerc
 
 The reused animations use [GSAP](https://gsap.com/) under its standard license. Logos and illustrations belong to their respective rights holders.
 
-The shared light palette takes its cues from [Munich Re's homepage](https://www.munichre.com/). The header uses the Munich Re logo supplied for the workshop.
+The shared light palette takes its cues from [Munich Re's homepage](https://www.munichre.com/). The header uses the supplied Munich Re and Microsoft logos.
 
 Agent Builder has six steps with quick checks, a progress bar and Done and Skip controls. Progress stays in the current browser. Any one customer case completes the use-case step, and all four unlock the optional challenge.
 
