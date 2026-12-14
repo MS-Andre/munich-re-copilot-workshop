@@ -73,6 +73,11 @@
           <article class="mr-card"><span class="agent-card-icon" aria-hidden="true">📚</span><h3>Knowledge sources</h3><p>Which approved files or websites should it use? Can you check its claims against those sources?</p></article>
           <article class="mr-card"><span class="agent-card-icon" aria-hidden="true">🛡️</span><h3>Limits</h3><p>What should it do when information is missing? Which decisions stay with you? Try a routine question and one that pushes those limits.</p></article>
         </div>
+        <article class="mr-card mr-reflect">
+          <h3>Plugins, agents and skills</h3>
+          <p>A <strong>plugin</strong> is a package you can add to Copilot. It can include an <strong>agent</strong> you can chat with for a specific job, a <strong>skill</strong> that gives Copilot reusable instructions for a task, or both. For example, a Meeting Notes agent can use a follow-up skill to draft an email the same way each time.</p>
+          <p class="mr-meta">Browse what's available under <strong>Agents → More agents &amp; plugins</strong>. You can still build a private agent directly with <strong>Agents → New agent</strong>. <a href="https://learn.microsoft.com/en-us/plugins/overview">Microsoft's guide to Copilot plugins</a>.</p>
+        </article>
         <details class="mr-card mr-reflect">
           <summary>Quick check: When would you build an agent instead of using a prompt?</summary>
           <p>Use a prompt for a one-off summary. Consider an agent for a weekly brief that needs the same format, approved sources and checks every time.</p>
@@ -89,8 +94,12 @@
           <ol>
             <li>Open <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Microsoft 365 Copilot</a> and sign in with your work account.</li>
             <li>In the left sidebar, select <strong>Agents</strong>. If the sidebar is collapsed, open it using the menu at the top left.</li>
-            <li>Select the agent named in the task. If you don't see it in the sidebar, choose <strong>All agents</strong>, find it by name and follow the on-screen steps to add or open it.</li>
+            <li>Select the agent named in the task. If it isn't listed, select <strong>More agents &amp; plugins</strong>, search for the agent by name, and follow the on-screen steps to add or open it.</li>
           </ol>
+          <figure class="mr-shot">
+            <img src="assets/img/agent-builder/more-agents-and-plugins.png" alt="The Copilot sidebar with Agents expanded. More agents &amp; plugins appears below New agent." width="495" height="493" loading="lazy">
+            <figcaption>Open <strong>More agents &amp; plugins</strong> from the <strong>Agents</strong> menu to find agents you don't already see in the sidebar.</figcaption>
+          </figure>
           <p class="mr-meta">Still missing? Your license or organization settings may restrict access. Try the task in Copilot Chat and note that you used the fallback. <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/agents-built-by-microsoft">Microsoft's guide to finding agents</a>.</p>
         </div>
         <p id="ready-count" class="mr-meta" role="status"></p>
@@ -99,7 +108,7 @@
           <details name="ready-agent-guide" data-ready-guide open>
             <summary>Show the clicks and task</summary>
             <ol>
-              <li>In the sidebar, select <strong>Agents → Prompt Coach</strong>. If needed, find it under <strong>All agents</strong>.</li>
+              <li>In the sidebar, select <strong>Agents → Prompt Coach</strong>. If needed, find it under <strong>More agents &amp; plugins</strong>.</li>
               <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>.</li>
               <li>Answer the agent's questions with fictional project details. If it jumps straight to writing the update, ask it to return only the rewritten prompt.</li>
             </ol>
@@ -113,7 +122,7 @@
           <details name="ready-agent-guide" data-ready-guide>
             <summary>Show the clicks and task</summary>
             <ol>
-              <li>In the sidebar, select <strong>Agents → Researcher</strong>. If needed, find it under <strong>All agents</strong>.</li>
+              <li>In the sidebar, select <strong>Agents → Researcher</strong>. If needed, find it under <strong>More agents &amp; plugins</strong>.</li>
               <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Answer any clarification to start the research, then wait for the report.</li>
               <li>Open one linked authority source. Find the passage that supports a recommendation and check whether the source describes it as advice or a legal requirement.</li>
             </ol>
@@ -127,7 +136,7 @@
           <details name="ready-agent-guide" data-ready-guide>
             <summary>Show the clicks and task</summary>
             <ol>
-              <li><a href="downloads/analyst-practice-data.csv" download>Download the practice CSV</a>. Then select <strong>Agents → Analyst</strong> in the sidebar, or find it under <strong>All agents</strong>.</li>
+              <li><a href="downloads/analyst-practice-data.csv" download>Download the practice CSV</a>. Then select <strong>Agents → Analyst</strong> in the sidebar, or find it under <strong>More agents &amp; plugins</strong>.</li>
               <li>Next to the message box, select <strong>+</strong>, then <strong>Attach content</strong>. Choose the upload option and select <code>analyst-practice-data.csv</code> from your Downloads folder. If file upload is unavailable, open the CSV and paste the rows below the prompt instead.</li>
               <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Compare the attendance-rate chart with the total number of attendees.</li>
             </ol>

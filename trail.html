@@ -151,7 +151,7 @@
         ${clickGuide(T.clickGuide)}
         <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
       <div class="beat"><h3><b>3</b>The route</h3><div>
-        <p class="muted">Prompts first, skills later. You try each task by hand; when it’s something you’d do again and again, you turn it into a skill${key === 'cos' ? ' or a scheduled prompt' : ''}.</p>
+        <p class="muted">Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task${key === 'cos' ? ', such as drafting replies in your voice. You can also automate recurring work with a scheduled prompt' : ', such as cleaning an Excel register or styling a PowerPoint deck'}. In Microsoft 365 Copilot, a <a href="agents.html#learn">plugin</a> can package skills, agents, or both.</p>
         <div class="path-line">${T.steps.map((x, i) => `<a class="node ${T.hero === i + 1 ? 'showcase' : ''}" href="${url(i + 1)}"><b>${i + 1}. ${x.title}</b><span>${x.time} min · ${ADV.taskCount(x)} task${ADV.taskCount(x) > 1 ? 's' : ''}${T.hero === i + 1 ? ' · ⭐ showcase' : ''}</span></a>`).join('')}</div>
         ${levelNote()}
         <p class="small muted">Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.</p></div></div>
