@@ -54,7 +54,7 @@
           <li><a href="#try" title="Try Microsoft agents" aria-label="Step 2: Try Microsoft agents">2</a></li>
           <li><a href="#starter" title="Build your first agent" aria-label="Step 3: Build your first agent">3</a></li>
           <li><a href="#starter-testing" title="Test your agent" aria-label="Step 4: Test your agent">4</a></li>
-          <li><a href="#starter-saving" title="Create and reopen" aria-label="Step 5: Create and reopen">5</a></li>
+          <li><a href="#starter-saving" title="Create, update and share" aria-label="Step 5: Create, update and share">5</a></li>
           <li><a href="#knowledge" title="Add knowledge" aria-label="Step 6: Add knowledge">6</a></li>
           <li><a href="#skills" title="Add skills" aria-label="Step 7: Add skills">7</a></li>
           <li><a href="#use-cases" title="Build the practice agents" aria-label="Step 8: Build the practice agents">8</a></li>
@@ -240,11 +240,29 @@
           </ol>
         </article>
         <label><input type="checkbox" data-check="starter-tests"> I checked both the normal and no-notes tests.</label>
-        <a class="mr-button primary" href="#starter-saving" data-next>Create and reopen your agent</a>
+        <a class="mr-button primary" href="#starter-saving" data-next>Create, update and share your agent</a>
       </section>
       <section class="mr-section mr-stack" id="starter-saving" data-stage>
         <p class="mr-kicker">05 / Guided lab</p>
-        <h2>Save your private agent</h2>
+        <h2>From draft to private agent</h2>
+        <p class="mr-narrow">An agent goes through three states. Know which one yours is in before you test, edit or share it.</p>
+        <div class="mr-grid">
+          <article class="mr-card">
+            <span class="agent-card-icon" aria-hidden="true">📝</span>
+            <h3>Draft</h3>
+            <p>Everything you've built so far is a draft. It lives in the Builder, isn't listed under <strong>Agents</strong> yet and can't be shared. The header button reads <strong>Create</strong>.</p>
+          </article>
+          <article class="mr-card">
+            <span class="agent-card-icon" aria-hidden="true">🔒</span>
+            <h3>Created and private</h3>
+            <p>After you select <strong>Create</strong>, the agent is saved and only you can use it. The header button now reads <strong>Update</strong>.</p>
+          </article>
+          <article class="mr-card">
+            <span class="agent-card-icon" aria-hidden="true">👥</span>
+            <h3>Shared</h3>
+            <p>Select <strong>Share</strong> to give named people or your organization access. Do this only when you're ready; the workshop keeps every agent private.</p>
+          </article>
+        </div>
         <article class="mr-card mr-lab-step" id="starter-create">
           <h3>5. Create it, then find it again</h3>
           <details class="mr-demo">
@@ -258,16 +276,38 @@
           <ol>
             <li>With both tests passing, select <strong>Create</strong> in the Agent Builder header. Wait for the confirmation that the agent is private to you.</li>
             <li>Leave it private. Do not select <strong>Share</strong> or change sharing settings for this lab.</li>
-            <li>To reopen it, look for <strong>Meeting Notes</strong> under <strong>Agents</strong> in the Copilot sidebar. If it isn't listed there, open the <strong>…</strong> menu in the Builder header and select <strong>My agents</strong>, or select <strong>New agent</strong>, then <strong>View all agents</strong> under <strong>My agents</strong>. Select <strong>Meeting Notes</strong> from the list.</li>
+            <li>To find it again, look for <strong>Meeting Notes</strong> under <strong>Agents</strong> in the Copilot sidebar. If it isn't listed there, open the <strong>…</strong> menu in the Builder header and select <strong>My agents</strong>, or select <strong>New agent</strong>, then <strong>View all agents</strong> under <strong>My agents</strong>. Selecting the agent opens a chat with it. Step 6 shows how to get back into edit mode.</li>
           </ol>
           <p class="mr-meta"><strong>You're done when:</strong> You can find your private agent again and it has passed both tests. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents">Microsoft's guide to managing agents</a>.</p>
         </article>
+        <article class="mr-card mr-lab-step" id="starter-update">
+          <h3>6. Come back to edit mode and update it</h3>
+          <p>Agent Builder saves your edits automatically, but they only reach the agent people actually use after you select <strong>Update</strong>.</p>
+          <ol>
+            <li>In the Copilot sidebar, find <strong>Meeting Notes</strong> under <strong>Agents</strong>. If it isn't listed, use <strong>New agent → View all agents</strong> under <strong>My agents</strong>, or <strong>All agents</strong> in the sidebar.</li>
+            <li>Select the <strong>…</strong> next to <strong>Meeting Notes</strong>, then <strong>Edit</strong> (the pencil icon). The Builder opens with the chat on the left and <strong>Configure</strong> on the right.</li>
+            <li>Make one small change in <strong>Configure → Instructions</strong>, for example add <code>Keep every section to five bullets or fewer.</code> Test it in <strong>Preview</strong>.</li>
+            <li>Select <strong>Update</strong> in the top-right corner. It can take a few minutes before the change is available in a normal chat.</li>
+          </ol>
+          <p class="mr-meta"><strong>You're done when:</strong> You reopened the agent in edit mode and selected <strong>Update</strong>. Repeat this whenever you change an agent, including its Knowledge and Skills.</p>
+        </article>
+        <details class="mr-card mr-demo">
+          <summary>Later: share your agent</summary>
+          <p>Skip this in the workshop. When you share a real agent:</p>
+          <ol>
+            <li>Open the agent in edit mode and select <strong>Share</strong> (also in the <strong>…</strong> menu).</li>
+            <li>Type a name, group or email. Choose <strong>Can chat</strong> for people who only use the agent, or <strong>Can edit</strong> to make someone an owner. A group can only be <strong>Can chat</strong>.</li>
+            <li>Leave <strong>Send notification</strong> selected if you want an email, then select <strong>Add</strong>. You can also copy the chat link or turn on <strong>Org-wide sharing for chat access</strong>, if your admin allows it.</li>
+          </ol>
+          <p class="mr-meta">Sharing the agent doesn't share its files. Each person needs their own access to linked SharePoint files, and uploaded files are visible to everyone who can use the agent. After you update a shared agent that links SharePoint files, share it with the same people again so the files are shared too. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents" target="_blank" rel="noopener noreferrer">Microsoft's sharing guide</a>.</p>
+        </details>
         <details class="mr-card mr-reflect">
           <summary>Quick check: What should Meeting Notes do when you give it no notes?</summary>
           <p>Ask for the notes. It should not invent decisions or imply that it read a meeting it could not access.</p>
         </details>
         <div class="mr-stage-checks" role="group" aria-label="Before you move on">
           <label><input type="checkbox" data-check="starter-saved"> I created the agent privately and found it again.</label>
+          <label><input type="checkbox" data-check="starter-updated"> I reopened it in edit mode and selected Update.</label>
         </div>
         <a class="mr-button primary" href="#knowledge" data-next>Link and upload knowledge</a>
       </section>
