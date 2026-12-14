@@ -187,7 +187,8 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
 
 /* ---------- trail page ---------- */
 .rail { position: sticky; top: 0; z-index: 30; background: var(--bg-2); border-bottom: 1px solid var(--line); }
-.rail ol { list-style: none; display: flex; gap: 2px; margin: 0 auto; padding: 10px 0; overflow-x: auto; scrollbar-width: thin; }
+.rail-path { margin: 0; padding: 8px 8px 0; font-size: 14px; font-weight: 700; color: var(--text); }
+.rail ol { list-style: none; display: flex; gap: 2px; margin: 0; padding: 4px 0 8px; overflow-x: auto; scrollbar-width: thin; }
 .rail li { flex: 0 0 auto; }
 .rail a { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; padding: 6px 8px; border-radius: 10px; white-space: nowrap; }
 .rail a:hover { background: rgba(0, 0, 0, .04); color: var(--text); }
