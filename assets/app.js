@@ -144,7 +144,7 @@
     const header = document.createElement('header'); header.className = 'mr-bar topbar';
     header.innerHTML = `<a class="mr-skip" href="#main">Skip to content</a>
       <div class="mr-wrap">
-        <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="800" height="185"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="640" height="126"></a>
+        <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="95" height="22"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="112" height="22"></a>
         <nav class="mr-nav" aria-label="Workshop">
           <a href="index.html#basic" aria-current="true">Basic</a><a href="agents.html">Agent Builder</a><a href="index.html#studio">Copilot Studio</a>
         </nav>

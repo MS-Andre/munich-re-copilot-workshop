@@ -1,4 +1,4 @@
-@import url("workshop.css");
+@import url("workshop.css?v=compact-header");
 
 :root {
   --bg: var(--cp-bg);
