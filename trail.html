@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trail · Make Copilot yours</title>
-<link rel="stylesheet" href="assets/app.css?v=compact-header">
+<link rel="stylesheet" href="assets/app.css?v=trail-context">
 <link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
-<nav class="rail" aria-label="Trail progress"><ol class="wrap" id="rail"></ol></nav>
+<nav class="rail" aria-label="Trail progress">
+  <div class="wrap">
+    <p class="rail-path" id="rail-path"></p>
+    <ol id="rail"></ol>
+  </div>
+</nav>
 <main id="main"><div class="wrap" id="page"></div></main>
 
 <script src="assets/content.js"></script>
@@ -27,18 +32,20 @@
   const T = ADV.trails[key];
   if (!T) { location.replace('index.html#choose'); return; }
   const lvl = ADV.param('level');
+  const savedLevel = ADV.state.level;
+  const level = Object.hasOwn(ADV.levels, lvl) ? lvl : Object.hasOwn(ADV.levels, savedLevel) ? savedLevel : 'basic';
   ADV.update((st) => {
     st.trail = key;
-    if (lvl && ADV.levels[lvl]) st.level = lvl;
+    st.level = level;
   });
   const sParam = ADV.param('s');
   const s = sParam === 'quests' || sParam === 'share' ? sParam : Math.max(0, Math.min(T.steps.length, parseInt(sParam || '0', 10) || 0));
-  const url = (x) => `trail.html?t=${key}&s=${x}`;
+  const url = (x) => `trail.html?t=${key}&level=${level}&s=${x}`;
   const isDone = (i) => !!ADV.state.done[`${key}-${i}`];
-  const level = ADV.state.level || null;
   document.title = `${T.name} · Make Copilot yours`;
 
   // ---------- progress rail ----------
+  $('#rail-path').textContent = `${T.app} · ${ADV.levels[level]}`;
   const rail = () => {
     const items = [['0', 'Base camp', null]].concat(T.steps.map((st, i) => [String(i + 1), st.title, i + 1]), [['quests', 'Side quests', 'q'], ['share', 'Share-out', 'share']]);
     $('#rail').innerHTML = items.map(([id, label, n]) => {
