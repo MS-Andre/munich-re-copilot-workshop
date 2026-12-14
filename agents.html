@@ -124,6 +124,15 @@
           <p class="mr-meta">Still missing? Your license or organization settings may restrict access. Try the task in Copilot Chat and note that you used the fallback. <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/agents-built-by-microsoft">Microsoft's guide to finding agents</a>.</p>
         </div>
         <p id="ready-count" class="mr-meta" role="status"></p>
+        <div class="mr-card">
+          <h3>Researcher and Analyst work differently</h3>
+          <p>Prompt Coach answers within seconds. Researcher and Analyst are <strong>reasoning agents</strong>: they plan the job, work through it in several steps and take minutes, not seconds.</p>
+          <ul>
+            <li><strong>Researcher</strong> runs multi-step research across your work data and the web, then writes a report with cited sources. It may ask you a clarifying question first.</li>
+            <li><strong>Analyst</strong> acts like a data analyst. It runs Python on your data and shows the code it uses, so you can check its work.</li>
+          </ul>
+          <p class="mr-meta"><strong>Don't wait for them.</strong> Send the prompt, then start the next task. The agent keeps working in its own chat. Come back when the result is ready, or later if the topic interests you. Tip: start tasks 2 and 3 first and do task 1 while they run.</p>
+        </div>
         <article class="mr-card">
           <h3>1. Prompt Coach: Rewrite a project update prompt</h3>
           <details name="ready-agent-guide" data-ready-guide open>
@@ -144,7 +153,7 @@
             <summary>Show the clicks and task</summary>
             <ol>
               <li>In the sidebar, select <strong>Agents → Researcher</strong>. If needed, find it under <strong>More agents &amp; plugins</strong>. You can also type <code>@Researcher</code> in a chat or choose <strong>+ → Research a topic</strong>.</li>
-              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Answer any clarification to start the research, then wait for the report.</li>
+              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>.               Answer any clarification to start the research. Don't wait for the report: carry on with the next task and come back to this chat when it's finished (it can take several minutes).</li>
               <li>Open one linked authority source. Find the passage that supports a recommendation and check whether the source describes it as advice or a legal requirement.</li>
             </ol>
             <p class="mr-prompt" data-label="Researcher">What three measures do German public authorities recommend to help office sites prepare for heavy rainfall? Link to public authority sources, include their publication dates, and distinguish recommendations from legal requirements. Flag any open questions. Answer in English.</p>
@@ -159,7 +168,7 @@
             <ol>
               <li><a href="downloads/analyst-practice-data.csv" download>Download the practice CSV</a>. Then select <strong>Agents → Analyst</strong> in the sidebar, or find it under <strong>More agents &amp; plugins</strong>. You can also type <code>@Analyst</code> in a chat or choose <strong>+ → Analyze data</strong>.</li>
               <li>Next to the message box, select <strong>+</strong>, then <strong>Attach content</strong>. Choose the upload option and select <code>analyst-practice-data.csv</code> from your Downloads folder. If file upload is unavailable, open the CSV and paste the rows below the prompt instead.</li>
-              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Compare the attendance-rate chart with the total number of attendees.</li>
+              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. The analysis can take a few minutes, so don't wait: do another task and come back to this chat later. Then compare the attendance-rate chart with the total number of attendees.</li>
             </ol>
             <p class="mr-prompt" data-label="Analyst">For each topic, calculate the attendance rate: total attendees divided by total registrations. Show your calculations and a bar chart. Which topic has the highest rate, and which has the most attendees? Explain how the ranking changes with the measure you use.</p>
             <p><strong>Done when:</strong> You can explain why Agent Builder has the highest rate (17 of 20, or 85%) while Excel has the most attendees (35).</p>
