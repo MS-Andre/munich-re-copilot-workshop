@@ -229,7 +229,7 @@
           <ol>
             <li>Once the Builder replies, review <strong>Name</strong> and <strong>Description</strong> in <strong>Configure</strong>. Keep them if they describe the task. If you don't have a generated draft, enter <code>Meeting Notes</code> and <code>Sorts notes into decisions, action items and open questions.</code></li>
             <li>Read the larger <strong>Instructions</strong> field. Can you point to the output headings, the rule for missing owners or deadlines, and what the agent should do if you provide no notes? Keep what works. If one rule is missing, click into <strong>Instructions</strong> and add that sentence, not a whole new draft.</li>
-            <li>Scroll to <strong>Knowledge</strong>. Remove any source added to the draft for this exercise. If you see <strong>Search all websites</strong> or <strong>Reference people in organization</strong>, turn those off. No skills or additional capabilities are needed yet.</li>
+            <li>Scroll to <strong>Knowledge</strong>. Remove any source added to the draft for this exercise. If you see <strong>Web search</strong> or any <strong>Work content</strong> toggle switched on, turn it off. No skills or additional capabilities are needed yet.</li>
           </ol>
           <details>
             <summary>Manual fallback: Copy the initial instructions</summary>
@@ -413,14 +413,17 @@
           <h3>2. Set up the linked version</h3>
           <details class="mr-demo">
             <summary>Show me where to click · Link SharePoint knowledge</summary>
-            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Knowledge</strong> with <strong>Attach cloud files</strong> visible.</figcaption></figure>
+            <figure class="mr-shot">
+              <img src="assets/img/agent-builder/knowledge-section.png" alt="The Knowledge section in Configure with an Add knowledge button and drop area, Work content toggles for Cloud files, Outlook, Teams, Fabric and Copilot connectors, a Web search toggle and Attachments." width="810" height="652" loading="lazy">
+              <figcaption><strong>Configure → Knowledge</strong>. <strong>Add knowledge</strong> (or dropping a file onto the area) adds a source. The <strong>Work content</strong> and <strong>Web search</strong> toggles below it are all off in a new agent.</figcaption>
+            </figure>
             <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> The cloud file picker with the fictional FAQ selected.</figcaption></figure>
             <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#browse-to-select-files-folders-or-sites" target="_blank" rel="noopener noreferrer">Open Microsoft's cloud file picker screenshot</a>.</p>
           </details>
           <ol>
-            <li>On the <strong>Workshop FAQ Linked</strong> draft, open <strong>Configure</strong>, then scroll to <strong>Knowledge</strong>. Select <strong>Attach cloud files</strong> (the cloud icon).</li>
+            <li>On the <strong>Workshop FAQ Linked</strong> draft, open <strong>Configure</strong>, then scroll to <strong>Knowledge</strong>. Select <strong>Add knowledge</strong> and choose the cloud files option (OneDrive or SharePoint).</li>
             <li>Pick the approved OneDrive or SharePoint location. If necessary, select <strong>More places</strong>. Select <code>workshop-faq-practice.txt</code> and confirm the selection. Alternatively, in the cloud folder select the file's <strong>Copy link</strong> option without changing who has access, paste the file link into the <strong>Knowledge</strong> field, then press <kbd>Enter</kbd>.</li>
-            <li>Check that the cloud file is listed under <strong>Knowledge</strong> and that it's the only file. If it says <strong>Preparing</strong>, wait. Leave <strong>Search all websites</strong> off.</li>
+                        <li>Check that the cloud file is listed under <strong>Knowledge</strong> and that it's the only file. If it says <strong>Preparing</strong>, wait. Leave <strong>Web search</strong> and all <strong>Work content</strong> toggles (Cloud files, Outlook, Teams, Fabric, Copilot connectors) off, so the agent answers only from the FAQ.</li>
             <li>In <strong>Try it</strong> or <strong>Preview</strong>, paste and send the test prompt below. Check for <strong>Training Room A</strong> and <strong>Version 1</strong>, then select <strong>Create</strong> to save this agent privately before opening a second one.</li>
           </ol>
           <p class="mr-prompt" data-label="Workshop FAQ knowledge test">According to the workshop FAQ, which room is the opening briefing in? Give the room, the source filename and the version. If you can't find the file, say so.</p>
@@ -429,15 +432,15 @@
           <h3>3. Set up the embedded copy and compare</h3>
           <details class="mr-demo">
             <summary>Show me where to click · Upload a file from your device</summary>
-            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Knowledge</strong> with the <strong>Upload</strong> arrow and the practice FAQ listed under <strong>Uploaded files</strong>.</figcaption></figure>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Add knowledge</strong> menu with the upload option, and the practice FAQ listed as an uploaded file.</figcaption></figure>
             <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#add-knowledge-sources" target="_blank" rel="noopener noreferrer">Open Microsoft's Knowledge controls screenshot</a>.</p>
           </details>
           <ol>
-            <li>Create the second draft, <strong>Workshop FAQ Upload</strong>, using the same setup prompt with the new name. In <strong>Configure → Knowledge</strong>, select <strong>Upload</strong> (the up arrow), not the cloud icon. Pick the Version 1 file from <strong>Downloads</strong>, then select <strong>Open</strong>.</li>
-            <li>Wait until the file under <strong>Uploaded files</strong> is no longer grayed out. Check that there is no linked copy in this agent. Ask the same question in <strong>Try it</strong>. Check for <strong>Training Room A</strong>, then select <strong>Create</strong> to save this agent privately as well.</li>
+            <li>Create the second draft, <strong>Workshop FAQ Upload</strong>, using the same setup prompt with the new name. In <strong>Configure → Knowledge</strong>, select <strong>Add knowledge</strong> and choose the option to upload a file from your device (or drop the file onto the <strong>Knowledge</strong> area), not the cloud files option. Pick the Version 1 file from <strong>Downloads</strong>, then select <strong>Open</strong>.</li>
+            <li>Wait until the uploaded file in the <strong>Knowledge</strong> section is no longer grayed out. Check that there is no linked copy in this agent. Ask the same question in <strong>Try it</strong>. Check for <strong>Training Room A</strong>, then select <strong>Create</strong> to save this agent privately as well.</li>
             <li>In the approved cloud folder, update the existing file in place: change <strong>Training Room A</strong> to <strong>Training Room B</strong> and <strong>Version: 1</strong> to <strong>Version: 2</strong>. If you can't edit the text file in the browser, edit a downloaded copy, upload it to the same folder, then choose <strong>Replace</strong> for that practice file. Verify that the link you added still opens Version 2.</li>
             <li>In the Copilot sidebar under <strong>Agents</strong>, open each FAQ agent in turn and send the same test in a fresh chat. The linked agent can pick up Room B once the change is indexed; the uploaded one still has Room A. If the linked answer is stale, check the source and its readiness before trying again.</li>
-            <li>To refresh the embedded agent, download Version 2 from the cloud folder. In the Copilot sidebar, select <strong>… → Edit</strong> next to <strong>Workshop FAQ Upload</strong>. In <strong>Configure → Knowledge → Uploaded files</strong>, select <strong>×</strong> beside Version 1, then <strong>Remove</strong>. Upload Version 2, wait for it to be ready and rerun the test in a fresh <strong>Try it</strong> chat. Select <strong>Update</strong> to keep the new copy.</li>
+            <li>To refresh the embedded agent, download Version 2 from the cloud folder. In the Copilot sidebar, select <strong>… → Edit</strong> next to <strong>Workshop FAQ Upload</strong>. In <strong>Configure → Knowledge</strong>, remove Version 1 from the uploaded file (select <strong>×</strong> beside it, then confirm with <strong>Remove</strong> if asked). Upload Version 2, wait for it to be ready and rerun the test in a fresh <strong>Try it</strong> chat. Select <strong>Update</strong> to keep the new copy.</li>
           </ol>
           <p class="mr-meta">No approved cloud folder or linked file picker? Run the upload exercise and compare the two source types above. Don't grant broader file access to complete the lab. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge">Microsoft's knowledge and permissions guide</a>.</p>
         </article>
@@ -457,7 +460,10 @@
         <p class="mr-narrow">Knowledge is what the agent can look up. Instructions set the rules for the whole agent. A skill packages the steps for a particular job. Here you'll add one skill by describing it and, if time allows, upload a second as a ZIP.</p>
         <details class="mr-card mr-demo">
           <summary>Show me where to click · Describe a skill and find it in Configure</summary>
-          <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Skills</strong> expanded, with <strong>Meeting Follow-up</strong> and the <strong>Add</strong> button visible.</figcaption></figure>
+          <figure class="mr-shot">
+            <img src="assets/img/agent-builder/skills-section.png" alt="The Agents and Skills section in Configure with one skill listed and the Add menu open showing Browse, Create with chat and Upload." width="847" height="186" loading="lazy">
+            <figcaption><strong>Configure → Agents &amp; Skills</strong> lists the skills of your agent. <strong>Add</strong> opens a menu with <strong>Browse</strong>, <strong>Create with chat</strong> and <strong>Upload</strong>. Your list will show <strong>Meeting Follow-up</strong> once the skill exists.</figcaption>
+          </figure>
           <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills#upload-your-skill-package" target="_blank" rel="noopener noreferrer">Open Microsoft's Skills upload screenshot</a>.</p>
         </details>
         <article class="mr-card mr-lab-step">
@@ -468,17 +474,17 @@
           </ol>
           <p class="mr-prompt" data-label="Describe the Meeting Follow-up skill">Add a reusable skill named Meeting Follow-up to this agent. Use it when I ask for a follow-up email from pasted meeting notes. Write a draft only, with the subject "Meeting follow-up" and sections for Decisions and Next steps. Keep it under 120 words. Include owners and deadlines only if they were given; mark missing details as "not specified." Don't send anything. Add this as a separate skill. Leave the agent's general instructions and knowledge unchanged.</p>
           <ol start="3">
-            <li>Open <strong>Configure → Skills</strong>. Select <strong>Meeting Follow-up</strong> to review the skill. Check that its instructions say to draft without sending and its description matches when you want it used. Review <strong>Instructions</strong> and <strong>Knowledge</strong> again to catch unintended changes.</li>
+            <li>Open <strong>Configure → Agents &amp; Skills</strong>. Select <strong>Meeting Follow-up</strong> to review the skill. Check that its instructions say to draft without sending and its description matches when you want it used. Review <strong>Instructions</strong> and <strong>Knowledge</strong> again to catch unintended changes.</li>
             <li>In <strong>Try it → New chat</strong>, send the test below. Check for the subject, both sections and a draft with no invented owner or deadline. If the result is off, clarify one rule in the skill instead of rewriting the agent's general instructions.</li>
           </ol>
           <p class="mr-prompt" data-label="Meeting Follow-up skill test">Use Meeting Follow-up to draft an email from these notes: We agreed to run the pilot in May. Alex will review the demo by Friday. Someone still needs to share the checklist. Don't send anything.</p>
-          <p class="mr-meta">If the skill doesn't appear under <strong>Skills</strong>, the Builder's reply alone doesn't prove it was added. Try the ZIP route below if <strong>Skills → Add</strong> is available. If you're stopping after this skill, select <strong>Update</strong> once it passes the test.</p>
+          <p class="mr-meta">If the skill doesn't appear under <strong>Agents &amp; Skills</strong>, the Builder's reply alone doesn't prove it was added. Try the ZIP route below if <strong>Add → Upload</strong> is available. If you're stopping after this skill, select <strong>Update</strong> once it passes the test.</p>
         </article>
         <article class="mr-card mr-lab-step">
           <h3>2. Optional: Upload the Meeting Action Check skill</h3>
           <ol>
             <li><a href="downloads/meeting-action-check.zip" download>Download the Meeting Action Check ZIP</a>. It contains instructions only, with no scripts. Don't unzip it for upload.</li>
-            <li>In the agent editor, open <strong>Configure</strong> and scroll to <strong>Skills</strong>. Expand <strong>Skills</strong>, select <strong>Add</strong>, choose the ZIP from <strong>Downloads</strong> and select <strong>Open</strong>. Don't upload it in <strong>Knowledge</strong>.</li>
+            <li>In the agent editor, open <strong>Configure</strong> and scroll to <strong>Agents &amp; Skills</strong>. Select <strong>Add → Upload</strong>, choose the ZIP from <strong>Downloads</strong> and select <strong>Open</strong>. Don't upload it in <strong>Knowledge</strong>.</li>
             <li>Open the added skill to review its name, description, instructions and files. In <strong>Try it → New chat</strong>, send the test below. Check that the invoice action has no owner, the checklist action has no deadline, and the reminder is not treated as an action.</li>
             <li>When the skills you added work, select <strong>Update</strong> in the top-right corner of the existing agent editor. Leave the agent private.</li>
           </ol>
@@ -493,7 +499,7 @@
         </details>
         <details class="mr-card mr-reflect">
           <summary>Quick check: How do you know the Builder actually added your skill?</summary>
-          <p>Find it under Configure → Skills, then test what it does in a fresh preview chat. A confirmation in the Builder conversation is not enough.</p>
+          <p>Find it under Configure → Agents &amp; Skills, then test what it does in a fresh preview chat. A confirmation in the Builder conversation is not enough.</p>
         </details>
         <label><input type="checkbox" data-check="skills"> I found and tested at least one skill.</label>
         <a class="mr-button primary" href="#use-cases" data-next>Choose a use case</a>
@@ -507,13 +513,13 @@
           <ol>
             <li>Select a use case below. Click its <strong>Download</strong> link, then open <strong>Build and test</strong> if it's collapsed. Keep this page open for the prompts.</li>
             <li>In the Copilot sidebar, select <strong>New agent → Skip to configure</strong>. On <strong>Configure</strong>, enter the case's title in <strong>Name</strong> and use the case summary to fill in <strong>Description</strong>. Copy the case instructions into <strong>Instructions</strong>. <a href="#starter-open">Review how to open a blank agent</a> if you get lost.</li>
-            <li>Scroll down to <strong>Knowledge</strong> on the same form. Select <strong>Upload</strong> (the up-arrow icon in that section), not <strong>Attach cloud files</strong>. This makes the file part of the agent's knowledge rather than an attachment for one chat.</li>
-            <li>In the file picker, open <strong>Downloads</strong>, select that case's <code>.txt</code> file and select <strong>Open</strong>. Look for the filename under <strong>Uploaded files</strong>. Wait until it is no longer grayed out. Leave other sources empty and <strong>Search all websites</strong> off for the first test.</li>
+            <li>Scroll down to <strong>Knowledge</strong> on the same form. Select <strong>Add knowledge</strong> and choose the option to upload a file from your device (or drop the file onto the area), not the cloud files option. This makes the file part of the agent's knowledge rather than an attachment for one chat.</li>
+            <li>In the file picker, open <strong>Downloads</strong>, select that case's <code>.txt</code> file and select <strong>Open</strong>. Look for the filename in the <strong>Knowledge</strong> section. Wait until it is no longer grayed out. Leave other sources empty and <strong>Web search</strong> off for the first test.</li>
             <li>In <strong>Try it</strong> or <strong>Preview</strong>, paste the case's test prompt into the message box and select <strong>Send</strong>. Check the response against the uploaded file and its source IDs.</li>
             <li>Select <strong>New chat</strong> in the preview. Paste and send the edge-case prompt. If the agent oversteps, edit the relevant rule under <strong>Configure → Instructions</strong> and repeat the test in a fresh preview chat.</li>
             <li>When both tests pass, select <strong>Create</strong> in the builder header. Leave the agent private, return to this page and check <strong>Built and tested</strong> for that case.</li>
           </ol>
-          <p class="mr-meta">Can't find <strong>Upload</strong>? Check you're on <strong>Configure</strong>, not inside the preview chat. If upload is unavailable, paste the instructions and file contents into a new Copilot chat to test the wording. That won't create an agent. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#add-knowledge-sources" target="_blank" rel="noopener noreferrer">Open Microsoft's screenshot of the Knowledge section</a>.</p>
+          <p class="mr-meta">Can't find <strong>Add knowledge</strong>? Check you're on <strong>Configure</strong>, not inside the preview chat. If upload is unavailable, paste the instructions and file contents into a new Copilot chat to test the wording. That won't create an agent. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#add-knowledge-sources" target="_blank" rel="noopener noreferrer">Open Microsoft's screenshot of the Knowledge section</a>.</p>
         </details>
         <nav class="mr-actions" aria-label="Choose a use case">
           <a href="#briefing">Executive Briefing</a>
