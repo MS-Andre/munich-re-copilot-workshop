@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trail · Make Copilot yours</title>
-<link rel="stylesheet" href="assets/app.css?v=trail-context">
+<link rel="stylesheet" href="assets/app.css?v=trail-badge">
 <link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
 <nav class="rail" aria-label="Trail progress">
-  <div class="wrap">
-    <p class="rail-path" id="rail-path"></p>
+  <div class="wrap rail-layout">
+    <p class="rail-path">
+      <img id="rail-logo" alt="" width="18" height="18">
+      <strong id="rail-app"></strong>
+      <span class="rail-level" id="rail-level"></span>
+    </p>
     <ol id="rail"></ol>
   </div>
 </nav>
@@ -45,16 +49,26 @@
   document.title = `${T.name} · Make Copilot yours`;
 
   // ---------- progress rail ----------
-  $('#rail-path').textContent = `${T.app} · ${ADV.levels[level]}`;
+  $('#rail-logo').src = T.logo;
+  $('#rail-app').textContent = T.app;
+  $('#rail-level').textContent = ADV.levels[level];
   const rail = () => {
     const items = [['0', 'Base camp', null]].concat(T.steps.map((st, i) => [String(i + 1), st.title, i + 1]), [['quests', 'Side quests', 'q'], ['share', 'Share-out', 'share']]);
-    $('#rail').innerHTML = items.map(([id, label, n]) => {
+    const list = $('#rail');
+    list.innerHTML = items.map(([id, label, n]) => {
       const done = n === 'q' ? T.sideQuests.some((q) => ADV.state.quests[q.id]) : n === 'share' ? !!ADV.state.seen[`${key}-share`] : n ? isDone(n) : false;
       const opt = false;
       const cur = String(s) === id;
       const icon = done ? '✓' : n === 'q' ? '★' : n === 'share' ? '🎤' : n || '⌂';
       return `<li class="${done ? 'done' : ''} ${opt ? 'opt' : ''}"><a href="${url(id)}" ${cur ? 'aria-current="step"' : ''}><span class="dot" aria-hidden="true">${icon}</span><span>${esc(label)}</span>${done ? '<span class="sr-only">(done)</span>' : ''}</a></li>`;
     }).join('');
+    const current = list.querySelector('[aria-current="step"]');
+    if (current) {
+      const step = current.getBoundingClientRect();
+      const viewport = list.getBoundingClientRect();
+      if (step.right > viewport.right) list.scrollLeft += step.right - viewport.right;
+      else if (step.left < viewport.left) list.scrollLeft += step.left - viewport.left;
+    }
   };
   rail();
 
