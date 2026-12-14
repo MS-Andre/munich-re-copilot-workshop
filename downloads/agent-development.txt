@@ -1,0 +1,19 @@
+Fictional workshop data. Team Members A and B do not represent real people.
+
+Learning catalog
+[L01] Data Modeling workshop, March 17, 2 hours, EUR 0 for employees. Prerequisite: basic SQL skills.
+[L02] Architecture Decisions learning partnership, April, 4 hours, EUR 0 for employees. Prerequisite: coordinate with a mentor.
+[L03] Accelerate program, starts in May, 6 hours per month, EUR 0 for employees. Prerequisites: a development goal, agreement on time commitments and confirmed attendance at the kickoff.
+
+Team profile
+[M01] Team Member A wants to develop data modeling skills and has documented basic SQL skills.
+[M02] Team Member B handles architecture decisions. No backup has been identified.
+
+Conversation notes
+[N01] The manager promised Team Member A to look up the prerequisites and time commitment for Accelerate.
+[N02] Team Member A first wants to see how the training would fit into the next project phase. Nothing has been booked.
+
+Team pulse survey (extension)
+[Q01] Aggregate result: The team sees collaboration as a strength.
+[Q02] Aggregate result: The team wants to get better at prioritizing competing tasks.
+[Q03] Anonymous comment: "More notice before changes would help."

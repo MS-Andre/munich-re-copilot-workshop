@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Rough slide: Q3 results</title>
+  <rect width="960" height="540" fill="white"/>
+  <g fill="#242424" font-family="Segoe UI, sans-serif">
+    <text x="54" y="95" font-size="46">Q3 results</text>
+    <text x="54" y="184" font-size="28">Written premiums: EUR 4,125m vs plan of EUR 4,060m</text>
+    <text x="54" y="236" font-size="28">Combined ratio: 96.4% vs plan of 93.9%</text>
+    <text x="54" y="494" font-size="16">Fictional practice figures</text>
+  </g>
+</svg>

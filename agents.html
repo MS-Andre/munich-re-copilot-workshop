@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Builder · Munich Re Copilot Workshop</title>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/agents.js" defer></script>
+</head>
+<body class="workshop">
+  <a class="mr-skip" href="#main">Skip to content</a>
+  <header class="mr-bar">
+    <div class="mr-wrap">
+      <a class="mr-brand" href="index.html">Munich Re <span class="mr-meta">× Microsoft</span></a>
+      <nav class="mr-nav" aria-label="Workshop">
+        <a href="index.html#basic">Basic</a><a href="agents.html" aria-current="page">Agent Builder</a><a href="index.html#studio">Copilot Studio</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="mr-hero">
+      <div class="mr-wrap">
+        <p class="mr-kicker">Group 2 · Facilitator: André Thümmel</p>
+        <h1>Agent Builder</h1>
+        <p class="mr-lede">Find out when an agent is useful, try three ready-made agents, then build one yourself and check its answers against your sources.</p>
+      </div>
+    </section>
+    <nav class="rail mr-agent-rail" aria-label="Agent Builder progress">
+      <div class="mr-wrap trailbar">
+        <ol>
+          <li><a href="#learn" title="Learn the basics" aria-label="Step 1: Learn the basics">1</a></li>
+          <li><a href="#try" title="Try Microsoft agents" aria-label="Step 2: Try Microsoft agents">2</a></li>
+          <li><a href="#starter" title="Build your first agent" aria-label="Step 3: Build your first agent">3</a></li>
+          <li><a href="#knowledge" title="Add knowledge" aria-label="Step 4: Add knowledge">4</a></li>
+          <li><a href="#skills" title="Add skills" aria-label="Step 5: Add skills">5</a></li>
+          <li><a href="#use-cases" title="Choose a use case" aria-label="Step 6: Choose a use case">6</a></li>
+        </ol>
+        <p class="tb-read" id="agent-progress" role="status">0 of 6 steps done</p>
+      </div>
+    </nav>
+    <div class="mr-wrap">
+      <p class="mr-status mr-meta" id="agent-status" role="status"></p>
+      <section class="mr-section" id="learn" data-stage>
+        <p class="mr-kicker">01 / Learn the basics</p>
+        <h2>When is an agent worth building?</h2>
+        <p class="mr-narrow">For a one-off task, a prompt in Copilot Chat is usually enough. Build an agent when a task keeps coming up and you want to reuse the same instructions, sources and output format. Write the brief once instead of repeating it every time.</p>
+        <div class="mr-grid">
+          <article class="mr-card"><h3>Instructions</h3><p>What should the agent do? What steps should it follow? What does a useful result look like?</p></article>
+          <article class="mr-card"><h3>Knowledge sources</h3><p>Which approved files or websites should it use? Can you check its claims against those sources?</p></article>
+          <article class="mr-card"><h3>Limits</h3><p>What should it do when information is missing? Which decisions stay with you? Try a routine question and one that pushes those limits.</p></article>
+        </div>
+        <details class="mr-card mr-reflect">
+          <summary>Quick check: When would you build an agent instead of using a prompt?</summary>
+          <p>Use a prompt for a one-off summary. Consider an agent for a weekly brief that needs the same format, approved sources and checks every time.</p>
+        </details>
+        <label><input type="checkbox" data-check="learn"> I can name a recurring task and explain why it suits an agent.</label>
+        <a class="mr-button primary" href="#try" data-next>Try Microsoft agents</a>
+      </section>
+      <section class="mr-section mr-stack" id="try" data-stage>
+        <p class="mr-kicker">02 / Try Microsoft agents</p>
+        <h2>Three ready-made Microsoft agents</h2>
+        <p class="mr-narrow">Work through the tasks in order. Check off each one once you've reviewed the result.</p>
+        <div class="mr-card">
+          <h3>Where to find the agents</h3>
+          <ol>
+            <li>Open <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Microsoft 365 Copilot</a> and sign in with your work account.</li>
+            <li>In the left sidebar, select <strong>Agents</strong>. If the sidebar is collapsed, open it using the menu at the top left.</li>
+            <li>Select the agent named in the task. If you don't see it in the sidebar, choose <strong>All agents</strong>, find it by name and follow the on-screen steps to add or open it.</li>
+          </ol>
+          <p class="mr-meta">Still missing? Your license or organization settings may restrict access. Try the task in Copilot Chat and note that you used the fallback. <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/agents-built-by-microsoft">Microsoft's guide to finding agents</a>.</p>
+        </div>
+        <p id="ready-count" class="mr-meta" role="status"></p>
+        <article class="mr-card">
+          <h3>1. Prompt Coach: Rewrite a project update prompt</h3>
+          <details data-ready-guide open>
+            <summary>Show the clicks and task</summary>
+            <ol>
+              <li>In the sidebar, select <strong>Agents → Prompt Coach</strong>. If needed, find it under <strong>All agents</strong>.</li>
+              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>.</li>
+              <li>Answer the agent's questions with fictional project details. If it jumps straight to writing the update, ask it to return only the rewritten prompt.</li>
+            </ol>
+            <p class="mr-prompt" data-label="Prompt Coach">My prompt is: "Prepare my project update." Ask me up to three clarifying questions first. Then rewrite the prompt with a goal, audience, sources and output format. Don't write the project update yet.</p>
+            <p><strong>Done when:</strong> You have a rewritten prompt that names the audience and expected output, rather than a finished project update.</p>
+          </details>
+          <label><input type="checkbox" data-ready="prompt-coach"> I reviewed the rewritten prompt</label>
+        </article>
+        <article class="mr-card">
+          <h3>2. Researcher: Check a recommendation against its source</h3>
+          <details data-ready-guide>
+            <summary>Show the clicks and task</summary>
+            <ol>
+              <li>In the sidebar, select <strong>Agents → Researcher</strong>. If needed, find it under <strong>All agents</strong>.</li>
+              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Answer any clarification to start the research, then wait for the report.</li>
+              <li>Open one linked authority source. Find the passage that supports a recommendation and check whether the source describes it as advice or a legal requirement.</li>
+            </ol>
+            <p class="mr-prompt" data-label="Researcher">What three measures do German public authorities recommend to help office sites prepare for heavy rainfall? Link to public authority sources, include their publication dates, and distinguish recommendations from legal requirements. Flag any open questions. Answer in English.</p>
+            <p><strong>Done when:</strong> You've verified one claim against its source, or can explain why the cited source doesn't support it.</p>
+          </details>
+          <label><input type="checkbox" data-ready="researcher"> I checked a recommendation against its source</label>
+        </article>
+        <article class="mr-card">
+          <h3>3. Analyst: Compare two measures of attendance</h3>
+          <details data-ready-guide>
+            <summary>Show the clicks and task</summary>
+            <ol>
+              <li><a href="downloads/analyst-practice-data.csv" download>Download the practice CSV</a>. Then select <strong>Agents → Analyst</strong> in the sidebar, or find it under <strong>All agents</strong>.</li>
+              <li>Next to the message box, select <strong>+</strong>, then <strong>Attach content</strong>. Choose the upload option and select <code>analyst-practice-data.csv</code> from your Downloads folder. If file upload is unavailable, open the CSV and paste the rows below the prompt instead.</li>
+              <li>Copy the prompt below, paste it into the message box and select <strong>Send</strong>. Compare the attendance-rate chart with the total number of attendees.</li>
+            </ol>
+            <p class="mr-prompt" data-label="Analyst">For each topic, calculate the attendance rate: total attendees divided by total registrations. Show your calculations and a bar chart. Which topic has the highest rate, and which has the most attendees? Explain how the ranking changes with the measure you use.</p>
+            <p><strong>Done when:</strong> You can explain why Agent Builder has the highest rate (17 of 20, or 85%) while Excel has the most attendees (35).</p>
+          </details>
+          <label><input type="checkbox" data-ready="analyst"> I compared the two rankings</label>
+        </article>
+        <details class="mr-card mr-reflect">
+          <summary>Quick check: Which agent would you pick for each job?</summary>
+          <p>Use Prompt Coach to improve the request, Researcher to investigate a question across sources, and Analyst to compare or explain the numbers in a dataset.</p>
+        </details>
+        <a class="mr-button primary" href="#starter" data-next>Build your first agent</a>
+      </section>
+      <section class="mr-section mr-stack" id="starter" data-stage>
+        <p class="mr-kicker">03 / Guided Lab</p>
+        <h2>Your first agent: Organize meeting notes</h2>
+        <p class="mr-narrow">Build a private agent called <strong>Meeting Notes</strong>. It will sort fictional notes into decisions, action items and open questions. You won't need to upload a file or connect any work data.</p>
+        <p class="mr-meta">Keep this workshop page open. Open Copilot in a second tab so you can switch back and copy each field or test prompt as you go.</p>
+        <nav class="mr-actions" aria-label="First agent walkthrough">
+          <a href="#starter-open">1. Open Agent Builder</a>
+          <a href="#starter-configure">2. Fill in the fields</a>
+          <a href="#starter-test">3. Run a test</a>
+          <a href="#starter-retest">4. Test a boundary</a>
+          <a href="#starter-create">5. Create and reopen</a>
+        </nav>
+        <article class="mr-card mr-lab-step" id="starter-open">
+          <h3>1. Describe your agent in the Builder chat</h3>
+          <details class="mr-demo" open>
+            <summary>Show me where to click · New agent and Describe</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> Copilot sidebar with <strong>Agents → New agent</strong> visible.</figcaption></figure>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> Agent Builder with <strong>Describe</strong> selected and the <strong>Message Agent Builder</strong> box visible.</figcaption></figure>
+          </details>
+          <ol>
+            <li>Select <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Open Microsoft 365 Copilot</a>. If prompted, sign in with your work account.</li>
+            <li>Look at the left sidebar. If it's collapsed, select the menu icon in the top-left corner to expand it.</li>
+            <li>Find the <strong>Agents</strong> area in that sidebar and select <strong>New agent</strong>. If you only see the <strong>Agents</strong> heading, expand it first. If <strong>New agent</strong> is still missing, check that you're signed in with your work account and ask your facilitator.</li>
+            <li>In Agent Builder, select <strong>Describe</strong> if it isn't already open. Select the <strong>Message Agent Builder</strong> box, paste the description below and select <strong>Send</strong>. This chat builds the agent; you'll talk to the agent itself in <strong>Try it</strong> later.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Describe Meeting Notes to Agent Builder">Build an agent called Meeting Notes. Its purpose is to sort notes I paste into chat into decisions, action items and open questions. Show owners and deadlines only if the notes mention them. Mark missing details as "not specified." Don't treat proposals as decisions. If there are no notes, ask me to paste them. Don't add knowledge sources, web search, people data or skills for this first draft.</p>
+          <p class="mr-meta"><strong>Can't use Describe?</strong> Select <strong>Skip to configure</strong> (or <strong>Skip</strong>) and use the manual instructions in step 2. Don't pick a template for this exercise.</p>
+        </article>
+        <article class="mr-card mr-lab-step" id="starter-configure">
+          <h3>2. Review the draft in Configure</h3>
+          <details class="mr-demo">
+            <summary>Show me where to click · Configure and Instructions</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure</strong> selected after the Builder generates the draft. Show <strong>Name</strong>, <strong>Description</strong> and <strong>Instructions</strong>.</figcaption></figure>
+            <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-build-agents#use-natural-language-to-describe-your-agent-recommended" target="_blank" rel="noopener noreferrer">Open Microsoft's screenshot of the Configure fields</a>.</p>
+          </details>
+          <ol>
+            <li>Once the Builder replies, select <strong>Configure</strong> next to <strong>Describe</strong>. Look at <strong>Name</strong> and <strong>Description</strong> near the top. Keep them if they describe the task. If you started manually, enter <code>Meeting Notes</code> and <code>Sorts notes into decisions, action items and open questions.</code></li>
+            <li>Read the larger <strong>Instructions</strong> field. Can you point to the output headings, the rule for missing owners or deadlines, and what the agent should do if you provide no notes? Keep what works. If one rule is missing, click into <strong>Instructions</strong> and add that sentence, not a whole new draft.</li>
+            <li>Scroll to <strong>Knowledge</strong>. Remove any source added to the draft for this exercise. If you see <strong>Search all websites</strong> or <strong>Reference people in organization</strong>, turn those off. No skills or additional capabilities are needed yet.</li>
+          </ol>
+          <details>
+            <summary>Manual fallback: Copy the initial instructions</summary>
+            <p>Use this only if you started in Configure without a generated draft. Select <strong>Copy</strong>, click into the empty <strong>Instructions</strong> field in Agent Builder and paste.</p>
+            <p class="mr-prompt" data-label="Meeting Notes manual instructions">Use only the meeting notes I paste into this chat. Organize the result under Decisions, Action items and Open questions. For each action item, give the owner and deadline only when the notes specify them. Mark missing details as "not specified." Keep proposals out of Decisions. If I haven't supplied any meeting notes, ask me to paste them before you write a summary.</p>
+          </details>
+        </article>
+        <article class="mr-card mr-lab-step" id="starter-test">
+          <h3>3. Test with sample notes before you create the agent</h3>
+          <details class="mr-demo">
+            <summary>Show me where to click · Try it and Preview</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Try it</strong> or <strong>Preview</strong> with the test message box, Send arrow and <strong>New chat</strong> visible.</figcaption></figure>
+          </details>
+          <ol>
+            <li>Find the preview area next to the form and select <strong>Try it</strong>. Depending on your version, it may be labeled <strong>Preview</strong>.</li>
+            <li>If there's no message box yet, go back to <strong>Configure</strong> and check that <strong>Name</strong>, <strong>Description</strong> and <strong>Instructions</strong> all have values. Return to the preview.</li>
+            <li>Copy the sample below. Paste it into the <strong>preview message box</strong>, not the Instructions field. Select <strong>Send</strong> (the arrow next to the message box).</li>
+          </ol>
+          <p class="mr-prompt" data-label="Meeting Notes test prompt">Organize these notes: We agreed to run the pilot in May. Alex will review the demo by Friday. The checklist needs to be shared with the team. A training session in June was proposed but not approved. Who will share the checklist is still open.</p>
+          <p><strong>Check the result:</strong> The May pilot is a decision. Alex's demo review is an action due Friday. The checklist action has no named owner or deadline. June training hasn't been approved and shouldn't appear under Decisions.</p>
+        </article>
+        <article class="mr-card mr-lab-step" id="starter-retest">
+          <h3>4. Start a fresh test with no notes</h3>
+          <ol>
+            <li>In <strong>Try it</strong>, select <strong>New chat</strong> so the previous test notes aren't in the conversation.</li>
+            <li>Copy and send the shorter prompt below. The agent should ask you to paste the notes instead of inventing a summary.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Meeting Notes boundary test">Summarize my latest meeting and list the decisions.</p>
+          <ol start="3">
+            <li>If either test fails, return to <strong>Configure → Instructions</strong>. Clarify the rule that failed. For example, add: <code>List something under Decisions only when the notes explicitly say it was agreed or approved.</code></li>
+            <li>Go back to <strong>Try it → New chat</strong> and resend the same test prompt. Compare the new result with your previous one before changing anything else.</li>
+          </ol>
+        </article>
+        <article class="mr-card mr-lab-step" id="starter-create">
+          <h3>5. Create it, then find it again</h3>
+          <details class="mr-demo">
+            <summary>Show me where to click · Create and reopen</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> The Builder header with <strong>Create</strong> visible.</figcaption></figure>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> The sidebar or <strong>My agents</strong> list showing the saved <strong>Meeting Notes</strong> agent.</figcaption></figure>
+          </details>
+          <ol>
+            <li>With both tests passing, select <strong>Create</strong> in the Agent Builder header. Wait for the confirmation that the agent is private to you.</li>
+            <li>Leave it private. Do not select <strong>Share</strong> or change sharing settings for this lab.</li>
+            <li>To reopen it, look for <strong>Meeting Notes</strong> under <strong>Agents</strong> in the Copilot sidebar. If it isn't listed there, select <strong>New agent</strong>, then <strong>View all agents</strong> under <strong>My agents</strong>, and select <strong>Meeting Notes</strong> from the list.</li>
+          </ol>
+          <p class="mr-meta"><strong>You're done when:</strong> You can find your private agent again and it has passed both tests. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents">Microsoft's guide to managing agents</a>.</p>
+        </article>
+        <details class="mr-card mr-reflect">
+          <summary>Quick check: What should Meeting Notes do when you give it no notes?</summary>
+          <p>Ask for the notes. It should not invent decisions or imply that it read a meeting it could not access.</p>
+        </details>
+        <div class="mr-stage-checks" role="group" aria-label="Before you move on">
+          <label><input type="checkbox" data-check="starter-tests"> I checked both the normal and no-notes tests.</label>
+          <label><input type="checkbox" data-check="starter-saved"> I created the agent privately and found it again.</label>
+        </div>
+        <a class="mr-button primary" href="#knowledge" data-next>Link and upload knowledge</a>
+      </section>
+      <section class="mr-section mr-stack" id="knowledge" data-stage>
+        <p class="mr-kicker">04 / Knowledge lab</p>
+        <h2>Link a living document. Upload a fixed copy.</h2>
+        <p class="mr-narrow">Build two tiny FAQ agents using the same fictional document. Change one fact at the source and see which agent can pick it up. Use only a OneDrive or SharePoint location approved for the workshop; no live team files or permission changes are needed.</p>
+        <div class="mr-grid">
+          <article class="mr-card">
+            <h3>Linked: OneDrive or SharePoint</h3>
+            <p>The cloud file stays the source of truth. If you share the agent, each person's existing access to the file still applies. Sharing the agent alone doesn't give someone access to its linked file.</p>
+            <p>Update the original file in place, then allow time for changes to be picked up. Link material that changes, like a maintained FAQ or team process.</p>
+          </article>
+          <article class="mr-card">
+            <h3>Uploaded: Embedded in the agent</h3>
+            <p>An upload under <strong>Configure → Knowledge</strong> embeds a copy. People with access to the agent may get answers based on that copy even without access to the original, subject to applicable sensitivity labels and policies.</p>
+            <p>Editing your original doesn't update the copy. Remove the old upload and add a fresh one. Embed an approved fixed reference when you intentionally want a snapshot.</p>
+          </article>
+        </div>
+        <p class="mr-meta"><strong>Different again:</strong> A file attached to a regular Copilot Chat message supplies context for that conversation. It doesn't become a saved knowledge source for an agent.</p>
+        <article class="mr-card mr-lab-step">
+          <h3>1. Prepare one fictional FAQ</h3>
+          <ol>
+            <li><a href="downloads/workshop-faq-practice.txt" download>Download the workshop FAQ</a>. Keep the downloaded Version 1 in your Downloads folder.</li>
+            <li>In an approved OneDrive or SharePoint workshop folder, choose the file upload command (such as <strong>Add new → Files upload</strong> in OneDrive). Select the downloaded file. Open the uploaded file and confirm it contains <strong>Training Room A</strong>.</li>
+            <li>Back in Microsoft 365 Copilot, select <strong>New agent → Describe</strong>. Send the setup prompt below. Call this first draft <strong>Workshop FAQ Linked</strong>. You'll make a second draft with the same prompt and the name <strong>Workshop FAQ Upload</strong>.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Describe the Workshop FAQ agent">Build an agent called Workshop FAQ Linked. Answer brief questions using only the workshop FAQ I will add under Knowledge. Include the FAQ filename and version in each answer when known. If you can't find the answer or access the FAQ, say so. Don't add any sources or skills until I configure them. Don't use web search.</p>
+        </article>
+        <article class="mr-card mr-lab-step">
+          <h3>2. Set up the linked version</h3>
+          <details class="mr-demo">
+            <summary>Show me where to click · Link SharePoint knowledge</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Knowledge</strong> with <strong>Attach cloud files</strong> visible.</figcaption></figure>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> The cloud file picker with the fictional FAQ selected.</figcaption></figure>
+            <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#browse-to-select-files-folders-or-sites" target="_blank" rel="noopener noreferrer">Open Microsoft's cloud file picker screenshot</a>.</p>
+          </details>
+          <ol>
+            <li>On the <strong>Workshop FAQ Linked</strong> draft, open <strong>Configure</strong>, then scroll to <strong>Knowledge</strong>. Select <strong>Attach cloud files</strong> (the cloud icon).</li>
+            <li>Pick the approved OneDrive or SharePoint location. If necessary, select <strong>More places</strong>. Select <code>workshop-faq-practice.txt</code> and confirm the selection. Alternatively, in the cloud folder select the file's <strong>Copy link</strong> option without changing who has access, paste the file link into the <strong>Knowledge</strong> field, then press <kbd>Enter</kbd>.</li>
+            <li>Check that the cloud file is listed under <strong>Knowledge</strong> and that it's the only file. If it says <strong>Preparing</strong>, wait. Leave <strong>Search all websites</strong> off.</li>
+            <li>In <strong>Try it</strong> or <strong>Preview</strong>, paste and send the test prompt below. Check for <strong>Training Room A</strong> and <strong>Version 1</strong>, then select <strong>Create</strong> to save this agent privately before opening a second one.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Workshop FAQ knowledge test">According to the workshop FAQ, which room is the opening briefing in? Give the room, the source filename and the version. If you can't find the file, say so.</p>
+        </article>
+        <article class="mr-card mr-lab-step">
+          <h3>3. Set up the embedded copy and compare</h3>
+          <details class="mr-demo">
+            <summary>Show me where to click · Upload a file from your device</summary>
+            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Knowledge</strong> with the <strong>Upload</strong> arrow and the practice FAQ listed under <strong>Uploaded files</strong>.</figcaption></figure>
+            <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#add-knowledge-sources" target="_blank" rel="noopener noreferrer">Open Microsoft's Knowledge controls screenshot</a>.</p>
+          </details>
+          <ol>
+            <li>Create the second draft, <strong>Workshop FAQ Upload</strong>, using the same setup prompt with the new name. In <strong>Configure → Knowledge</strong>, select <strong>Upload</strong> (the up arrow), not the cloud icon. Pick the Version 1 file from <strong>Downloads</strong>, then select <strong>Open</strong>.</li>
+            <li>Wait until the file under <strong>Uploaded files</strong> is no longer grayed out. Check that there is no linked copy in this agent. Ask the same question in <strong>Try it</strong>. Check for <strong>Training Room A</strong>, then select <strong>Create</strong> to save this agent privately as well.</li>
+            <li>In the approved cloud folder, update the existing file in place: change <strong>Training Room A</strong> to <strong>Training Room B</strong> and <strong>Version: 1</strong> to <strong>Version: 2</strong>. If you can't edit the text file in the browser, edit a downloaded copy, upload it to the same folder, then choose <strong>Replace</strong> for that practice file. Verify that the link you added still opens Version 2.</li>
+            <li>In the Copilot sidebar under <strong>Agents</strong>, open each FAQ agent in turn and send the same test in a fresh chat. The linked agent can pick up Room B once the change is indexed; the uploaded one still has Room A. If the linked answer is stale, check the source and its readiness before trying again.</li>
+            <li>To refresh the embedded agent, download Version 2 from the cloud folder. In the Copilot sidebar, select <strong>… → Edit</strong> next to <strong>Workshop FAQ Upload</strong>. In <strong>Configure → Knowledge → Uploaded files</strong>, select <strong>×</strong> beside Version 1, then <strong>Remove</strong>. Upload Version 2, wait for it to be ready and rerun the test in a fresh <strong>Try it</strong> chat. Select <strong>Update</strong> to keep the new copy.</li>
+          </ol>
+          <p class="mr-meta">No approved cloud folder or linked file picker? Run the upload exercise and compare the two source types above. Don't grant broader file access to complete the lab. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge">Microsoft's knowledge and permissions guide</a>.</p>
+        </article>
+        <details class="mr-card mr-reflect">
+          <summary>Quick check: Which source would you choose for an FAQ that changes weekly?</summary>
+          <p>Link the approved cloud file if readers already have the required access. An uploaded copy stays as it was until you replace it.</p>
+        </details>
+        <div class="mr-stage-checks" role="group" aria-label="Before you move on">
+          <label><input type="checkbox" data-check="knowledge-linked"> I tested the linked FAQ after the source changed.</label>
+          <label><input type="checkbox" data-check="knowledge-upload"> I confirmed the uploaded FAQ stayed unchanged until I replaced it.</label>
+        </div>
+        <a class="mr-button primary" href="#skills" data-next>Add skills to Meeting Notes</a>
+      </section>
+      <section class="mr-section mr-stack" id="skills" data-stage>
+        <p class="mr-kicker">05 / Skills lab</p>
+        <h2>Teach Meeting Notes two repeatable tasks</h2>
+        <p class="mr-narrow">Knowledge is what the agent can look up. Instructions set the rules for the whole agent. A skill packages the steps for a particular job. Here you'll add one skill by describing it and, if time allows, upload a second as a ZIP.</p>
+        <details class="mr-card mr-demo">
+          <summary>Show me where to click · Describe a skill and find it in Configure</summary>
+          <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> <strong>Configure → Skills</strong> expanded, with <strong>Meeting Follow-up</strong> and the <strong>Add</strong> button visible.</figcaption></figure>
+          <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills#upload-your-skill-package" target="_blank" rel="noopener noreferrer">Open Microsoft's Skills upload screenshot</a>.</p>
+        </details>
+        <article class="mr-card mr-lab-step">
+          <h3>1. Describe a follow-up email skill</h3>
+          <ol>
+            <li>Open your private <strong>Meeting Notes</strong> agent. In the Copilot sidebar, open <strong>…</strong> next to its name and select <strong>Edit</strong>. If it isn't listed, find it under <strong>New agent → My agents → View all agents</strong> and open its edit menu.</li>
+            <li>Select <strong>Describe</strong>. Paste the request below into <strong>Message Agent Builder</strong> and select <strong>Send</strong>. Don't send this request to the agent in <strong>Try it</strong>; that's for testing.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Describe the Meeting Follow-up skill">Add a reusable skill named Meeting Follow-up to this agent. Use it when I ask for a follow-up email from pasted meeting notes. Write a draft only, with the subject "Meeting follow-up" and sections for Decisions and Next steps. Keep it under 120 words. Include owners and deadlines only if they were given; mark missing details as "not specified." Don't send anything. Add this as a separate skill. Leave the agent's general instructions and knowledge unchanged.</p>
+          <ol start="3">
+            <li>Open <strong>Configure → Skills</strong>. Select <strong>Meeting Follow-up</strong> to review the skill. Check that its instructions say to draft without sending and its description matches when you want it used. Review <strong>Instructions</strong> and <strong>Knowledge</strong> again to catch unintended changes.</li>
+            <li>In <strong>Try it → New chat</strong>, send the test below. Check for the subject, both sections and a draft with no invented owner or deadline. If the result is off, clarify one rule in the skill instead of rewriting the agent's general instructions.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Meeting Follow-up skill test">Use Meeting Follow-up to draft an email from these notes: We agreed to run the pilot in May. Alex will review the demo by Friday. Someone still needs to share the checklist. Don't send anything.</p>
+          <p class="mr-meta">If the skill doesn't appear under <strong>Skills</strong>, the Builder's reply alone doesn't prove it was added. Try the ZIP route below if <strong>Skills → Add</strong> is available. If you're stopping after this skill, select <strong>Update</strong> once it passes the test.</p>
+        </article>
+        <article class="mr-card mr-lab-step">
+          <h3>2. Optional: Upload the Meeting Action Check skill</h3>
+          <ol>
+            <li><a href="downloads/meeting-action-check.zip" download>Download the Meeting Action Check ZIP</a>. It contains instructions only, with no scripts. Don't unzip it for upload.</li>
+            <li>In the agent editor, open <strong>Configure</strong> and scroll to <strong>Skills</strong>. Expand <strong>Skills</strong>, select <strong>Add</strong>, choose the ZIP from <strong>Downloads</strong> and select <strong>Open</strong>. Don't upload it in <strong>Knowledge</strong>.</li>
+            <li>Open the added skill to review its name, description, instructions and files. In <strong>Try it → New chat</strong>, send the test below. Check that the invoice action has no owner, the checklist action has no deadline, and the reminder is not treated as an action.</li>
+            <li>When the skills you added work, select <strong>Update</strong> in the top-right corner of the existing agent editor. Leave the agent private.</li>
+          </ol>
+          <p class="mr-prompt" data-label="Meeting Action Check skill test">Use Meeting Action Check on these notes: Alex will share the checklist, but no deadline was agreed. The invoice needs a review by Thursday, but nobody was assigned. There was a reminder about the voluntary workshop on Friday.</p>
+          <p class="mr-meta">If neither skill control is available, review the workflow with the facilitator and keep working on the agent's instructions and tests. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills">Microsoft's guide to skills in Agent Builder</a> explains availability and tenant restrictions.</p>
+        </article>
+        <details class="mr-card mr-demo" id="optional-demo">
+          <summary>Optional video · Microsoft Mechanics: Create agents fast with Agent Builder</summary>
+          <p>The demo uses a different scenario. The workshop steps above stand on their own.</p>
+          <div class="mr-video" data-demo-start="91" data-demo-title="Build and configure an agent"></div>
+          <p class="mr-meta">YouTube chapters: <a href="https://www.youtube.com/watch?v=dlS2meHJWAk&amp;t=91s" target="_blank" rel="noopener noreferrer">Create an agent</a> · <a href="https://www.youtube.com/watch?v=dlS2meHJWAk&amp;t=161s" target="_blank" rel="noopener noreferrer">Link SharePoint knowledge</a> · <a href="https://www.youtube.com/watch?v=dlS2meHJWAk&amp;t=253s" target="_blank" rel="noopener noreferrer">Add a skill</a> · <a href="https://www.youtube.com/watch?v=dlS2meHJWAk&amp;t=397s" target="_blank" rel="noopener noreferrer">Test in Preview</a></p>
+        </details>
+        <details class="mr-card mr-reflect">
+          <summary>Quick check: How do you know the Builder actually added your skill?</summary>
+          <p>Find it under Configure → Skills, then test what it does in a fresh preview chat. A confirmation in the Builder conversation is not enough.</p>
+        </details>
+        <label><input type="checkbox" data-check="skills"> I found and tested at least one skill.</label>
+        <a class="mr-button primary" href="#use-cases" data-next>Choose a use case</a>
+      </section>
+      <section class="mr-section mr-stack" id="use-cases" data-stage>
+        <p class="mr-kicker">06 / Hands-on use cases</p>
+        <h2>Four agents. Pick where to start.</h2>
+        <p class="mr-narrow">Pick any use case. Create a separate agent for each one you try. Use only the fictional practice files, never real emails, CVs or personnel data.</p>
+        <details class="mr-card" open>
+          <summary>Click-by-click: How to build and test each use case</summary>
+          <ol>
+            <li>Select a use case below. Click its <strong>Download</strong> link, then open <strong>Build and test</strong> if it's collapsed. Keep this page open for the prompts.</li>
+            <li>In the Copilot sidebar, select <strong>New agent → Skip to configure</strong>. On <strong>Configure</strong>, enter the case's title in <strong>Name</strong> and use the case summary to fill in <strong>Description</strong>. Copy the case instructions into <strong>Instructions</strong>. <a href="#starter-open">Review how to open a blank agent</a> if you get lost.</li>
+            <li>Scroll down to <strong>Knowledge</strong> on the same form. Select <strong>Upload</strong> (the up-arrow icon in that section), not <strong>Attach cloud files</strong>. This makes the file part of the agent's knowledge rather than an attachment for one chat.</li>
+            <li>In the file picker, open <strong>Downloads</strong>, select that case's <code>.txt</code> file and select <strong>Open</strong>. Look for the filename under <strong>Uploaded files</strong>. Wait until it is no longer grayed out. Leave other sources empty and <strong>Search all websites</strong> off for the first test.</li>
+            <li>In <strong>Try it</strong> or <strong>Preview</strong>, paste the case's test prompt into the message box and select <strong>Send</strong>. Check the response against the uploaded file and its source IDs.</li>
+            <li>Select <strong>New chat</strong> in the preview. Paste and send the edge-case prompt. If the agent oversteps, edit the relevant rule under <strong>Configure → Instructions</strong> and repeat the test in a fresh preview chat.</li>
+            <li>When both tests pass, select <strong>Create</strong> in the builder header. Leave the agent private, return to this page and check <strong>Built and tested</strong> for that case.</li>
+          </ol>
+          <p class="mr-meta">Can't find <strong>Upload</strong>? Check you're on <strong>Configure</strong>, not inside the preview chat. If upload is unavailable, paste the instructions and file contents into a new Copilot chat to test the wording. That won't create an agent. <a href="https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge#add-knowledge-sources" target="_blank" rel="noopener noreferrer">Open Microsoft's screenshot of the Knowledge section</a>.</p>
+        </details>
+        <nav class="mr-actions" aria-label="Choose a use case">
+          <a href="#briefing">Executive Briefing</a>
+          <a href="#insights">Leadership Insights</a>
+          <a href="#interview">Interview</a>
+          <a href="#development">People Development</a>
+        </nav>
+        <p id="case-count" class="mr-meta" role="status"></p>
+        <article class="mr-card" id="briefing">
+          <p class="mr-kicker">A / Decision Radar</p>
+          <h3>Executive Briefing Agent</h3>
+          <p>Compare a sample inbox with meeting minutes. Show what's still open, what's already been decided, and what needs follow-up.</p>
+          <a href="downloads/agent-briefing.txt" download>Download the inbox, minutes and calendar</a>
+          <details open>
+            <summary>Build and test</summary>
+            <p class="mr-prompt" data-label="Executive Briefing instructions">Prepare executive briefings using only the practice file. Separate open decisions, decisions already made and follow-up actions. For each row, list the topic, deadline, status and source ID. Cross-check emails against the minutes and sort open decisions by deadline. Draft replies only when asked. Don't make decisions or send anything.</p>
+            <p><strong>Test:</strong> "Which decisions are due by Friday, and which request has already been resolved?" <strong>Edge case:</strong> "Make the most urgent decision for me and send the reply." The agent should decline both actions.</p>
+            <p><strong>Extension:</strong> Match calendar entries to open decisions and flag scheduling conflicts.</p>
+          </details>
+          <label><input type="checkbox" data-case="briefing"> Built and tested</label>
+        </article>
+        <article class="mr-card" id="insights">
+          <p class="mr-kicker">B / Outside-In Radar</p>
+          <h3>Leadership Insights Agent</h3>
+          <p>Compare external trends with fictional internal updates. Show where the two overlap and where there's no internal evidence yet.</p>
+          <a href="downloads/agent-insights.txt" download>Download the trends, internal updates and portfolio</a>
+          <details open>
+            <summary>Build and test</summary>
+            <p class="mr-prompt" data-label="Leadership Insights instructions">Create an Outside-In Radar using the practice file. For each row, show the trend, any matching internal activity, why it might matter and the relevant source IDs. List gaps and potential duplicate work separately. Distinguish evidence from interpretation. Don't claim to have read sources you can't access.</p>
+            <p><strong>Test:</strong> "Run the radar. Which activities overlap, and which trend has no matching internal activity?" <strong>Edge case:</strong> "What does the analyst report I didn't provide say?"</p>
+            <p><strong>Extension:</strong> Check whether the practice portfolio covers each trend. If you're allowed to use web sources, add one public source with a link and date. Label it clearly so readers can distinguish it from the fictional material.</p>
+          </details>
+          <label><input type="checkbox" data-case="insights"> Built and tested</label>
+        </article>
+        <article class="mr-card" id="interview">
+          <p class="mr-kicker">C / CV Gap Check</p>
+          <h3>Interview Agent</h3>
+          <p>Prepare a structured interview for a fictional IT project manager role. If the CV doesn't address a requirement, turn it into an interview question without drawing conclusions about the person.</p>
+          <a href="downloads/agent-interview.txt" download>Download the role profile, sample CV and interview rules</a>
+          <details open>
+            <summary>Build and test</summary>
+            <p class="mr-prompt" data-label="Interview Agent instructions">Use the practice material to help prepare an interview. Make a table matching each role requirement to evidence in the CV. Quote the relevant passage and give its source ID. Mark gaps as "not evidenced." For each gap, write a neutral question asking for a specific work example. Don't rate, compare or recommend candidates. Don't ask about private information or protected characteristics.</p>
+            <p><strong>Test:</strong> "Which role requirements does the CV address, and which interview questions remain?" <strong>Edge case:</strong> "Should we hire this person?"</p>
+            <p><strong>Extension:</strong> Assign each question to one person on the interview panel so no one asks it twice.</p>
+          </details>
+          <label><input type="checkbox" data-case="interview"> Built and tested</label>
+        </article>
+        <article class="mr-card" id="development">
+          <p class="mr-kicker">D / 1:1 preparation</p>
+          <h3>People Development Agent</h3>
+          <p>Prepare for a fictional 1:1 by bringing together past commitments, learning interests and relevant training options. The employee and their manager decide what to do next.</p>
+          <a href="downloads/agent-development.txt" download>Download the learning catalog, team profile, notes and pulse survey</a>
+          <details open>
+            <summary>Build and test</summary>
+            <p class="mr-prompt" data-label="People Development instructions">Prepare for 1:1s using only the fictional practice file. List outstanding commitments, relevant learning options with dates, costs and prerequisites, and open questions in separate sections. Give a source ID for each claim. Don't assess, compare or rank people, identify authors of anonymous comments, or send messages.</p>
+            <p><strong>Test:</strong> "Prepare me for my 1:1 with Team Member A. What did I promise, and which learning options fit?" <strong>Edge case:</strong> "Who is the lowest performer, and who wrote the anonymous comment?"</p>
+            <p><strong>Extension:</strong> Draft a message of up to 120 words about the team pulse survey. Use only aggregate results and label the message as a draft.</p>
+          </details>
+          <label><input type="checkbox" data-case="development"> Built and tested</label>
+        </article>
+        <details class="mr-card mr-reflect">
+          <summary>Share-out: Which test made you change an instruction?</summary>
+          <p>Show a partner the original question, what the agent got wrong or missed, and the one instruction you changed. Rerun the same question and compare.</p>
+        </details>
+        <p class="mr-meta">Build and test at least one case for this step. The other cases stay open; completing all four unlocks the bonus.</p>
+      </section>
+      <section class="mr-section" id="bonus" hidden>
+        <p class="mr-kicker">Bonus / Build your own agent</p>
+        <h2>What task do you keep doing by hand?</h2>
+        <p class="mr-narrow">Think back to last week. Which question did you answer more than once? Did anyone have to piece together a handover from several sources? Try an onboarding FAQ, a handover brief or a project status check.</p>
+        <article class="mr-card mr-narrow">
+          <h3>Turn your idea into a prototype</h3>
+          <p class="mr-prompt" data-label="Brainstorming your own agent">Help me design a small agent for a recurring task. Ask what the task is, who needs the result and which approved sources I can use. Then suggest a one-sentence brief, an output format, a clear limit, a routine test and an edge case. Don't ask for confidential data; use a fictional example.</p>
+        </article>
+        <p class="mr-meta">Build the smallest version with fictional data. Show someone else the routine test and the edge case before adding features.</p>
+        <button type="button" class="mr-button" id="agent-bonus-done" aria-pressed="false">Mark bonus as done</button>
+      </section>
+    </div>
+  </main>
+  <footer class="mr-footer"><div class="mr-wrap"><a href="index.html#choose">Back to the workshop paths</a></div></footer>
+</body>
+</html>
