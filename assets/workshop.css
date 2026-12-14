@@ -34,8 +34,9 @@
 .mr-bar { background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); }
 .mr-bar .mr-wrap, .mr-actions, .mr-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .mr-bar .mr-wrap { justify-content: space-between; padding-block: 16px; }
-.mr-bar .mr-brand { color: var(--cp-text); font-size: 1.15rem; font-weight: 700; text-decoration: none; }
-.mr-brand span { color: var(--cp-text-muted); font-size: .85rem; font-weight: 500; }
+.mr-bar .mr-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.mr-brand img { display: block; width: clamp(112px, 16vw, 144px); height: auto; }
+.mr-brand span { color: var(--cp-text-muted); font-size: .85rem; font-weight: 500; white-space: nowrap; }
 .workshop a { color: var(--cp-link); text-underline-offset: .22em; }
 .mr-nav a { color: var(--cp-text); font-size: .94rem; text-decoration: none; text-underline-offset: .35em; }
 .mr-nav a:hover, .mr-nav [aria-current] { color: var(--cp-link); text-decoration: underline; text-decoration-thickness: 2px; }
