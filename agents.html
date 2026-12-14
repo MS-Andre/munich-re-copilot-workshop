@@ -134,18 +134,29 @@
         <article class="mr-card mr-lab-step" id="starter-open">
           <h3>1. Describe your agent in the Builder chat</h3>
           <details class="mr-demo" open>
-            <summary>Show me where to click · New agent and Describe</summary>
-            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> Copilot sidebar with <strong>Agents → New agent</strong> visible.</figcaption></figure>
-            <figure class="mr-shot"><figcaption><strong>Screenshot placeholder:</strong> Agent Builder with <strong>Describe</strong> selected and the <strong>Message Agent Builder</strong> box visible.</figcaption></figure>
+            <summary>Show me where to click · Open a blank agent</summary>
+            <figure class="mr-shot">
+              <img src="assets/img/agent-builder/new-agent.png" alt="The Agents menu is open, with New agent at the bottom." width="683" height="453" loading="lazy">
+              <figcaption>In the Copilot sidebar, select <strong>Agents → New agent</strong>.</figcaption>
+            </figure>
+            <figure class="mr-shot">
+              <img src="assets/img/agent-builder/skip.png" alt="The Skip button is marked in red above the initial description field." width="968" height="441" loading="lazy">
+              <figcaption>Select <strong>Skip</strong> to start with a blank agent. Leave the initial description field empty.</figcaption>
+            </figure>
+            <figure class="mr-shot">
+              <img src="assets/img/agent-builder/blank-agent.png" alt="The blank agent editor shows the Builder chat on the left and the Configure panel with Instructions on the right." width="1285" height="817" loading="lazy">
+              <figcaption>Paste the workshop prompt into the <strong>Builder chat on the left</strong>. The panel on the right is where you review the draft in step 2.</figcaption>
+            </figure>
           </details>
           <ol>
             <li>Select <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Open Microsoft 365 Copilot</a>. If prompted, sign in with your work account.</li>
             <li>Look at the left sidebar. If it's collapsed, select the menu icon in the top-left corner to expand it.</li>
             <li>Find the <strong>Agents</strong> area in that sidebar and select <strong>New agent</strong>. If you only see the <strong>Agents</strong> heading, expand it first. If <strong>New agent</strong> is still missing, check that you're signed in with your work account and ask your facilitator.</li>
-            <li>In Agent Builder, select <strong>Describe</strong> if it isn't already open. Select the <strong>Message Agent Builder</strong> box, paste the description below and select <strong>Send</strong>. This chat builds the agent; you'll talk to the agent itself in <strong>Try it</strong> later.</li>
+            <li>On the first screen, select <strong>Skip</strong> (or <strong>Skip to configure</strong>). Leave the description field empty and don't pick a template.</li>
+            <li>In the blank agent editor, paste the prompt below into <strong>What would you like help with?</strong> in the Builder chat on the left and select <strong>Send</strong>. You'll test the agent itself in <strong>Try it</strong> later.</li>
           </ol>
           <p class="mr-prompt" data-label="Describe Meeting Notes to Agent Builder">Build an agent called Meeting Notes. Its purpose is to sort notes I paste into chat into decisions, action items and open questions. Show owners and deadlines only if the notes mention them. Mark missing details as "not specified." Don't treat proposals as decisions. If there are no notes, ask me to paste them. Don't add knowledge sources, web search, people data or skills for this first draft.</p>
-          <p class="mr-meta"><strong>Can't use Describe?</strong> Select <strong>Skip to configure</strong> (or <strong>Skip</strong>) and use the manual instructions in step 2. Don't pick a template for this exercise.</p>
+          <p class="mr-meta"><strong>No Builder chat?</strong> Use the manual instructions in step 2 to fill in the blank agent.</p>
         </article>
         <article class="mr-card mr-lab-step" id="starter-configure">
           <h3>2. Review the draft in Configure</h3>
@@ -155,13 +166,13 @@
             <p class="mr-meta"><a href="https://learn.microsoft.com/en-us/plugins/agent-builder-build-agents#use-natural-language-to-describe-your-agent-recommended" target="_blank" rel="noopener noreferrer">Open Microsoft's screenshot of the Configure fields</a>.</p>
           </details>
           <ol>
-            <li>Once the Builder replies, select <strong>Configure</strong> next to <strong>Describe</strong>. Look at <strong>Name</strong> and <strong>Description</strong> near the top. Keep them if they describe the task. If you started manually, enter <code>Meeting Notes</code> and <code>Sorts notes into decisions, action items and open questions.</code></li>
+            <li>Once the Builder replies, review <strong>Name</strong> and <strong>Description</strong> in <strong>Configure</strong>. Keep them if they describe the task. If you don't have a generated draft, enter <code>Meeting Notes</code> and <code>Sorts notes into decisions, action items and open questions.</code></li>
             <li>Read the larger <strong>Instructions</strong> field. Can you point to the output headings, the rule for missing owners or deadlines, and what the agent should do if you provide no notes? Keep what works. If one rule is missing, click into <strong>Instructions</strong> and add that sentence, not a whole new draft.</li>
             <li>Scroll to <strong>Knowledge</strong>. Remove any source added to the draft for this exercise. If you see <strong>Search all websites</strong> or <strong>Reference people in organization</strong>, turn those off. No skills or additional capabilities are needed yet.</li>
           </ol>
           <details>
             <summary>Manual fallback: Copy the initial instructions</summary>
-            <p>Use this only if you started in Configure without a generated draft. Select <strong>Copy</strong>, click into the empty <strong>Instructions</strong> field in Agent Builder and paste.</p>
+            <p>Use this only if you don't have a generated draft. Select <strong>Copy</strong>, click into the empty <strong>Instructions</strong> field in Agent Builder and paste.</p>
             <p class="mr-prompt" data-label="Meeting Notes manual instructions">Use only the meeting notes I paste into this chat. Organize the result under Decisions, Action items and Open questions. For each action item, give the owner and deadline only when the notes specify them. Mark missing details as "not specified." Keep proposals out of Decisions. If I haven't supplied any meeting notes, ask me to paste them before you write a summary.</p>
           </details>
         </article>
