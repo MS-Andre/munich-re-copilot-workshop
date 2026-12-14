@@ -610,7 +610,7 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
       <polyline class="c-route" points="${pts(route.slice(0, reached + 1))}" fill="none" stroke="#3350b8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
       ${route.map((p, i) => `<circle class="c-camp" cx="${p[0]}" cy="${p[1]}" r="8" fill="${i <= reached ? '#3350b8' : '#fff'}" stroke="#3350b8" stroke-width="3"/>`).join('')}
       <g class="c-flag" transform="translate(${route[reached][0]} ${route[reached][1]})"><line y2="-70" stroke="#242424" stroke-width="4"/><path d="M0 -70 L54 -56 L0 -40 Z" fill="#3350b8"/></g>
-      <image href="${(window.BRAND_DATA || {}).Munich Re || 'assets/img/munich-re-label.png'}" x="70" y="62" width="150" height="45"/>
+      <image href="assets/img/munich-re-label.png" x="70" y="62" width="150" height="45"/>
       <text x="240" y="96" font-family="Segoe UI, sans-serif" font-size="22" fill="#8a8a94">×</text>
       <image href="${(window.BRAND_DATA || {}).copilot || 'assets/img/brands/microsoft-copilot.png'}" x="268" y="62" width="46" height="46"/>
       <text x="324" y="96" font-family="Segoe UI, sans-serif" font-size="22" fill="#1d1d1f" font-weight="600">Microsoft Copilot</text>
