@@ -614,7 +614,7 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
       <text x="240" y="96" font-family="Segoe UI, sans-serif" font-size="22" fill="#8a8a94">×</text>
       <image href="${(window.BRAND_DATA || {}).copilot || 'assets/img/brands/microsoft-copilot.png'}" x="268" y="62" width="46" height="46"/>
       <text x="324" y="96" font-family="Segoe UI, sans-serif" font-size="22" fill="#1d1d1f" font-weight="600">Microsoft Copilot</text>
-      <text class="c-t" x="70" y="170" font-family="Segoe UI, sans-serif" font-size="18" letter-spacing="4" fill="#3350b8" font-weight="700">SUMMIT CERTIFICATE · MAKE COPILOT YOURS</text>
+      <text class="c-t" x="70" y="170" font-family="Segoe UI, sans-serif" font-size="18" letter-spacing="4" fill="#3350b8" font-weight="700">SUMMIT CERTIFICATE · COPILOT WORKSHOP</text>
       <text class="c-t c-name" x="70" y="240" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="60" fill="#1d1d1f" font-weight="700">${esc(st.name || 'Your name')}</text>
       <text class="c-t" x="70" y="286" font-family="Segoe UI, sans-serif" font-size="24" fill="#5c5c66">${esc(persona)}${t ? ` · ${esc(t.app)} trail: ${esc(t.name)}` : ''}</text>
       <text class="c-t c-alt" x="70" y="350" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="46" fill="#3350b8" font-weight="700">${info.alt.toLocaleString('en-GB')} m</text>
@@ -633,8 +633,9 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
       .fromTo($$('.c-t', svg), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, stagger: .12 }, .4)
       .fromTo($$('.c-camp', svg), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .3, stagger: .12, ease: 'back.out(3)' }, 1)
       .fromTo(routeEl, { opacity: 0 }, { opacity: 1, duration: .6 }, 1.4)
-      .fromTo($('.c-flag', svg), { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .5, ease: 'back.out(2.5)' }, 1.9)
-      .fromTo($$('.c-gear, .c-badge', svg), { y: '-=60', opacity: 0 }, { y: '+=60', opacity: 1, duration: .5, ease: 'bounce.out', stagger: .12 }, 2.1);
+      .fromTo($('.c-flag', svg), { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .5, ease: 'back.out(2.5)' }, 1.9);
+    const trophies = $$('.c-gear, .c-badge', svg);
+    if (trophies.length) tl.fromTo(trophies, { y: '-=60', opacity: 0 }, { y: '+=60', opacity: 1, duration: .5, ease: 'bounce.out', stagger: .12 }, 2.1);
     const replay = () => (reduce() ? tl.progress(1) : tl.restart());
     onView(el, replay, .3);
     $('#cert-replay').addEventListener('click', replay);

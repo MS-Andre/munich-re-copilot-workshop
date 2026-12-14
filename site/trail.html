@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trail · Make Copilot yours</title>
+<title>Trail · Munich Re Copilot Workshop</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css?v=trail-badge">
 <link rel="stylesheet" href="assets/fx.css">
 </head>
@@ -20,14 +21,14 @@
 </nav>
 <main id="main"><div class="wrap" id="page"></div></main>
 
-<script src="assets/content.js"></script>
+<script src="assets/content.js?v=public-trails"></script>
 <script src="assets/skills-data.js"></script>
 <script src="assets/texts-data.js"></script>
 <script src="assets/facts-data.js"></script>
 <script src="assets/clips-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/app.js?v=compact-header"></script>
-<script src="assets/fx.js?v=trail-rendering"></script>
+<script src="assets/fx.js?v=cert-guard"></script>
 <script>
 (function () {
   ADV.shell({ active: 'trail' });
@@ -46,7 +47,7 @@
   const s = sParam === 'quests' || sParam === 'share' ? sParam : Math.max(0, Math.min(T.steps.length, parseInt(sParam || '0', 10) || 0));
   const url = (x) => `trail.html?t=${key}&level=${level}&s=${x}`;
   const isDone = (i) => !!ADV.state.done[`${key}-${i}`];
-  document.title = `${T.name} · Make Copilot yours`;
+  document.title = `${T.name} · Munich Re Copilot Workshop`;
 
   // ---------- progress rail ----------
   $('#rail-logo').src = T.logo;
@@ -151,7 +152,7 @@
         ${clickGuide(T.clickGuide)}
         <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
       <div class="beat"><h3><b>3</b>The route</h3><div>
-        <p class="muted">Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task${key === 'cos' ? ', such as drafting replies in your voice. You can also automate recurring work with a scheduled prompt' : ', such as cleaning an Excel register or styling a PowerPoint deck'}. In Microsoft 365 Copilot, a <a href="agents.html#learn">plugin</a> can package skills, agents, or both.</p>
+        <p class="muted">Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task, such as cleaning an Excel register or styling a PowerPoint deck. In Microsoft 365 Copilot, a <a href="agents.html#learn">plugin</a> can package skills, agents, or both.</p>
         <div class="path-line">${T.steps.map((x, i) => `<a class="node ${T.hero === i + 1 ? 'showcase' : ''}" href="${url(i + 1)}"><b>${i + 1}. ${x.title}</b><span>${x.time} min · ${ADV.taskCount(x)} task${ADV.taskCount(x) > 1 ? 's' : ''}${T.hero === i + 1 ? ' · ⭐ showcase' : ''}</span></a>`).join('')}</div>
         ${levelNote()}
         <p class="small muted">Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.</p></div></div>
