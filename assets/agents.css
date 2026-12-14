@@ -16,6 +16,8 @@
 .agent-card-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 12px; border-radius: 12px; background: var(--cp-accent-soft); font-size: 21px; }
 .agent-workshop .mr-shot:has(img) { border: 1px solid var(--cp-border); border-radius: 8px; overflow: hidden; }
 .agent-workshop .mr-shot img { border-radius: 5px; }
+.agent-workshop .mr-card h4 { margin: 18px 0 6px; font-size: 1rem; color: var(--cp-accent); }
+.agent-workshop .mr-card kbd { padding: 1px 6px; border: 1px solid var(--cp-border); border-radius: 4px; font: 0.85em ui-monospace, monospace; }
 .agent-workshop .mr-prompt { border-color: var(--cp-accent); background: var(--cp-accent-soft); border-radius: 0 8px 8px 0; }
 .agent-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
 .agent-case-grid .mr-card { border-block-start: 3px solid var(--cp-accent); }
