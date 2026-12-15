@@ -11,7 +11,17 @@
 }
 .home-resume[hidden] { display: none; }
 .home-resume p { margin: 0; font-weight: 650; }
-.home-resume-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-resume-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.home-resume-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.home-reset-ask { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .9rem; }
+.home-reset-ask[hidden], .home-reset[hidden] { display: none; }
+.home-reset {
+  padding: 2px 4px; border: 0; background: none; color: var(--cp-text-muted); font: inherit; font-size: .9rem;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.home-reset:hover { color: var(--cp-text); }
+.home-reset.is-danger { padding: 4px 10px; border: 1px solid #a4262c; background: #a4262c; color: #fff; text-decoration: none; font-weight: 650; }
+.home-reset.is-danger:hover { background: #7f1d22; color: #fff; }
 
 .home-paths { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .8fr); gap: 16px; margin-top: 26px; }
 .home-path {
