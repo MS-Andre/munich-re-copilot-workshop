@@ -440,3 +440,5 @@ footer.site .wrap { display: flex; gap: 18px; justify-content: space-between; fl
 
 .presenter .btn:not(.red) { color: #f4f4f5; }
 .presenter .cue .btn { background: #fff; color: #111; }
+
+@media (max-width: 520px) { .trailbar ol { max-width: 100%; } .trailbar a { width: 30px; height: 30px; font-size: 13px; } .trailbar li + li::before { width: 8px; } }

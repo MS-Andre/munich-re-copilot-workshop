@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trail · Munich Re Copilot Workshop</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=trail-badge">
-<link rel="stylesheet" href="assets/fx.css">
+<link rel="stylesheet" href="assets/app.css?v=agent-trail2">
+<link rel="stylesheet" href="assets/fx.css?v=agent-trail">
 </head>
 <body>
 <nav class="rail" aria-label="Trail progress">
@@ -27,8 +27,9 @@
 <script src="assets/facts-data.js"></script>
 <script src="assets/clips-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=compact-header"></script>
-<script src="assets/fx.js?v=cert-guard"></script>
+<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/agent-data.js?v=trail1"></script>
+<script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
   ADV.shell({ active: 'trail' });
@@ -138,7 +139,7 @@
 
   // ---------- pages ----------
   const baseCamp = () => {
-    return `<header class="step-head bc-head"><div><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Group 1 · ${T.app}</span><span class="pill">${esc(T.useCase)}</span></div>
+    return `<header class="step-head bc-head"><div><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Group ${T.group || 1} · ${T.app}</span><span class="pill">${esc(T.useCase)}</span></div>
       <h1 class="display">${T.name}</h1><p class="lede">${T.mission}</p></div><div data-fx="duo"></div></header>
       ${trailBar(0)}
       <div class="beat"><h3><b>1</b>Before you start</h3><div>
@@ -146,16 +147,16 @@
         <p class="row" style="margin-top:18px"><a class="btn red" href="${T.web[1]}" target="_blank" rel="noopener">Open ${T.web[0]} ↗</a></p></div></div>
       <div class="beat"><h3><b>2</b>Get the files</h3><div>
         <p>${T.workbook || T.startFile ? 'Download the practice file using the button below. The ZIP contains optional material' : 'Everything for this trail in one download'} (${T.kit.size}): ${T.kit.contents.map((c) => `<code>${c}</code>`).join(', ')}.</p>
-        <p class="row">${T.workbook || T.startFile ? `<a class="btn red" href="${(T.workbook || T.startFile).file}" download>${(T.workbook || T.startFile).name} ↓</a><a class="btn ghost" href="${T.kit.file}" download>Whole kit (ZIP) ↓</a>` : `<a class="btn red" href="${T.kit.file}" download>Get the kit ↓</a>`}<span class="small muted">${ADV.label}.</span></p>
+        <p class="row">${T.workbook || T.startFile ? `<a class="btn red" href="${(T.workbook || T.startFile).file}" download>${(T.workbook || T.startFile).name} ↓</a><a class="btn ghost" href="${T.kit.file}" download>Whole kit (ZIP) ↓</a>` : `<a class="btn red" href="${T.kit.file}" download>Get the kit ↓</a>`}<span class="small muted">${T.label || ADV.label}.</span></p>
         <ol class="muted">${T.setup.map((x) => `<li>${x}</li>`).join('')}</ol>
         ${clipBox(clipsFor(0, null))}
         ${clickGuide(T.clickGuide)}
         <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
       <div class="beat"><h3><b>3</b>The route</h3><div>
-        <p class="muted">Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task, such as cleaning an Excel register or styling a PowerPoint deck. In Microsoft 365 Copilot, a <a href="agents.html#learn">plugin</a> can package skills, agents, or both.</p>
+        <p class="muted">${T.route || 'Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task, such as cleaning an Excel register or styling a PowerPoint deck. In Microsoft 365 Copilot, a <a href="trail.html?t=agent&level=basic&s=1">plugin</a> can package skills, agents, or both.'}</p>
         <div class="path-line">${T.steps.map((x, i) => `<a class="node ${T.hero === i + 1 ? 'showcase' : ''}" href="${url(i + 1)}"><b>${i + 1}. ${x.title}</b><span>${x.time} min · ${ADV.taskCount(x)} task${ADV.taskCount(x) > 1 ? 's' : ''}${T.hero === i + 1 ? ' · ⭐ showcase' : ''}</span></a>`).join('')}</div>
         ${levelNote()}
-        <p class="small muted">Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.</p></div></div>
+        <p class="small muted">${T.hero ? `Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.` : 'Start at Step 1, or jump straight to any of the four agents.'}</p></div></div>
       ${trouble()}
       <p class="small muted" style="margin-top:18px"><a href="print.html?t=${key}">Print view or PDF of this trail</a> · <a href="clicks.html#t-${key}">All click-throughs</a> · <a href="library.html#t-${key}">Prompt library</a> · <a href="anatomy.html?next=${key}">What is a skill? (3 min)</a></p>
       ${nav(['index.html', 'Start'], [url(1), 'Step 1: ' + T.steps[0].title])}`;
@@ -167,6 +168,7 @@
     x.upload ? uploadBlock(x.upload) : '',
     x.intro ? `<p>${x.intro}</p>` : '',
     x.how ? `<div class="how">${x.how}</div>` : '',
+    x.html || '',
     x.cases ? casesBox(x.cases) : '',
     x.fields && !x.fieldsAfter ? ADV.fieldsBox(x.fields) : '',
     x.prompt ? `<p class="muted">Copy this into Copilot:</p>${ADV.promptBox(x.prompt, x.why)}` : '',
@@ -180,6 +182,7 @@
     x.waiting ? `<div class="waiting card"><span aria-hidden="true">⏳</span><div><b>While you wait</b><p>${x.waiting.text}</p>
       ${x.waiting.ideas ? `<p class="v-label">Ask Copilot in another tab: copy one</p><div class="ideas">${x.waiting.ideas.map(([l, q]) => `<button type="button" class="idea" data-copy="${esc(q)}" title="${esc(q)}">${esc(l)} <span aria-hidden="true">⧉</span></button>`).join('')}</div>` : ''}
       ${x.waiting.tips ? `<p class="v-label">Or try PowerPoint itself</p><ul class="wait-tips">${x.waiting.tips.map(([h, t]) => `<li><b>${h}</b> ${t}</li>`).join('')}</ul>` : ''}</div></div>` : '',
+    x.after || '',
     // Backups never show until someone opens them.
     [].concat(x.alt || []).map((a) => `<details class="alt card fold"><summary class="eyebrow">Plan B · ${esc(a.label)}</summary>${a.switchTo ? switchBox(a.switchTo) : ''}${a.files ? filesRow(a.files) : ''}<p>${a.text}</p>${a.cases ? casesBox(a.cases) : ''}${a.prompt ? ADV.promptBox(a.prompt) : ''}${a.then ? `<p class="v-label">${esc(a.then.label)}</p><p class="muted">${a.then.text}</p>${a.then.prompt ? ADV.promptBox(a.then.prompt) : ''}` : ''}</details>`).join(''),
     x.skillFiles ? `<p class="v-label">Skill files</p>${skillDownloads(x.skillFiles)}` : '',
@@ -195,7 +198,16 @@
       <p class="poll-out" aria-live="polite">${cur ? pollMsg(cur) : ''}</p></div></div>`;
   };
 
+  const quizBox = (q) => {
+    const cur = (ADV.state.quizzes || {})[q.id];
+    const right = cur === q.answer;
+    return `<div class="beat quiz" data-quiz="${q.id}" data-answer="${q.answer}" data-badge="${q.badge}"><h3><b>?</b>Quick check</h3><div><p class="poll-q">${esc(q.q)}</p>
+      <div class="quiz-opts">${q.options.map((o, i) => `<button type="button" class="pt-btn quiz-opt ${right && i === q.answer ? 'right' : ''}" data-quiz-pick="${i}" ${right ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+      <p class="quiz-out" aria-live="polite">${right ? `<b>Right.</b> ${esc(q.why)}` : ''}</p></div></div>`;
+  };
+
   const stepPage = (n) => {
+
     const st = T.steps[n - 1];
     const letters = 'ABCDEFGH';
     const files = st.files || [];
@@ -212,13 +224,20 @@
     ].join('');
     const pathOf = (x) => x.path || '';
     const letterOf = (i) => { const p = pathOf(st.tasks[i]); return letters[st.tasks.slice(0, i).filter((y) => !pathOf(y) || !p || pathOf(y) === p).length]; };
-    const active = st.toggle ? (ADV.state.agentPath || st.toggle.options[0][0]) : '';
+    const modeOf = (t) => {
+      const m = (ADV.state.modes || {})[t.id];
+      if (m) return m;
+      const first = ADV.state.firstCase;
+      return !first || first === t.id ? 'guided' : 'compact';
+    };
+    const active = st.toggle ? (st.toggle.id ? modeOf(st.toggle) : (ADV.state.agentPath || st.toggle.options[0][0])) : '';
+    if (st.toggle && st.toggle.id && !ADV.state.firstCase) ADV.update((x) => { x.firstCase = st.toggle.id; });
     const toggleBox = st.toggle ? `<div class="path-toggle card" role="group" aria-label="Choose your path"><p style="margin:0 0 10px">${st.toggle.question}</p>
         <div class="pt-opts">${st.toggle.options.map(([k, l]) => `<button type="button" class="pt-btn ${k === active ? 'on' : ''}" data-path-pick="${k}" aria-pressed="${k === active}">${esc(l)}</button>`).join('')}</div>
         <p class="small muted" style="margin:10px 0 0">${st.toggle.help}</p></div>` : '';
     const tasks = st.tasks.map((x, i) => `<section class="task ${x.level === 'advanced' ? 'adv' : ''} ${x.extra ? 'extra' : ''}" id="task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><h2 class="task-h"><span class="t-letter">${letterOf(i)}</span>${esc(x.title)}${x.level === 'advanced' ? ' <span class="pill">Advanced</span>' : ''}${x.extra ? ' <span class="pill extra">If you have time</span>' : ''}${x.switchTo ? ` <span class="pill red">↗ ${esc(x.switchTo.pill)}</span>` : ''}</h2>${clipBox(clipsFor(n, 'ABCDEFGH'[i]))}${taskBits(x)}</section>`).join('');
     const must = st.tasks.map((x, i) => (x.level === 'advanced' || x.extra || (st.toggle && x.path && x.path !== active) ? null : letterOf(i))).filter(Boolean);
-    const roomChip = `<span class="pill room">Group 1</span>`;
+    const roomChip = `<span class="pill room">Group ${T.group || 1}</span>`;
     const nextHref = n < T.steps.length ? url(n + 1) : url('quests');
     const nextLabel = n < T.steps.length ? `Step ${n + 1}: ${T.steps[n].title}` : 'Side quests';
     return `<header class="step-head"><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Step ${n} of ${T.steps.length}</span><span class="pill">${st.time} min</span>${must.length && must.length < ADV.taskCount(st) ? `<span class="pill must">Must-do: ${must.join(' + ')}</span>` : `<span class="pill">${ADV.taskCount(st)} task${ADV.taskCount(st) > 1 ? 's' : ''}</span>`}${T.hero === n ? '<span class="pill red">⭐ Showcase step</span>' : ''}${roomChip}</div>
@@ -226,7 +245,7 @@
       ${trailBar(n)}
       ${openBits ? `<div class="beat"><h3><b>①</b>Open</h3><div>${openBits}</div></div>` : ''}
       <div class="beat"><h3><b>${openBits ? '②' : '①'}</b>Ask Copilot</h3><div>
-        <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"` : ''}>${toggleBox}
+        <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"${st.toggle.id ? ` data-toggle-id="${st.toggle.id}"` : ''}` : ''}>${toggleBox}
         ${st.tasks.length > 1 ? `<nav class="task-nav" aria-label="Tasks in this step">${st.tasks.map((x, i) => `<a href="#task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><b>${letterOf(i)}</b> ${esc(x.title)}</a>`).join('')}</nav>` : ''}
         ${tasks}</div>
         ${st.viz ? `<div class="viz-after"><p class="v-label">What just happened</p><figure class="viz-fig"><div data-viz="${st.viz}"></div></figure></div>` : ''}
@@ -236,8 +255,8 @@
           <div class="explain-cols">${st.explain.cols.map(([h, items]) => `<div><b>${h}</b><ul>${items.map((s) => `<li>${s}</li>`).join('')}</ul></div>`).join('')}</div>
           <p>${st.explain.tip}</p></div></details>` : ''}
       </div></div>
+      ${st.quiz ? quizBox(st.quiz) : ''}
       ${st.poll ? pollBox(st.poll) : ''}
-      ${st.yours ? `<div class="beat"><h3><b>★</b>Make it yours</h3><div><p>${st.yours.text}</p>${st.yours.prompt ? ADV.promptBox(st.yours.prompt) : ''}</div></div>` : ''}
       <div class="beat"><h3><b>✓</b>Done?</h3><div>
         <p class="muted">Tick what you see. When everything is ticked, the step counts as done.</p><ul class="checks tickable">${st.check.map((c, i) => `<li><label><input type="checkbox" data-check="${key}-${n}-${i}" ${ADV.state.checks && ADV.state.checks[`${key}-${n}-${i}`] ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul>
         <div class="done-row" style="margin-top:22px"><a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a>
@@ -314,13 +333,59 @@
   const amEl = document.querySelector('[data-fx="addmenu"]'); if (amEl) fx.addmenu(amEl, { pick: 'upload' });
   document.querySelectorAll('[data-viz]').forEach((el) => { const f = fx.viz && fx.viz[el.dataset.viz]; if (f) f(el); });
 
+  const setMode = (id, k, toast) => {
+    ADV.update((st) => { st.modes = Object.assign({}, st.modes, { [id]: k }); });
+    document.querySelectorAll(`.tasks-wrap[data-toggle-id="${id}"]`).forEach((w) => { w.dataset.active = k; });
+    document.querySelectorAll('[data-path-pick]').forEach((x) => { const on = x.dataset.pathPick === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    if (toast) ADV.toast(toast);
+  };
   $('#page').addEventListener('click', (e) => {
+    const sm = e.target.closest('[data-set-mode]');
+    if (sm && stepObj && stepObj.toggle && stepObj.toggle.id) { setMode(stepObj.toggle.id, sm.dataset.setMode, stepObj.toggle.toast[sm.dataset.setMode]); return; }
     const b = e.target.closest('[data-path-pick]'); if (!b) return;
     const k = b.dataset.pathPick;
+    if (stepObj && stepObj.toggle && stepObj.toggle.id) { setMode(stepObj.toggle.id, k, stepObj.toggle.toast[k]); return; }
     ADV.update((st) => { st.agentPath = k; });
     document.querySelectorAll('.tasks-wrap[data-active]').forEach((w) => { w.dataset.active = k; });
     document.querySelectorAll('[data-path-pick]').forEach((x) => { const on = x.dataset.pathPick === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ADV.toast(k === 'agent' ? 'Showing the Agent Builder path.' : 'Showing the prompt path: no Agent Builder needed.');
+  });
+
+  $('#page').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quiz-pick]'); if (!b) return;
+    const box = b.closest('[data-quiz]'), id = box.dataset.quiz, i = +b.dataset.quizPick, ok = i === +box.dataset.answer;
+    const q = stepObj.quiz, out = box.querySelector('.quiz-out');
+    b.classList.toggle('wrong', !ok);
+    if (!ok) { out.innerHTML = '<b>Not quite.</b> Look at the options again and try another one.'; return; }
+    ADV.update((st) => { st.quizzes = Object.assign({}, st.quizzes, { [id]: i }); });
+    ADV.award(box.dataset.badge);
+    box.querySelectorAll('.quiz-opt').forEach((x) => { x.disabled = true; x.classList.remove('wrong'); x.classList.toggle('right', x === b); });
+    out.innerHTML = `<b>Right.</b> ${esc(q.why)} ${pollMsg(box.dataset.badge)}`;
+  });
+
+  // Screenshots: click to enlarge.
+  $('#page').addEventListener('click', (e) => {
+    const img = e.target.closest('.shot img'); if (img) img.closest('.shot').classList.toggle('zoom');
+  });
+
+  // Microsoft Mechanics video loads only after a click (no tracking before).
+  const loadVideo = (box, at) => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/dlS2meHJWAk?start=${at}&autoplay=1&rel=0`;
+    f.title = `Microsoft Mechanics: ${box.dataset.demoTitle || 'Agent Builder demo'}`;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  };
+  document.querySelectorAll('.mr-video[data-demo-start]').forEach((box) => {
+    box.innerHTML = '<button type="button" class="btn" data-video-load>▶ Load video (YouTube)</button><p class="small muted">Loads from youtube-nocookie.com only after you click.</p>';
+  });
+  $('#page').addEventListener('click', (e) => {
+    const l = e.target.closest('[data-video-load]'), c = e.target.closest('[data-video-at]');
+    const box = document.querySelector('.mr-video[data-demo-start]'); if (!box || (!l && !c)) return;
+    loadVideo(box, c ? c.dataset.videoAt : box.dataset.demoStart);
+    if (c) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   $('#page').addEventListener('click', (e) => {

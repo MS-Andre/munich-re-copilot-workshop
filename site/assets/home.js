@@ -2,51 +2,60 @@
 (() => {
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
 
-  const STAGES = [
-    ['learn', 'Learn the basics'], ['try', 'Try Microsoft agents'], ['use-cases', 'Build the practice agents'],
-    ['one-chat', 'Switch agents in one chat'],
-  ];
   const APPS = { xls: 'Excel', ppt: 'PowerPoint' };
+  const AGENT_STEPS = 7;
   const AGENT_KEYS = ['munich-re-agent-stages-v1', 'munich-re-ready-agents-v1', 'munich-re-agent-builder-v1', 'munich-re-agent-checks-v1', 'munich-re-agent-modes-v1', 'munich-re-agent-opened-v1'];
   const links = [];
+  const BASIC_KEY = 'munich-re-basic-v1';
 
-  const saved = read('munich-re-agent-stages-v1');
-  const finished = new Set(Array.isArray(saved) ? saved : []);
-  const agentDone = STAGES.filter(([id]) => finished.has(id)).length;
-  const next = STAGES.find(([id]) => !finished.has(id));
+  // Remove one trail's progress from the shared state; the other trail keeps its own.
+  const pruneTrail = (prefixes) => {
+    const s = read(BASIC_KEY); if (!s) return;
+    const mine = (k) => prefixes.some((p) => k.startsWith(p));
+    ['done', 'seen', 'polls', 'quizzes', 'modes', 'badges'].forEach((f) => {
+      if (s[f] && typeof s[f] === 'object') Object.keys(s[f]).forEach((k) => { if (mine(k)) delete s[f][k]; });
+    });
+    if (prefixes.includes('agent-')) delete s.firstCase;
+    if (s.trail && prefixes.some((p) => p === `${s.trail}-`)) delete s.trail;
+    try { localStorage.setItem(BASIC_KEY, JSON.stringify(s)); } catch { /* storage blocked */ }
+  };
+
+  const basic = read(BASIC_KEY);
+  const doneKeys = Object.keys(basic && typeof basic.done === 'object' && basic.done ? basic.done : {});
+  const agentDoneKeys = doneKeys.filter((key) => key.startsWith('agent-'));
+  const agentDone = agentDoneKeys.length;
+  const nextStep = Array.from({ length: AGENT_STEPS }, (_, i) => i + 1).find((n) => !basic.done[`agent-${n}`]);
   const agentCard = document.querySelector('#agents');
   if (agentDone && agentCard) {
     agentCard.classList.add('is-active');
     const bar = agentCard.querySelector('.home-bar');
     const label = agentCard.querySelector('.home-barlabel');
-    bar.firstElementChild.style.width = `${Math.round((agentDone / STAGES.length) * 100)}%`;
+    bar.firstElementChild.style.width = `${Math.round((agentDone / AGENT_STEPS) * 100)}%`;
     bar.hidden = false;
-    label.textContent = `${agentDone} of ${STAGES.length} steps done`;
+    label.textContent = `${agentDone} of ${AGENT_STEPS} steps done`;
     label.hidden = false;
     const cta = agentCard.querySelector('.mr-button.primary');
-    cta.textContent = next ? `Continue: ${next[1]}` : 'Review the agent path';
-    cta.href = next ? `agents.html#${next[0]}` : 'agents.html';
-    links.push({ href: cta.href, text: `Agent Builder · ${label.textContent}`, cta: next ? 'Continue' : 'Review', name: 'Agent Builder', keys: AGENT_KEYS });
+    cta.textContent = nextStep ? `Continue: step ${nextStep}` : 'Review the agent path';
+    cta.href = `trail.html?t=agent&level=basic${nextStep ? `&s=${nextStep}` : ''}`;
+    links.push({ href: cta.href, text: `Agent Builder · ${label.textContent}`, cta: nextStep ? 'Continue' : 'Review', name: 'Agent Builder', keys: AGENT_KEYS, onReset: () => pruneTrail(['agent-']) });
   }
 
-  const basic = read('munich-re-basic-v1');
-  const doneKeys = Object.keys(basic && typeof basic.done === 'object' && basic.done ? basic.done : {});
   Object.keys(APPS).forEach((trail) => {
     const count = doneKeys.filter((key) => key.startsWith(`${trail}-`)).length;
     const badge = document.querySelector(`[data-prog="${trail}"]`);
     if (count && badge) badge.textContent = `✓ ${count} done`;
   });
+  const basicCount = doneKeys.filter((key) => /^(xls|ppt)-/.test(key)).length;
   const trail = basic && basic.trail;
-  if (APPS[trail] && doneKeys.some((key) => key.startsWith(`${trail}-`))) {
+  if (basicCount) {
+    const t = APPS[trail] ? trail : (doneKeys.find((key) => /^(xls|ppt)-/.test(key)) || '').slice(0, 3);
     const level = basic.level === 'advanced' ? 'advanced' : 'basic';
-    const count = doneKeys.filter((key) => key.startsWith(`${trail}-`)).length;
-    links.push({ href: `trail.html?t=${trail}&level=${level}`, text: `${APPS[trail]} · ${count} ${count === 1 ? 'step' : 'steps'} done`, cta: 'Resume', name: 'Basic path', keys: ['munich-re-basic-v1'] });
+    links.push({ href: `trail.html?t=${t}&level=${level}`, text: `${APPS[t]} · ${basicCount} ${basicCount === 1 ? 'step' : 'steps'} done`, cta: 'Resume', name: 'Basic path', keys: [], onReset: () => pruneTrail(['xls-', 'ppt-']) });
   }
-
   const strip = document.querySelector('#resume');
   if (!strip || !links.length) return;
   const holder = strip.querySelector('.home-resume-links');
-  links.forEach(({ href, text, cta, name, keys }) => {
+  links.forEach(({ href, text, cta, name, keys, onReset }) => {
     const item = document.createElement('div');
     item.className = 'home-resume-item';
     const a = document.createElement('a');
@@ -76,10 +85,12 @@
     reset.addEventListener('click', () => { reset.hidden = true; ask.hidden = false; yes.focus(); });
     no.addEventListener('click', () => { ask.hidden = true; reset.hidden = false; reset.focus(); });
     yes.addEventListener('click', () => {
+      if (onReset) onReset();
       keys.forEach((key) => { try { localStorage.removeItem(key); } catch { /* storage blocked */ } });
       location.reload();
     });
     item.append(a, reset, ask);
     holder.append(item);
-  });  strip.hidden = false;
+  });
+  strip.hidden = false;
 })();

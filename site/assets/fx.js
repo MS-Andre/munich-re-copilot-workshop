@@ -529,6 +529,7 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
     let inner;
     if (key === 'xls') inner = `<div class="dh dh-xl">${app}<div class="dh-grid">${Array.from({ length: 16 }, (_, n) => `<i style="--n:${n}"></i>`).join('')}</div>${cp}</div>`;
     else if (key === 'ppt') inner = `<div class="dh dh-pp">${app}${[0, 1, 2].map((n) => `<span class="dh-slide" style="--n:${n}"></span>`).join('')}${cp}</div>`;
+    else if (key === 'agent') inner = `<div class="dh dh-ag">${app}${[0, 1, 2].map((n) => `<span class="dh-env" style="--n:${n}">📄</span><span class="dh-tick" style="--n:${n}">✓</span>`).join('')}${cp}</div>`;
     else inner = `<div class="dh dh-ol">${app}${[0, 1, 2].map((n) => `<span class="dh-env" style="--n:${n}">✉️</span><span class="dh-tick" style="--n:${n}">✓</span>`).join('')}${cp}</div>`;
     el.classList.add('duo-hero'); el.setAttribute('role', 'img');
     el.setAttribute('aria-label', `Copilot and ${t.tool.split(' / ')[0]} working together`);
@@ -538,7 +539,7 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
     const t = ADV.trails[key]; if (!t || !t.logo) return;
     document.querySelectorAll('.hi5-pop').forEach((x) => x.remove());
     const pop = document.createElement('div'); pop.className = 'hi5-pop'; pop.setAttribute('role', 'status'); pop.setAttribute('aria-live', 'polite');
-    pop.style.setProperty('--c', ({ xls: '#1f9d55', ppt: '#d83b01', cos: '#0f6cbd' })[key] || '#3350b8');
+    pop.style.setProperty('--c', ({ xls: '#1f9d55', ppt: '#d83b01', cos: '#0f6cbd', agent: '#3350b8' })[key] || '#3350b8');
     pop.innerHTML = `<div class="hi5"><img class="h-cp" src="${CP_LOGO}" alt=""><span class="h-burst">${[0, 45, 90, 135, 180, 225, 270, 315].map((r) => `<i style="--r:${r}deg"></i>`).join('')}</span><img class="h-app" src="${t.logo}" alt=""></div><div class="h-text"><b>${esc(msg || 'High five!')}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`;
     const t0 = document.querySelector('.toast.show'); if (t0) t0.classList.remove('show');
     document.body.appendChild(pop);
@@ -1113,6 +1114,54 @@ ${rules().map(([k, t]) => `<span class="pg-line" data-line="${k}">${esc(t)}</spa
       'Your own files, turned into a briefing you can listen to on the way home.');
   };
 
+
+  // Agent Builder: what an agent is made of, what happens on a trigger phrase, and the test-and-fix loop.
+  const vzNodes = (title, nodes, foot = '') => `<p class="vz-title">${title}</p><div class="vz-flow">${nodes.map(([k, ic, h, body]) => `<div class="vz-node" data-k="${k}"><span class="vz-ic" aria-hidden="true">${ic}</span><b>${h}</b>${body}</div>`).join('')}</div>${foot}${vizFoot}`;
+  viz.agentanatomy = (el) => {
+    el.classList.add('vz');
+    el.innerHTML = vzNodes('What an agent is made of', [
+      ['ins', '📝', 'Instructions', '<span class="small muted">Who it works for, how to answer, what it must not do</span>'],
+      ['kn', '📚', 'Knowledge', '<span class="small muted">The files it may use. Nothing else.</span>'],
+      ['sk', '⚡', 'A skill', '<span class="small muted">A recipe that a trigger phrase starts</span>'],
+      ['out', '✅', 'A repeatable result', '<span class="vz-chip">Same format, with sources</span>'],
+    ]);
+    stepper(el, [
+      { on: ['ins'], text: '<b>Instructions</b> say who the agent works for and what it must never do.' },
+      { on: ['kn'], text: '<b>Knowledge</b> is the set of files the agent may read. It cites them and nothing else.' },
+      { on: ['sk'], text: 'A <b>skill</b> is a saved recipe. One trigger phrase starts it.' },
+      { on: ['out', 'ins', 'kn', 'sk'], text: 'Together they give the same format, the same sources and the same checks every time.' },
+    ], 'An agent is a prompt that you wrote down once, with the files and rules it needs.', 2100);
+  };
+  viz.agentask = (el) => {
+    el.classList.add('vz');
+    el.innerHTML = vzNodes('What happens when you say the trigger phrase', [
+      ['say', '💬', 'You type the trigger', '<span class="small muted">One short phrase in the Preview chat</span>'],
+      ['rules', '📝', 'The agent opens its instructions', '<span class="small muted">Audience, tone, limits</span>'],
+      ['read', '📚', 'It reads files and runs the skill', '<span class="vz-chip">Only your knowledge files</span>'],
+      ['ans', '✅', 'You get an answer', '<span class="vz-chip">With source IDs</span>'],
+    ]);
+    stepper(el, [
+      { on: ['say'], text: 'You type the <b>trigger phrase</b>. You do not paste a long prompt.' },
+      { on: ['rules'], text: 'The agent reads its <b>instructions</b> first: who it works for and what it must not do.' },
+      { on: ['read'], text: 'It reads the <b>knowledge files</b> and follows the <b>skill</b> step by step.' },
+      { on: ['ans'], text: 'The answer comes back in the saved format, and every statement has a source.' },
+    ], 'If an answer is wrong, the cause is one of those three things. Fix that one.', 2100);
+  };
+  viz.agentloop = (el) => {
+    el.classList.add('vz');
+    el.innerHTML = vzNodes('The test and fix loop', [
+      ['test', '🧪', 'Run a test', '<span class="small muted">Ask the question from the test list</span>'],
+      ['bad', '⚠️', 'Spot what went wrong', '<span class="small muted">Missing source, wrong tone, a guess</span>'],
+      ['fix', '🔧', 'Change one instruction', '<span class="small muted">One rule, specific and testable</span>'],
+      ['again', '🔁', 'Run the same test again', '<span class="vz-chip">Did it change?</span>'],
+    ]);
+    stepper(el, [
+      { on: ['test'], text: 'Run one test from the list in the Preview chat.' },
+      { on: ['bad'], text: 'Compare the answer with the checks. Note what is wrong.' },
+      { on: ['fix'], text: 'Change <b>one</b> instruction. Two changes at once hide which one worked.' },
+      { on: ['again'], text: 'Run the <b>same</b> test again and compare.' },
+    ], 'Small, specific changes. Then repeat the test.', 2100);
+  };
 
   // Make sure the exported image shows the final frame, not a half-played animation.
   const tlFinish = (svg) => gsap.getTweensOf(svg.querySelectorAll('*')).forEach((tw) => tw.progress(1));
