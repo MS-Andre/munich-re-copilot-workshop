@@ -83,8 +83,9 @@
 .agent-step .mr-prompt { margin-block: 6px; }
 .agent-manual { padding-inline-start: 22px; }
 .agent-manual > li { margin-bottom: 14px; }
-.agent-manual .mr-shot { margin-block: 10px; max-width: 100%; }
-.agent-manual .mr-shot img { max-width: 100%; height: auto; }
+.agent-workshop .mr-shot { max-width: 520px; }
+.agent-manual .mr-shot { margin-block: 10px; }
+.agent-workshop .mr-shot img { cursor: zoom-in; }
 .agent-files { list-style: none; padding: 0; display: grid; gap: 8px; }
 .agent-files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 14px; border: 1px solid var(--cp-border); border-radius: 8px; }
 .agent-file-use { flex-basis: 100%; font-size: .88rem; opacity: .8; }
