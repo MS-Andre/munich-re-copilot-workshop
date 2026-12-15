@@ -7,6 +7,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/workshop.css?v=compact-header">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <script src="assets/home.js?v=1" defer></script>
 </head>
 <body class="workshop">
   <a class="mr-skip" href="#main">Skip to content</a>
@@ -19,65 +21,57 @@
     </div>
   </header>
   <main id="main">
-    <section class="mr-hero">
+    <section class="mr-hero home-hero">
       <div class="mr-wrap">
         <p class="mr-kicker">Hands-on Workshop · Microsoft 365 Copilot</p>
         <h1>From using Copilot<br>to building your own agent.</h1>
-        <p class="mr-lede">Three workshop paths: try Copilot in everyday work, build your own agent, or go deeper with Copilot Studio.</p>
-        <a class="mr-button primary" href="#choose">Choose your workshop path</a>
-      </div>
-    </section>
-    <div class="mr-wrap">
-      <section class="mr-section" id="choose" aria-labelledby="tracks">
-        <h2 id="tracks">The three workshop paths</h2>
-        <div class="mr-grid">
-          <article class="mr-card">
-            <p class="mr-kicker">01 / Getting started</p>
-            <h3>Basic path</h3>
-            <p>Use Copilot in Excel and PowerPoint. Start with the basics or skip straight to an advanced exercise.</p>
+        <p class="mr-lede">Pick your path. Each button opens straight into the exercise.</p>
+        <div class="home-resume" id="resume" hidden>
+          <p>Welcome back. Pick up where you left off:</p>
+          <div class="home-resume-links"></div>
+        </div>
+        <h2 class="mr-sr" id="choose">Choose your workshop path</h2>
+        <div class="home-paths">
+          <article class="home-path" id="basic" aria-labelledby="basic-title">
+            <span class="home-num" aria-hidden="true">01</span>
+            <p class="mr-kicker">Group 1 · Getting started</p>
+            <h3 id="basic-title">Basic path</h3>
+            <p>Use Copilot in Excel and PowerPoint with fictional practice files. Start with the basics or skip straight to an advanced exercise.</p>
+            <div class="home-cols">
+              <div class="home-col">
+                <p class="hm-cap">Start with the basics</p>
+                <a class="mr-button" href="trail.html?t=xls&amp;level=basic"><img src="assets/img/brands/excel.png" alt="" width="24" height="24"><span>Set up Excel</span><span class="home-prog" data-prog="xls"></span></a>
+                <a class="mr-button" href="trail.html?t=ppt&amp;level=basic"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>Set up PowerPoint</span><span class="home-prog" data-prog="ppt"></span></a>
+              </div>
+              <div class="home-col">
+                <p class="hm-cap">Skip to advanced</p>
+                <a class="mr-button" href="trail.html?t=xls&amp;level=advanced&amp;s=5"><img src="assets/img/brands/excel.png" alt="" width="24" height="24"><span>Excel: Dashboard</span></a>
+                <a class="mr-button" href="trail.html?t=ppt&amp;level=advanced&amp;s=3"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>PowerPoint: Layout and animation</span></a>
+              </div>
+            </div>
+            <p class="home-sub">New to the advanced PowerPoint exercise? Grab the <a href="trail.html?t=ppt&amp;s=1&amp;level=advanced">practice deck and skills from step 1</a>.</p>
             <p class="mr-meta">One room for the whole group · Room to be confirmed</p>
-            <a class="mr-button" href="#basic">Choose where to start</a>
           </article>
-          <article class="mr-card">
-            <p class="mr-kicker">02 / Building agents</p>
-            <h3>Agent Builder</h3>
-            <p>Try Microsoft's ready-made agents, build one yourself, and choose from four hands-on use cases.</p>
+          <article class="home-path" id="agents" aria-labelledby="agents-title">
+            <span class="home-num" aria-hidden="true">02</span>
+            <p class="mr-kicker">Group 2 · Building agents</p>
+            <h3 id="agents-title">Agent Builder</h3>
+            <p>Try Microsoft's ready-made agents, build one yourself and work through four hands-on use cases. Eight guided steps and a finale.</p>
             <p class="mr-meta">Facilitator: André Thümmel</p>
+            <div class="home-bar" hidden><span></span></div>
+            <p class="home-barlabel" hidden></p>
             <a class="mr-button primary" href="agents.html">Start the agent session</a>
           </article>
-          <article class="mr-card" id="studio">
-            <p class="mr-kicker">03 / Expert</p>
-            <h3>Copilot Studio</h3>
+          <article class="home-path is-soon" id="studio" aria-labelledby="studio-title">
+            <span class="home-num" aria-hidden="true">03</span>
+            <p class="home-badge">Coming soon</p>
+            <h3 id="studio-title">Copilot Studio</h3>
             <p>Session outline and exercises to come.</p>
             <p class="mr-meta">Facilitator: Fiza Musthafa</p>
           </article>
         </div>
-      </section>
-      <section class="mr-section" id="basic" aria-labelledby="basic-title">
-        <p class="mr-kicker">Group 1 · Room to be confirmed</p>
-        <h2 id="basic-title">One Basic path, two starting points</h2>
-        <p class="mr-narrow">Everyone stays in the same room and uses the same Excel and PowerPoint exercises. You can switch apps or skip steps at any time.</p>
-        <div class="mr-grid">
-          <article class="mr-card">
-            <h3>Start with the basics</h3>
-            <p>Set up the practice files, then clean a dataset in Excel or get familiar with the practice deck in PowerPoint.</p>
-            <div class="mr-actions">
-              <a class="mr-button" href="trail.html?t=xls&amp;level=basic">Set up Excel</a>
-              <a class="mr-button" href="trail.html?t=ppt&amp;level=basic">Set up PowerPoint</a>
-            </div>
-          </article>
-          <article class="mr-card">
-            <h3>Skip to an advanced exercise</h3>
-            <p>Use the prepared Excel worksheets to build a dashboard. For layout and animation in PowerPoint, grab the <a href="trail.html?t=ppt&amp;s=1&amp;level=advanced">practice deck and skills from step 1</a>.</p>
-            <div class="mr-actions">
-              <a class="mr-button" href="trail.html?t=xls&amp;level=advanced&amp;s=5">Excel: Dashboard</a>
-              <a class="mr-button" href="trail.html?t=ppt&amp;level=advanced&amp;s=3">PowerPoint: Layout and animation</a>
-            </div>
-          </article>
-        </div>
-        <p class="mr-meta">Use the fictional practice files provided with each exercise.</p>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
   <footer class="mr-footer"><div class="mr-wrap">Munich Re × Microsoft · Copilot Workshop</div></footer>
 </body>
