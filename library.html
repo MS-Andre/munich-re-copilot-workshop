@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt library · Munich Re Copilot Workshop</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=compact-header">
-<link rel="stylesheet" href="assets/fx.css">
+<link rel="stylesheet" href="assets/app.css?v=agent-trail2">
+<link rel="stylesheet" href="assets/fx.css?v=agent-trail">
 </head>
 <body>
 <main id="main">
@@ -24,8 +24,9 @@
 <script src="assets/skills-data.js"></script>
 <script src="assets/facts-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=compact-header"></script>
-<script src="assets/fx.js?v=cert-guard"></script>
+<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/agent-data.js?v=trail1"></script>
+<script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
   ADV.shell({ active: 'library' });
@@ -38,7 +39,7 @@
     ((x.waiting && x.waiting.ideas) || []).map(([l, q]) => [q, tag + ' · while you wait: ' + l]));
   const PATH = { agent: ' · with Agent Builder', prompts: ' · without Agent Builder' };
   const stepPrompts = (st) => st.tasks.flatMap((x, i) => taskPrompts(x, 'ABCDEFGH'[i] + ' · ' + x.title + (x.path ? PATH[x.path] : ''))).concat(st.yours && st.yours.prompt ? [[st.yours.prompt, 'Make it yours']] : []);
-  const order = ['xls', 'ppt'];
+  const order = ['xls', 'ppt', 'agent'];
   ADV.$('#jump').innerHTML = order.map((k) => `<a class="btn small ghost" href="#t-${k}">${ADV.trails[k].app}</a>`).join('') + '<a class="btn small ghost" href="#more">More ideas</a>';
   ADV.$('#lib').innerHTML = order.map((k) => {
     const T = ADV.trails[k];

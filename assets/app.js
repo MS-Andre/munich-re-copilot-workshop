@@ -49,7 +49,7 @@
     const w = Array.isArray(why) ? { steps: why } : why;
     const id = w ? `why-${++whyId}` : '';
     const panel = w ? `<div class="why" id="${id}" hidden><p class="why-h">What Copilot does with this prompt</p><ol>${(w.steps || []).map((x) => `<li>${x}</li>`).join('')}</ol>${w.check ? `<p class="why-check">✓ ${w.check}</p>` : ''}${w.exact ? `<p class="v-label">Numbers don’t match? The detailed version</p>${ADV.promptBox(w.exact)}` : ''}</div>` : '';
-    return `<div class="prompt"${ADV.isTpl(tpl) ? ` data-tpl="${ADV.esc(tpl)}"` : ''}><div class="p-body"><q>${ADV.esc(text)}</q>${w ? `<button type="button" class="why-btn" aria-expanded="false" aria-controls="${id}"><span aria-hidden="true">ⓘ</span> What it does</button>` : ''}</div><button type="button" class="copy-btn" data-copy="${ADV.esc(text)}" aria-label="Copy prompt: ${ADV.esc(text)}">Copy</button></div>${panel}`;
+    return `<div class="prompt${text.includes('\n') ? ' multi' : ''}"${ADV.isTpl(tpl) ? ` data-tpl="${ADV.esc(tpl)}"` : ''}><div class="p-body"><q>${ADV.esc(text)}</q>${w ? `<button type="button" class="why-btn" aria-expanded="false" aria-controls="${id}"><span aria-hidden="true">ⓘ</span> What it does</button>` : ''}</div><button type="button" class="copy-btn" data-copy="${ADV.esc(text)}" aria-label="Copy prompt: ${ADV.esc(text)}">Copy</button></div>${panel}`;
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.why-btn'); if (!b) return;
@@ -146,7 +146,7 @@
       <div class="mr-wrap">
         <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="95" height="22"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="112" height="22"></a>
         <nav class="mr-nav" aria-label="Workshop">
-          <a href="index.html#basic" aria-current="true">Basic</a><a href="agents.html">Agent Builder</a><a href="index.html#studio">Copilot Studio</a>
+          <a href="index.html#basic" ${ADV.param('t') === 'agent' ? '' : 'aria-current="true"'}>Basic</a><a href="trail.html?t=agent&level=basic" ${ADV.param('t') === 'agent' ? 'aria-current="true"' : ''}>Agent Builder</a><a href="index.html#studio">Copilot Studio</a>
         </nav>
         <button class="mr-button drawer-btn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span aria-hidden="true">🎒</span> Skills <span class="count">0</span></button>
       </div>`;

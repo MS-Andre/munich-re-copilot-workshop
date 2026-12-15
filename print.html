@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print view · Munich Re Copilot Workshop</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=compact-header">
-<link rel="stylesheet" href="assets/fx.css">
+<link rel="stylesheet" href="assets/app.css?v=agent-trail2">
+<link rel="stylesheet" href="assets/fx.css?v=agent-trail">
 <style>
   .pv { max-width: 860px; margin: 0 auto; padding: 30px 24px 60px; }
   .pv h1 { font-size: 40px; margin: 6px 0 8px; }
@@ -33,8 +33,9 @@
 <script src="assets/skills-data.js"></script>
 <script src="assets/facts-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=compact-header"></script>
-<script src="assets/fx.js?v=cert-guard"></script>
+<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/agent-data.js?v=trail1"></script>
+<script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
   ADV.shell({ active: 'trail' });
@@ -49,35 +50,35 @@
   const taskHtml = (x, i) => `<h3>${'ABCDEFGHIJ'[i]} · ${esc(x.title)}${x.level === 'advanced' ? ' (Advanced)' : ''}${x.extra ? ' (if you have time)' : ''}${x.path ? ` · ${PATH[x.path]}` : ''}</h3>
       ${x.open ? `<p><b>Open:</b> ${esc(x.open)}</p>` : ''}${x.switchTo ? `<p><b>${x.switchTo.title}.</b> ${x.switchTo.text}</p>` : ''}
       ${x.upload ? `<p><b>Add the skill${(x.upload.skills || []).length > 1 ? 's' : ''}</b> ${(x.upload.skills || [x.upload.skill]).map((k) => `<code>${k}</code>`).join(' and ')}: ${ADV.upload[x.upload.app].steps.map((s) => s.text).join(' ')}</p>` : ''}
-      ${x.intro ? `<p>${x.intro}</p>` : ''}${x.how ? `<div>${x.how}</div>` : ''}
+      ${x.intro ? `<p>${x.intro}</p>` : ''}${x.how ? `<div>${x.how}</div>` : ''}${x.html || ''}
       ${x.cases ? `<ul>${x.cases.list.map((c) => `<li><b>${esc(c.title)}:</b> ${c.what}${c.zip ? ` (<code>${c.zip.split('/').pop()}</code>)` : ''}</li>`).join('')}</ul>` : ''}
       ${x.prompt ? P(x.prompt) : ''}${x.prompt2 ? P(x.prompt2, 'Then') : ''}
       ${(x.variants || []).map(([l, p, e]) => (e && e.files ? `<p><b>File:</b> ${files(e.files)}</p>` : '') + (e && e.how ? `<p>${e.how}</p>` : '') + P(p, l)).join('')}
       ${x.build ? `<ul>${x.build.map(([h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ul>` : ''}
       ${x.use ? `<ol>${x.use.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}${x.more ? P(x.more.prompt, x.more.label) : ''}
       ${x.ideas ? `<p><b>Ideas, one at a time:</b></p>${x.ideas.map((s) => P(Array.isArray(s) ? s[1] : s, 'Idea')).join('')}` : ''}${x.waiting ? `<p><b>While you wait:</b> ${x.waiting.text}</p>${(x.waiting.ideas || []).map(([l, q]) => P(q, 'While you wait · ' + l)).join('')}${x.waiting.tips ? `<ul>${x.waiting.tips.map(([h, t]) => `<li><b>${h}</b> ${t}</li>`).join('')}</ul>` : ''}` : ''}
-      ${plans(x)}
+      ${x.after || ''}${plans(x)}
       ${x.note ? `<p class="meta">${x.note}</p>` : ''}`;
   const steps = T.steps.map((st, i) => `<section class="step"><h2>Step ${i + 1} · ${esc(st.title)}</h2>
-      <p class="meta">${esc(st.goal)} · ${st.time} min</p>
+      <p class="meta">${st.goal ? `${esc(st.goal)} · ` : ''}${st.time} min</p>
       ${T.workbook ? `<p><b>Workbook:</b> <code>${T.workbook.name}</code>${st.sheet ? `, sheet <b>${esc(st.sheet)}</b>` : ''}</p>` : ''}
       ${st.files ? `<p><b>Files:</b> ${files(st.files)}</p>` : ''}${st.open ? `<p><b>Open:</b> ${esc(st.open)}</p>` : ''}${st.intro ? `<p>${st.intro}</p>` : ''}
-      ${st.toggle ? `<p><b>Two paths:</b> with Agent Builder, or with prompts if you don’t see Agents. Do one of them.</p>` : ''}${st.tasks.map(taskHtml).join('')}
+      ${st.toggle && !st.toggle.id ? `<p><b>Two paths:</b> with Agent Builder, or with prompts if you don’t see Agents. Do one of them.</p>` : ''}${st.tasks.map(taskHtml).join('')}
       ${st.poll ? `<h3>${esc(st.poll.q)}</h3><p>${st.poll.options.map(([, l]) => esc(l)).join(' · ')}</p>` : ''}
       ${st.yours && st.yours.prompt ? P(st.yours.prompt, 'Make it yours') : ''}
-      ${st.explain ? `<h3>${esc(st.explain.q)}</h3><p>${st.explain.lead}</p>${st.explain.cols.map(([h, items]) => `<p><b>${h}:</b> ${items.join('; ')}.</p>`).join('')}<p>${st.explain.tip}</p>` : ''}
+      ${st.explain ? `<h3>${esc(st.explain.q)}</h3><p>${st.explain.lead}</p>${st.explain.cols.map(([h, items]) => `<p><b>${h}:</b> ${items.join('; ')}.</p>`).join('')}${st.explain.tip ? `<p>${st.explain.tip}</p>` : ''}` : ''}
       <h3>Done when</h3><ul>${st.check.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`).join('');
   const byo = T.byo ? `<section class="step"><h2>Side quest · Bring your own skill</h2><p>${T.byo.why}</p>
       <ul>${T.byo.parts.map(([h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ul><ol>${T.byo.steps.map((x) => `<li>${x}</li>`).join('')}</ol>
       ${P(T.byo.prompt)}${P(T.byo.builder, 'No time to edit a file')}<p>${T.byo.success}</p></section>` : '';
   const quests = T.sideQuests.filter((q) => q.prompt).map((q) => `<h3>${esc(q.title)}</h3><p class="meta">${q.what}</p>${P(q.prompt)}`).join('');
   document.getElementById('pv').innerHTML = `<div class="pv-bar"><button class="btn red small" type="button" onclick="window.print()">Print / save as PDF</button>
-      ${['xls', 'ppt'].map((k) => `<a class="btn small ghost" href="print.html?t=${k}">${ADV.trails[k].app}</a>`).join('')}<a class="btn small ghost" href="trail.html?t=${key}">Back to the trail</a></div>
-    <p class="eyebrow">Munich Re Copilot Workshop · Group 1 · ${T.app} · ${esc(T.useCase)}</p>
+      ${['xls', 'ppt', 'agent'].map((k) => `<a class="btn small ghost" href="print.html?t=${k}">${ADV.trails[k].app}</a>`).join('')}<a class="btn small ghost" href="trail.html?t=${key}">Back to the trail</a></div>
+    <p class="eyebrow">Munich Re Copilot Workshop · Group ${T.group || 1} · ${T.app} · ${esc(T.useCase)}</p>
     <h1>${T.name}</h1><p>${T.mission}</p>
     <h2>Before you start</h2><ul>${ADV.basicsFor(key).map(([, h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ul>
     <p><b>Files:</b> ${T.kit.contents.map((c) => `<code>${c}</code>`).join(', ')} (kit on the workshop site).</p>
-    <ul>${Object.entries(T.levels).map(([k, v]) => `<li><b>${ADV.levels[k]}:</b> ${v}</li>`).join('')}</ul>
+    <ul>${Object.entries(T.levels || {}).map(([k, v]) => `<li><b>${ADV.levels[k]}:</b> ${v}</li>`).join('')}</ul>
     ${steps}${byo}${quests ? `<section class="step"><h2>Side quests</h2>${quests}</section>` : ''}
     ${T.noBonus ? '' : `<section class="step"><h2>Bonus · Copilot Workspaces (Advanced focus)</h2><p>${ADV.bonus.advanced} ${ADV.bonus.text}</p><ol>${ADV.bonus.steps.map((x) => `<li>${x}</li>`).join('')}</ol>${ADV.bonus.prompts.map((x) => P(x)).join('')}</section>`}
     <section class="step"><h2>Your 2-minute share-out</h2><p>${ADV.shareOut.intro}</p><ol>${ADV.shareOut.parts.map(([h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ol></section>
