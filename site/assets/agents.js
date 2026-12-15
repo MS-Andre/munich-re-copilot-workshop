@@ -1,5 +1,9 @@
 (() => {
   const status = document.querySelector('#agent-status');
+  document.querySelectorAll('[data-slot]').forEach((slot) => {
+    const template = document.getElementById(`tpl-${slot.dataset.slot}`);
+    if (template) slot.append(template.content.cloneNode(true));
+  });
   document.querySelectorAll('[data-demo-start]').forEach((video) => {
     const play = document.createElement('button');
     play.type = 'button';
@@ -71,6 +75,73 @@
     });
   };
 
+  const hub = document.querySelector('#agent-hub');
+  const casePanels = [...document.querySelectorAll('[data-case-panel]')];
+  const modesKey = 'munich-re-agent-modes-v1';
+  const openedKey = 'munich-re-agent-opened-v1';
+  const load = (key, fallback) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const save = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      status.textContent = 'Progress will be lost when you leave this page.';
+    }
+  };
+  let opened = load(openedKey, []);
+  if (!Array.isArray(opened)) opened = [];
+  let modes = load(modesKey, {});
+  if (typeof modes !== 'object' || Array.isArray(modes)) modes = {};
+
+  const modeFor = (key) => {
+    if (modes[key] === 'guided' || modes[key] === 'compact') return modes[key];
+    return opened.length === 0 || opened[0] === key ? 'guided' : 'compact';
+  };
+
+  function applyMode(panel) {
+    const key = panel.id;
+    const mode = modeFor(key);
+    panel.dataset.mode = mode;
+    panel.querySelectorAll(`input[name="mode-${key}"]`).forEach((radio) => { radio.checked = radio.value === mode; });
+    const hint = panel.querySelector('[data-mode-hint]');
+    if (modes[key]) hint.textContent = mode === 'guided' ? 'Guided shows every click with screenshots. Switch to Compact for the case and prompts only.' : 'Compact shows the case and the prompts. Switch to Guided for every click with screenshots.';
+    else if (opened[0] === key) hint.textContent = 'This is your first agent, so Guided is selected. Switch any time.';
+    else hint.textContent = 'You have built an agent before, so Compact is selected. Switch to Guided for every click with screenshots.';
+  }
+
+  function renderHub() {
+    casePanels.forEach((panel) => {
+      const key = panel.id;
+      const tile = document.querySelector(`[data-tile="${key}"]`);
+      const finished = panel.querySelector('[data-case]').checked;
+      const state = finished ? 'Done' : opened.includes(key) ? 'In progress' : 'Not started';
+      const chip = tile.querySelector('[data-chip-status]');
+      chip.textContent = state;
+      chip.classList.toggle('is-done', finished);
+      chip.classList.toggle('is-progress', state === 'In progress');
+      tile.querySelector('[data-chip-mode]').textContent = modeFor(key) === 'guided' ? 'Guided' : 'Compact';
+    });
+  }
+
+  function setMode(panel, mode) {
+    modes[panel.id] = mode;
+    save(modesKey, modes);
+    applyMode(panel);
+    renderHub();
+  }
+
+  casePanels.forEach((panel) => {
+    panel.querySelectorAll('input[type="radio"]').forEach((radio) => radio.addEventListener('change', () => setMode(panel, radio.value)));
+    panel.querySelectorAll('[data-set-mode]').forEach((button) => button.addEventListener('click', () => setMode(panel, button.dataset.setMode)));
+    applyMode(panel);
+  });
+
   const guides = [...document.querySelectorAll('[data-ready-guide]')];
   checklist('ready', 'munich-re-ready-agents-v1', (checks, completed) => {
     document.querySelector('#ready-count').textContent = `${completed} of ${checks.length} ready-made agent tasks completed`;
@@ -88,6 +159,8 @@
   });
 
   checklist('check', 'munich-re-agent-checks-v1', () => {});
+  renderHub();
+  document.querySelectorAll('[data-case]').forEach((check) => check.addEventListener('change', renderHub));
 
   const stages = [...document.querySelectorAll('[data-stage]')];
   const links = [...document.querySelectorAll('.mr-agent-rail a')];
@@ -140,7 +213,7 @@
     }
     if (!gated) row.append(toggle);
     if (next) row.append(next);
-    stage.append(completion);
+    (stage.querySelector('[data-completion-host]') || stage).append(completion);
     return { stage, next, nextStep, label, toggle };
   });
 
@@ -153,9 +226,18 @@
     const locked = !allCasesDone && (current.id === 'one-chat' || current === bonus);
     if (locked) current = document.querySelector('#use-cases');
     [...stages, bonus].forEach((stage) => { stage.hidden = stage !== current; });
+    const casePanel = current.id === 'use-cases' && !locked ? target?.closest('[data-case-panel]') : null;
+    hub.hidden = Boolean(casePanel);
+    casePanels.forEach((panel) => { panel.hidden = panel !== casePanel; });
+    if (casePanel && !opened.includes(casePanel.id)) {
+      opened.push(casePanel.id);
+      save(openedKey, opened);
+      casePanels.forEach(applyMode);
+      renderHub();
+    }
     renderProgress();
     if (!moveFocus || id === 'main') return;
-    const heading = current.querySelector('h2');
+    const heading = [...current.querySelectorAll('h2')].find((item) => !item.closest('[hidden]'));
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     const destination = !locked && target && target !== current && current.contains(target) ? target : current;
