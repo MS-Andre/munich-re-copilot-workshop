@@ -3,12 +3,11 @@
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
 
   const STAGES = [
-    ['learn', 'Learn the basics'], ['try', 'Try Microsoft agents'], ['starter', 'Build your first agent'],
-    ['starter-testing', 'Test your agent'], ['starter-saving', 'Create, update and share'], ['knowledge', 'Add knowledge'],
-    ['skills', 'Add skills'], ['use-cases', 'Build the practice agents'], ['one-chat', 'Switch agents in one chat'],
+    ['learn', 'Learn the basics'], ['try', 'Try Microsoft agents'], ['use-cases', 'Build the practice agents'],
+    ['one-chat', 'Switch agents in one chat'],
   ];
   const APPS = { xls: 'Excel', ppt: 'PowerPoint' };
-  const AGENT_KEYS = ['munich-re-agent-stages-v1', 'munich-re-ready-agents-v1', 'munich-re-agent-builder-v1', 'munich-re-agent-checks-v1'];
+  const AGENT_KEYS = ['munich-re-agent-stages-v1', 'munich-re-ready-agents-v1', 'munich-re-agent-builder-v1', 'munich-re-agent-checks-v1', 'munich-re-agent-modes-v1', 'munich-re-agent-opened-v1'];
   const links = [];
 
   const saved = read('munich-re-agent-stages-v1');
