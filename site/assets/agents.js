@@ -285,6 +285,10 @@
     }));
   });
   bonusDone.addEventListener('click', () => setDone('bonus', !done.has('bonus')));
+  document.addEventListener('click', (event) => {
+    const shot = event.target.closest && event.target.closest('.mr-shot img');
+    if (shot) window.open(shot.currentSrc || shot.src, '_blank', 'noopener');
+  });
   window.addEventListener('hashchange', () => showStage(true));
   showStage(Boolean(location.hash));
 })();
