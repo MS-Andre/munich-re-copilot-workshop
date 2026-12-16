@@ -50,7 +50,7 @@
   if (basicCount) {
     const t = APPS[trail] ? trail : (doneKeys.find((key) => /^(xls|ppt)-/.test(key)) || '').slice(0, 3);
     const level = basic.level === 'advanced' ? 'advanced' : 'basic';
-    links.push({ href: `trail.html?t=${t}&level=${level}`, text: `${APPS[t]} · ${basicCount} ${basicCount === 1 ? 'step' : 'steps'} done`, cta: 'Resume', name: 'Basic path', keys: [], onReset: () => pruneTrail(['xls-', 'ppt-']) });
+    links.push({ href: `trail.html?t=${t}&level=${level}`, text: `${APPS[t]} · ${basicCount} ${basicCount === 1 ? 'step' : 'steps'} done`, cta: 'Resume', name: 'Copilot Skills', keys: [], onReset: () => pruneTrail(['xls-', 'ppt-']) });
   }
   const strip = document.querySelector('#resume');
   if (!strip || !links.length) return;

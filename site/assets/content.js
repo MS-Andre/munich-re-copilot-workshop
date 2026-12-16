@@ -15,7 +15,7 @@ ADV.config = {
   chapters: [
     { from: 0, to: 5, title: 'Get started', note: 'Open your workshop path and sign in to the web apps. If you cannot access a feature, try the exercise with a partner.' },
     { from: 5, to: 30, title: 'On the trail', note: 'Prompts first, skills later. Anyone can skip ahead: every step has its own start file. Use the waiting time for the parallel task.' },
-    { from: 30, to: 50, title: 'Try the showcase', note: 'In the Basic path, try Excel step 5 (dashboard) or PowerPoint step 3 (Munich Re Deck). In Agent Builder, build and test one of the workshop cases.' },
+    { from: 30, to: 50, title: 'Try the showcase', note: 'In Copilot Skills, try Excel step 5 (dashboard) or PowerPoint step 3 (Munich Re Deck). In Agent Builder, build and test one of the workshop cases.' },
     { from: 50, to: 60, title: 'Prepare the share-out', note: 'Two people per group prepare two minutes for the room monitor or the main room.' },
   ],
 };
@@ -23,9 +23,9 @@ ADV.config = {
 ADV.label = 'Illustrative figures for training purposes, not Munich Re results';
 
 ADV.rooms = [
-  { group: 1, room: 'To be confirmed', path: 'Basic: Excel and PowerPoint' },
+  { group: 1, room: 'To be confirmed', path: 'Copilot Skills: Excel and PowerPoint' },
   { group: 2, room: 'To be confirmed', path: 'Agent Builder' },
-  { group: 3, room: 'To be confirmed', path: 'Copilot Studio' },
+  { group: 3, room: 'To be confirmed', path: 'Cowork and Studio' },
 ];
 ADV.levels = { basic: 'Basic', advanced: 'Advanced' };
 

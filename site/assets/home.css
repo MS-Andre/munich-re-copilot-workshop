@@ -43,6 +43,8 @@
 .home-path h3 { font-size: 1.55rem; margin-bottom: 10px; }
 .home-path > p:not(.mr-kicker):not(.mr-meta) { max-width: 46ch; }
 .home-path .mr-meta { margin-bottom: 16px; }
+.home-cases { margin: 0 0 20px; padding-inline-start: 20px; }
+.home-cases li + li { margin-top: 6px; }
 .workshop .home-path > a.mr-button:last-child { margin-top: auto; }
 
 .home-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; width: 100%; margin: 4px 0 14px; }
