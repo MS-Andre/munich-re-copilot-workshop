@@ -48,6 +48,7 @@
 .home-people { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .home-person { display: flex; align-items: center; gap: 12px; font-size: .92rem; line-height: 1.35; }
 .home-person > span { min-width: 0; overflow-wrap: anywhere; }
+.home-org { display: block; margin-top: 3px; color: var(--cp-text-muted); font-size: .8rem; font-weight: 600; }
 .home-person img { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .home-cases { margin: 0 0 20px; padding-inline-start: 20px; }
 .home-cases li + li { margin-top: 6px; }
