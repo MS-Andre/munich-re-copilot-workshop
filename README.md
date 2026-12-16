@@ -20,6 +20,10 @@ Agent Builder has six steps with quick checks, a progress bar and Done and Skip 
 
 The Executive Briefing and People Development instructions use the current runtime date. Their dated practice files and answer keys use an explicit fictional test context, pasted before each test in a fresh Preview chat. All four cases include an after-hackathon guide for replacing test sources and updating instructions and skills together; the existing HR and data protection guardrails still apply.
 
+`site/escape.html` is an optional, self-paced learning game across Copilot Chat, Excel, Pages, Notebooks, Create and PowerPoint. It has six evidence checks, hints, explicit alternative routes, a local learning passport and no countdown. Progress is stored separately from workshop progress in the same browser on the same device. The game cannot inspect Microsoft accounts or verify external app use; work checks and the passport are explicitly self-reported. All game sources are fictional, and no sending or sharing is required. Feature availability varies by tenant and licence.
+
+The escape room uses plain browser modules with no API keys or new runtime dependencies. Rebuild its table-based Excel workbook and downloadable ZIP with `python scripts/build_escape_kit.py` after editing files in `site/downloads/escape-room/`. Run its focused checks with Node 22+ using `node --test tests/escape-room.test.mjs`. The source files, generated workbook and ZIP are published together.
+
 The Excel and PowerPoint click guides use written steps. Agent Builder also has labeled screenshot slots. Use images of the fictional examples, with no identifiable people, work files or account details. The optional Microsoft Mechanics video loads only on request.
 
 `site/downloads/meeting-action-check.zip` packages `meeting-action-check-SKILL.md` as `SKILL.md` at the archive root. Rebuild the ZIP if you edit the downloadable skill.

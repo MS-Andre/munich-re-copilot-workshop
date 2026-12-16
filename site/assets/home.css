@@ -74,9 +74,17 @@
   color: var(--cp-text-muted); font-size: .79rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
 
+.home-escape { background: var(--cp-surface-soft); border-top: 1px solid var(--cp-border); }
+.home-escape .mr-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; }
+.home-escape h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.home-escape .mr-meta { margin-bottom: 0; }
+
 @media (max-width: 1000px) {
   .home-paths { grid-template-columns: 1fr; }
   .home-num { font-size: 3.5rem; }
+}
+@media (max-width: 800px) {
+  .home-escape .mr-wrap { grid-template-columns: minmax(0, 1fr); justify-items: start; }
 }
 @media (max-width: 520px) {
   .home-cols { grid-template-columns: 1fr; }
