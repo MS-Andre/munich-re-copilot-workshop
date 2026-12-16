@@ -1,0 +1,22 @@
+THE LOST LAUNCH - FICTIONAL PRACTICE DATA
+
+C1 | Purpose
+Create an original illustration for a fictional demo handover. The image is
+decoration; the approved facts must also appear as editable, readable text.
+
+C2 | Approved concept
+Six abstract connected tiles becoming a clear constellation.
+Use blue and teal with strong contrast. Leave space on the right for text
+to be added manually. Do not put essential facts inside generated artwork.
+
+C3 | Exclusions
+No real people, company logos, celebrity likenesses or implied endorsements.
+Do not imitate a named living artist. Do not upload work or personal photos.
+
+C4 | Iteration
+Generate a first version, inspect it, and request one specific revision.
+Check the result yourself. Copilot's claim that it followed the brief is not proof.
+
+C5 | Publication
+Keep the result private for this exercise. Add PRACTICE ONLY as normal text
+in the handover or slide, rather than relying on image-generated lettering.

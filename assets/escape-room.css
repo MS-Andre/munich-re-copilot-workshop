@@ -1,0 +1,82 @@
+.escape-hero { padding-block: clamp(32px, 5vw, 64px); }
+.escape-hero h1 { max-width: 16ch; }
+.escape-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.escape-tags span { padding: 3px 10px; border: 1px solid var(--cp-border-strong); background: var(--cp-surface); font-size: .85rem; }
+.escape-intro { margin-bottom: 24px; padding: 16px 20px; border: 1px solid var(--cp-border); background: var(--cp-surface-soft); }
+.escape-intro summary { font-weight: 700; cursor: pointer; }
+.escape-intro[open] summary { margin-bottom: 16px; }
+.escape-intro li + li { margin-top: 8px; }
+.escape-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.escape-progress label { font-weight: 700; }
+.escape-progress progress { flex: 1; min-width: 100px; height: 14px; accent-color: var(--cp-success); }
+.escape-progress .mr-button { font-size: .9rem; }
+.escape-status { min-height: 1.6em; margin-block: 12px !important; color: var(--cp-text-muted); }
+.escape-layout { display: grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); align-items: start; gap: 24px; }
+.escape-map { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.escape-map button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px;
+  border: 1px solid var(--cp-border); background: var(--cp-surface); color: var(--cp-text);
+  text-align: left; font: inherit; cursor: pointer;
+}
+.escape-map button:hover:not(:disabled) { background: var(--cp-surface-soft); }
+.escape-map [aria-current] { border-inline-start: 4px solid var(--cp-accent); background: var(--cp-accent-soft); }
+.escape-map button:disabled { color: var(--cp-text-muted); background: var(--cp-surface-soft); cursor: not-allowed; }
+.escape-room-number { min-width: 2ch; font-size: 1.2rem; font-weight: 700; color: var(--cp-accent-hover); }
+.escape-map small { display: block; font-size: .78rem; }
+.escape-mission { min-width: 0; }
+.escape-mission h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.escape-mission h3 { margin-top: 28px; }
+.escape-mission .mr-lede { font-size: 1.12rem; }
+.escape-learn { border-inline-start: 3px solid var(--cp-accent); padding-inline-start: 14px; }
+.escape-route, .escape-checks, .escape-answer { min-width: 0; margin: 24px 0 12px; padding: 16px; border: 1px solid var(--cp-border); }
+.escape-game legend { max-width: 100%; padding-inline: 6px; font-weight: 700; }
+.escape-route label, .escape-checks label { display: flex !important; align-items: flex-start; gap: 10px; margin-block: 8px; }
+.escape-game input[type="checkbox"], .escape-game input[type="radio"] { flex: none; margin-top: 6px; accent-color: var(--cp-accent); }
+.escape-files { display: grid; gap: 10px; }
+.escape-file { padding: 12px 16px; background: var(--cp-surface-soft); border: 1px solid var(--cp-border); }
+.escape-file > a { font-weight: 650; }
+.escape-file summary { font-size: .9rem; }
+.escape-file pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .88rem/1.6 ui-monospace, monospace; }
+.escape-steps { padding-inline-start: 24px; }
+.escape-steps li + li { margin-top: 10px; }
+.escape-prompt { margin-top: 24px; }
+.escape-prompt > label { display: block; margin-bottom: 8px; font-weight: 700; }
+.escape-prompt textarea {
+  display: block; width: 100%; min-height: 200px; padding: 14px; margin-bottom: 12px;
+  resize: vertical; border: 1px solid var(--cp-border-strong); border-inline-start: 3px solid var(--cp-accent);
+  background: var(--cp-surface-soft); color: var(--cp-text); font: .9rem/1.6 var(--mr-font);
+}
+.escape-answer > label { display: block; font-weight: 650; }
+.escape-answer input[type="text"] {
+  display: block; width: min(100%, 360px); padding: 10px 12px; margin: 12px 0 16px;
+  border: 1px solid var(--cp-border-strong); border-radius: 0; background: var(--cp-surface); color: var(--cp-text); font: inherit;
+}
+.escape-answer .escape-choice { display: flex; align-items: flex-start; gap: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid var(--cp-border); font-weight: 400; }
+.escape-answer .escape-choice:last-of-type { margin-bottom: 16px; }
+.escape-hints { padding: 12px 16px; margin: 24px 0; border: 1px dashed var(--cp-border-strong); }
+.escape-hints summary { cursor: pointer; }
+.escape-hints .mr-button { margin: 4px 8px 4px 0; }
+.escape-success { margin-block: 24px; padding: 20px; border: 1px solid var(--cp-success); border-inline-start-width: 4px; background: var(--cp-surface-soft); }
+.escape-success > strong { display: block; margin-bottom: 12px; color: var(--cp-success); }
+.escape-warning, .escape-error { padding: 12px 16px; border: 1px solid #a4262c; border-inline-start-width: 4px; background: var(--cp-surface); color: #a4262c; }
+.escape-game [hidden] { display: none; }
+.escape-fragments { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 24px 0; padding: 0; list-style: none; }
+.escape-fragments li { text-align: center; }
+.escape-fragments span { display: block; padding: 12px 4px; border: 1px solid var(--cp-accent); background: var(--cp-accent-soft); font-size: 2rem; font-weight: 700; }
+.escape-fragments small { display: block; margin-top: 6px; overflow-wrap: anywhere; font-size: .73rem; }
+.escape-passport { padding-inline-start: 22px; }
+.escape-passport li + li { margin-top: 14px; }
+.escape-passport p { margin: 4px 0 0; }
+.escape-bonus-title { margin-top: 32px !important; }
+.escape-game dialog { max-width: min(560px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--cp-border-strong); background: var(--cp-surface); color: var(--cp-text); }
+.escape-game dialog::backdrop { background: #0f1e3280; }
+.escape-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 800px) {
+  .escape-layout { grid-template-columns: minmax(0, 1fr); }
+  .escape-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .escape-map button { height: 100%; }
+}
+@media (max-width: 420px) {
+  .escape-route, .escape-checks, .escape-answer { padding: 12px; }
+  .escape-fragments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

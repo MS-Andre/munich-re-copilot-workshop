@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lost Launch · Copilot Escape Room</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/workshop.css?v=agent-trail">
+  <link rel="stylesheet" href="assets/escape-room.css?v=1">
+  <script type="module" src="assets/escape-room.js?v=1"></script>
+</head>
+<body class="workshop escape-game">
+  <a class="mr-skip" href="#main">Skip to content</a>
+  <header class="mr-bar">
+    <div class="mr-wrap">
+      <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="95" height="22"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="112" height="22"></a>
+      <nav class="mr-nav" aria-label="Workshop"><a href="index.html">Workshop home</a><a href="#room-map">Room map</a><a href="downloads/escape-room-kit.zip" download>Download the game kit</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="mr-hero escape-hero">
+      <div class="mr-wrap">
+        <p class="mr-kicker">Optional side quest · Learn by playing</p>
+        <h1>The Lost Launch</h1>
+        <p class="mr-lede">The demo vault is locked. Six rooms hold the pieces of a reliable launch pack. Your teammate? Copilot. Your real superpower? Checking its work.</p>
+        <p>Chat · Excel · Pages · Notebooks · Create · PowerPoint</p>
+        <div class="escape-tags"><span>Solo or a pair</span><span>No timer</span><span>Pause for days</span><span>Fictional data only</span></div>
+      </div>
+    </section>
+    <section class="mr-section">
+      <div class="mr-wrap">
+        <details class="escape-intro">
+          <summary>Mission briefing, access and privacy</summary>
+          <p>Allow roughly 30–45 minutes for the full route, or do one room at a time. Nothing expires. No facilitator or real event is involved.</p>
+          <ol>
+            <li>Download the fictional kit, or use each room’s individual files and source previews.</li>
+            <li>Open the named experience with your approved work account. Use the starter prompt, inspect the result and complete the hands-on checks.</li>
+            <li>Answer the evidence question to recover a fragment. After six rooms, put the fragments together to open the exit.</li>
+          </ol>
+          <p><strong>Features vary.</strong> Licences, organisation policy and rollouts affect what you see. Pair up or choose a room’s alternative route; the passport records it honestly. No purchase is needed to play this website.</p>
+          <p><strong>Your work stays with you.</strong> This game cannot access your Microsoft account, inspect your artifacts or verify that you used an app. Work checks are self-reported; answers validate only the fictional evidence. Do not upload real emails, personal data or customer material. Nothing needs to be sent or shared.</p>
+          <p><strong>Come back later:</strong> progress is stored only in this browser on this device. Private browsing, clearing storage or changing device can remove it. Only room choices, checks and hint use are saved, not your actual Copilot work. Other workshop progress is separate.</p>
+          <p>Hints and revealed solutions are allowed. The game is not a security test: its answers live in the browser. The aim is to try the experiences and learn to check the output.</p>
+          <p class="mr-meta">Feature guidance checked December 2026. Each room links to Microsoft’s instructions; labels and availability can change.</p>
+        </details>
+        <p id="storage-warning" class="escape-warning" role="alert" hidden></p>
+        <div class="escape-progress">
+          <label for="game-progress" id="progress-text">0 of 6 rooms cleared</label>
+          <progress id="game-progress" max="6" value="0">0 of 6</progress>
+          <button id="restart" class="mr-button" type="button">Start over</button>
+        </div>
+        <p id="game-status" class="escape-status" role="status" aria-live="polite"></p>
+        <div class="escape-layout">
+          <nav aria-label="Escape room progress"><ol id="room-map" class="escape-map"></ol></nav>
+          <article id="mission" class="mr-card escape-mission" aria-labelledby="room-title"></article>
+        </div>
+        <noscript><p class="escape-warning">This game needs JavaScript for progress and answer checks. You can still <a href="downloads/escape-room-kit.zip" download>download the fictional kit</a> and explore the exercises with a partner.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <form method="dialog" id="restart-form">
+      <h2 id="restart-title">Start a fresh escape game?</h2>
+      <p>This clears only the escape room’s progress in this browser. Your main workshop progress and your Copilot or Office files stay untouched.</p>
+      <div class="mr-actions"><button class="mr-button" value="cancel" autofocus>Keep my progress</button><button class="mr-button primary" value="restart">Start over</button></div>
+    </form>
+  </dialog>
+  <footer class="mr-footer"><div class="mr-wrap">Munich Re × Microsoft · Optional Copilot Escape Room · All scenario data is fictional.</div></footer>
+</body>
+</html>
