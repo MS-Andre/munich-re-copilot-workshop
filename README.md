@@ -14,7 +14,7 @@ The reused animations use [GSAP](https://gsap.com/) under its standard license. 
 
 The shared light palette takes its cues from [Munich Re's homepage](https://www.munichre.com/). The header uses the supplied Munich Re and Microsoft logos.
 
-The start page uses local, cropped 192 × 192 WebP portraits from `site/assets/img/facilitators/`, linked to each facilitator's LinkedIn profile. The uploaded originals remain in `site/assets/img/`; LinkedIn is not contacted to load the images.
+The start page uses local, cropped 192 × 192 WebP portraits from `site/assets/img/facilitators/`, linked to each facilitator's LinkedIn profile, with their organisation shown below their name. The uploaded originals remain in `site/assets/img/`; LinkedIn is not contacted to load the images.
 
 Agent Builder has six steps with quick checks, a progress bar and Done and Skip controls. Progress stays in the current browser. Any one customer case completes the use-case step, and all four unlock the optional challenge.
 
