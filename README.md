@@ -16,6 +16,8 @@ The shared light palette takes its cues from [Munich Re's homepage](https://www.
 
 The start page uses local, cropped 192 × 192 WebP portraits from `site/assets/img/facilitators/`, linked to each facilitator's LinkedIn profile, with their organisation shown below their name. The uploaded originals remain in `site/assets/img/`; LinkedIn is not contacted to load the images.
 
+The start page shows the proposed Offsite agenda and planned rooms. Keep these aligned with `ADV.rooms` in `site/assets/content.js`; the facilitator confirms any changes on the day.
+
 Agent Builder has two introductory steps and four practice cases you can do in any order. The first case you open starts in Guided mode; the others start in Compact mode. The in-trail agent selection shows which cases you completed and links to the optional two-agent exercise. The homepage dashboard remembers the last visited location for Excel, PowerPoint, Agent Builder and Cowork and Studio separately, with an independent reset for each. Progress stays in the current browser on the same device.
 
 The facilitator-led Management Control Tower exercise uses Cowork to analyse fictional meeting notes, propose tasks, obtain approval and track progress; it ends with a Copilot Studio outlook. The four downloadable text files preserve the supplied fictional test data without publishing the facilitator answer key. A dedicated Planner test plan and explicit leader approval are required before any writes.
