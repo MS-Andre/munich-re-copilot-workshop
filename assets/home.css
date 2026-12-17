@@ -62,6 +62,7 @@
 .workshop .home-actions-skills .home-start { justify-content: flex-start; text-align: left; }
 .home-start img { flex: none; }
 .home-start > span { min-width: 0; overflow-wrap: anywhere; }
+.home-skill-level { display: block; margin-bottom: 4px; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 .home-prog { display: block; margin-top: 2px; font-size: .8rem; }
 .home-prog:empty { display: none; }
 .home-start.is-unavailable { border: 1px dashed var(--cp-border-strong); color: var(--cp-text-muted); font-weight: 650; }

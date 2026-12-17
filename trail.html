@@ -53,6 +53,11 @@
   const numberedStops = T.steps.map((step, i) => ({ id: i + 1, title: step.title, step }));
   const agentCases = isAgent ? numberedStops.filter(({ step }) => step.toggle?.id) : [];
   const isAgentCase = (n) => agentCases.some(({ id }) => id === n);
+  const agentMode = (id) => {
+    const saved = ADV.state.modes?.[id];
+    if (saved === 'guided' || saved === 'compact') return saved;
+    return !ADV.state.firstCase || ADV.state.firstCase === id ? 'guided' : 'compact';
+  };
   const chooser = { id: 'agents', title: 'Choose an agent' };
   const stops = numberedStops.flatMap((stop) => !isAgentCase(stop.id) ? [stop] : stop === agentCases[0] ? [chooser] : []);
   const stopDone = (id) => id === chooser.id ? agentCases.every((stop) => isDone(stop.id)) : isDone(id);
@@ -241,17 +246,11 @@
     ].join('');
     const pathOf = (x) => x.path || '';
     const letterOf = (i) => { const p = pathOf(st.tasks[i]); return letters[st.tasks.slice(0, i).filter((y) => !pathOf(y) || !p || pathOf(y) === p).length]; };
-    const modeOf = (t) => {
-      const m = (ADV.state.modes || {})[t.id];
-      if (m) return m;
-      const first = ADV.state.firstCase;
-      return !first || first === t.id ? 'guided' : 'compact';
-    };
-    const active = st.toggle ? (st.toggle.id ? modeOf(st.toggle) : (ADV.state.agentPath || st.toggle.options[0][0])) : '';
-    if (st.toggle && st.toggle.id && !ADV.state.firstCase) ADV.update((x) => { x.firstCase = st.toggle.id; });
-    const toggleBox = st.toggle ? `<div class="path-toggle card" role="group" aria-label="Choose your path"><p style="margin:0 0 10px">${st.toggle.question}</p>
+    const active = st.toggle ? (st.toggle.id ? agentMode(st.toggle.id) : (ADV.state.agentPath || st.toggle.options[0][0])) : '';
+    if (practiceCase && !ADV.state.firstCase) ADV.update((x) => { x.firstCase = st.toggle.id; });
+    const toggleBox = st.toggle ? `<div class="path-toggle card" role="group" aria-label="${practiceCase ? 'Instruction mode' : 'Choose your path'}"><p style="margin:0 0 10px">${st.toggle.question}</p>
         <div class="pt-opts">${st.toggle.options.map(([k, l]) => `<button type="button" class="pt-btn ${k === active ? 'on' : ''}" data-path-pick="${k}" aria-pressed="${k === active}">${esc(l)}</button>`).join('')}</div>
-        <p class="small muted" style="margin:10px 0 0">${st.toggle.help}</p></div>` : '';
+        <p class="small muted" style="margin:10px 0 0">${practiceCase ? 'You can switch modes anytime. This choice is saved for this case.' : st.toggle.help}</p></div>` : '';
     const tasks = st.tasks.map((x, i) => `<section class="task ${x.level === 'advanced' ? 'adv' : ''} ${x.extra ? 'extra' : ''}" id="task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><h2 class="task-h"><span class="t-letter">${letterOf(i)}</span>${esc(x.title)}${x.level === 'advanced' ? ' <span class="pill">Advanced</span>' : ''}${x.extra ? ' <span class="pill extra">If you have time</span>' : ''}${x.switchTo ? ` <span class="pill red">↗ ${esc(x.switchTo.pill)}</span>` : ''}</h2>${clipBox(clipsFor(n, 'ABCDEFGH'[i]))}${taskBits(x)}</section>`).join('');
     const must = st.tasks.map((x, i) => (x.level === 'advanced' || x.extra || (st.toggle && x.path && x.path !== active) ? null : letterOf(i))).filter(Boolean);
     const roomChip = `<span class="pill room">Group ${T.group || 1}</span>`;
@@ -263,9 +262,10 @@
     return `<header class="step-head"><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">${phase}</span><span class="pill">${st.time} min</span>${must.length && must.length < ADV.taskCount(st) ? `<span class="pill must">Must-do: ${must.join(' + ')}</span>` : `<span class="pill">${ADV.taskCount(st)} task${ADV.taskCount(st) > 1 ? 's' : ''}</span>`}${T.hero === n ? '<span class="pill red">⭐ Showcase step</span>' : ''}${roomChip}</div>
         <h1 class="display">${st.title}</h1><p class="lede">${st.goal}</p>${isAgent ? `<a class="btn ghost" href="${caseChoice[0]}">${practiceCase ? 'Switch agent' : chooser.title}</a>` : ''}</header>
       ${trailBar()}
+      ${practiceCase ? toggleBox : ''}
       ${openBits ? `<div class="beat"><h3><b>①</b>Open</h3><div>${openBits}</div></div>` : ''}
       <div class="beat"><h3><b>${openBits ? '②' : '①'}</b>Ask Copilot</h3><div>
-        <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"${st.toggle.id ? ` data-toggle-id="${st.toggle.id}"` : ''}` : ''}>${toggleBox}
+        <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"${st.toggle.id ? ` data-toggle-id="${st.toggle.id}"` : ''}` : ''}>${practiceCase ? '' : toggleBox}
         ${st.tasks.length > 1 ? `<nav class="task-nav" aria-label="Tasks in this step">${st.tasks.map((x, i) => `<a href="#task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><b>${letterOf(i)}</b> ${esc(x.title)}</a>`).join('')}</nav>` : ''}
         ${tasks}</div>
         ${st.viz ? `<div class="viz-after"><p class="v-label">What just happened</p><figure class="viz-fig"><div data-viz="${st.viz}"></div></figure></div>` : ''}
@@ -290,12 +290,14 @@
     const completed = agentCases.filter(({ id }) => isDone(id)).length;
     return `<header class="step-head agent-choice-head"><p class="eyebrow">Group ${T.group} · Agent Builder</p>
         <h1 class="display">${chooser.title}</h1>
-        <p class="lede">Pick any of the four cases. Your first opens with click-by-click instructions. The others open in Compact mode, and you can switch modes anytime.</p></header>
+        <p class="lede">Choose any case first. It opens in Guided mode with click-by-click instructions. The other cases default to Compact. You can switch modes anytime.</p></header>
       ${trailBar()}
       <p class="small muted">${completed} of ${agentCases.length} agents completed</p>
       <div class="grid agent-choices">${agentCases.map(({ id, title, step }) => `<article class="card case">
         <p class="small muted">${step.time} min${isDone(id) ? ' · Completed' : ''}</p>
-        <h2>${esc(title)}</h2><p>${esc(step.goal)}</p>
+        <h2>${esc(title)}</h2>
+        <p><span class="pill">Opens in ${agentMode(step.toggle.id) === 'guided' ? 'Guided' : 'Compact'}</span></p>
+        <p>${esc(step.goal)}</p>
         <div class="row"><a class="btn ${isDone(id) ? 'ghost' : 'red'}" href="${url(id)}" aria-label="${isDone(id) ? 'Review' : 'Open'} ${esc(title)}">${isDone(id) ? 'Review case' : 'Open case'} →</a></div></article>`).join('')}</div>
       <section class="card agent-extra"><h2>One chat, two agents</h2>
         <p>Optional: once you’ve built Executive Briefing and Leadership Insights, try using both in the same Copilot chat.</p>
