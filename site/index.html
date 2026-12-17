@@ -7,8 +7,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/workshop.css?v=agent-trail">
-  <link rel="stylesheet" href="assets/home.css?v=skills-levels">
-  <script src="assets/home.js?v=agent-mode" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v=workshop-dashboard">
+  <script src="assets/home.js?v=workshop-dashboard" defer></script>
 </head>
 <body class="workshop">
   <a class="mr-skip" href="#main">Skip to content</a>
@@ -26,10 +26,13 @@
         <p class="mr-kicker">Hands-on Workshop · Microsoft 365 Copilot</p>
         <h1>From using Copilot<br>to building your own agent.</h1>
         <p class="mr-lede">Pick your path. Each button opens straight into the exercise.</p>
-        <div class="home-resume" id="resume" hidden>
-          <p>Welcome back. Pick up where you left off:</p>
+        <section class="home-resume" id="resume" aria-labelledby="resume-heading" hidden>
+          <div class="home-resume-heading">
+            <div><p class="mr-kicker">Your workshop dashboard</p><h2 id="resume-heading">Pick up where you left off</h2></div>
+            <p class="mr-meta">Saved in this browser on this device.</p>
+          </div>
           <div class="home-resume-links"></div>
-        </div>
+        </section>
         <h2 class="mr-sr" id="choose">Choose your workshop path</h2>
         <div class="home-paths">
           <article class="home-path" id="basic" aria-labelledby="basic-title">
