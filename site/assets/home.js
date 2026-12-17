@@ -12,10 +12,13 @@
   const pruneTrail = (prefixes) => {
     const s = read(BASIC_KEY); if (!s) return;
     const mine = (k) => prefixes.some((p) => k.startsWith(p));
-    ['done', 'seen', 'polls', 'quizzes', 'modes', 'badges'].forEach((f) => {
+    ['done', 'seen', 'polls', 'quizzes', 'badges'].forEach((f) => {
       if (s[f] && typeof s[f] === 'object') Object.keys(s[f]).forEach((k) => { if (mine(k)) delete s[f][k]; });
     });
-    if (prefixes.includes('agent-')) delete s.firstCase;
+    if (prefixes.includes('agent-')) {
+      delete s.firstCase;
+      delete s.modes;
+    }
     if (s.trail && prefixes.some((p) => p === `${s.trail}-`)) delete s.trail;
     try { localStorage.setItem(BASIC_KEY, JSON.stringify(s)); } catch { /* storage blocked */ }
   };
