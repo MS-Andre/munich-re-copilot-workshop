@@ -6,7 +6,7 @@ The static workshop site lives in `site\`. No build step is required:
 python -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
-Preview: <http://127.0.0.1:8765/>. The Excel, PowerPoint and Agent Builder exercises use fictional practice data. Keep the customer's ZIP, original documents and answer keys out of the web directory. The three paths are Copilot Skills, Agent Builder, and Cowork and Studio. Group 3's Management Control Tower Agent is a planned exercise, not yet available.
+Preview: <http://127.0.0.1:8765/>. The exercises use fictional practice data. Keep the customer's original documents and facilitator answer keys out of the web directory. The three paths are Copilot Skills, Agent Builder, and Cowork and Studio.
 
 **Publishing:** This repository is the approved hosting destination for the Munich Re workshop. Source changes live on `main`. GitHub Pages publishes the contents of `site/` from the root of the `gh-pages` branch at <https://ms-andre.github.io/munich-re-copilot-workshop/>. After committing source changes, deploy the matching `site/` tree to `gh-pages`; pushing `main` alone does not update the website. Keep the `.nojekyll` file in the published tree.
 
@@ -16,7 +16,9 @@ The shared light palette takes its cues from [Munich Re's homepage](https://www.
 
 The start page uses local, cropped 192 × 192 WebP portraits from `site/assets/img/facilitators/`, linked to each facilitator's LinkedIn profile, with their organisation shown below their name. The uploaded originals remain in `site/assets/img/`; LinkedIn is not contacted to load the images.
 
-Agent Builder has two introductory steps and four practice cases you can do in any order. The first case you open starts in Guided mode; the others start in Compact mode. The in-trail agent selection shows which cases you completed and links to the optional two-agent exercise. The homepage dashboard remembers the last visited location for Excel, PowerPoint and Agent Builder separately, with an independent reset for each. Progress stays in the current browser on the same device.
+Agent Builder has two introductory steps and four practice cases you can do in any order. The first case you open starts in Guided mode; the others start in Compact mode. The in-trail agent selection shows which cases you completed and links to the optional two-agent exercise. The homepage dashboard remembers the last visited location for Excel, PowerPoint, Agent Builder and Cowork and Studio separately, with an independent reset for each. Progress stays in the current browser on the same device.
+
+The facilitator-led Management Control Tower exercise uses Cowork to analyse fictional meeting notes, propose tasks, obtain approval and track progress; it ends with a Copilot Studio outlook. The four downloadable text files preserve the supplied fictional test data without publishing the facilitator answer key. A dedicated Planner test plan and explicit leader approval are required before any writes.
 
 The Executive Briefing and People Development instructions use the current runtime date. Their dated practice files and answer keys use an explicit fictional test context, pasted before each test in a fresh Preview chat. All four cases include after-hackathon guidance. The Interview Agent guidance requires the relevant approvals and removal of personal data before using real CVs, and prohibits evaluating, ranking or recommending candidates.
 

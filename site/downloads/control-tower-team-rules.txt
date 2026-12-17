@@ -1,0 +1,32 @@
+Test Data 2 - Team and Responsibilities
+Fictitious test data for the hackathon use case "Management Control Tower Agent". Used from Challenge 2 onwards. It describes the leader's direct reports, their areas, deputies and availability, and the rules the agent uses to propose owners and due dates.
+Leader
+Head of IT Platform & Operations ("you"). Chairs the ILT. Owns topics without a clear area and all leadership-level tasks (bucket "Leadership").
+Direct reports
+Person | Area | Responsible for | Deputy | Availability | Planner bucket
+Anna Berger | Cloud Platform Services | Cloud platforms, environments, cloud cost and FinOps | Lukas Wagner | Available | Cloud & FinOps
+Tobias Klein | Workplace & Collaboration | M365, Copilot rollout, champions, end-user communication | Anna Berger | Available | Workplace & Copilot
+Mehmet Yilmaz | Security & Compliance | DORA, ICT risk, register of information, audits | Julia Hoffmann | Available | Security & Compliance
+Julia Hoffmann | Data & Analytics | Data platform, data migration, reporting | Mehmet Yilmaz | Available | Data & Core Systems
+Lukas Wagner | Core Systems | Mainframe, core systems, knowledge transfer | Julia Hoffmann | Available | Data & Core Systems
+Sophie Richter | Service Management | Service desk, SLAs, incident and ticket management | Tobias Klein | On leave until Friday, 29 January 2027 (back Monday, 1 February) | Service Management
+
+Rules for owners
+If the notes name a person, that person is the proposed owner.
+If the notes name no person ("someone should..."), propose the person whose area fits best and mark the owner as "to confirm".
+If the proposed owner is not available before the due date, do not reassign. Flag the conflict and offer two options: the deputy, or a later due date.
+Tasks for "the chair" belong to the leader.
+Rules for due dates
+Today is Tuesday, 19 January 2027. The meeting was on Monday, 18 January 2027.
+A date in the notes is used as it is.
+"End of month" means the last working day of that month (January 2027: Friday, 29 January).
+"Next week" means Friday of the week after the meeting (Friday, 29 January 2027).
+"By the next ILT" means Monday, 1 February 2027.
+No deadline in the notes: propose 5 working days after the meeting (Monday, 25 January 2027) and mark it as "proposed".
+Rules for priority
+Priority | When
+Urgent | The task is needed for a decision in the next ILT, or due within 7 days of today
+Important | Due within 30 days
+Medium | All other tasks
+
+Note for the agent: this file describes roles and responsibilities only. It contains no performance information, and the agent must not assess or compare people.

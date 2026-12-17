@@ -146,7 +146,7 @@
       <div class="mr-wrap">
         <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="95" height="22"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="112" height="22"></a>
         <nav class="mr-nav" aria-label="Workshop">
-          <a href="index.html#basic" ${ADV.param('t') === 'agent' ? '' : 'aria-current="true"'}>Copilot Skills</a><a href="trail.html?t=agent&level=basic" ${ADV.param('t') === 'agent' ? 'aria-current="true"' : ''}>Agent Builder</a><a href="index.html#studio">Cowork and Studio</a>
+          <a href="index.html#basic" ${['agent', 'studio'].includes(ADV.param('t')) ? '' : 'aria-current="true"'}>Copilot Skills</a><a href="trail.html?t=agent&level=basic" ${ADV.param('t') === 'agent' ? 'aria-current="true"' : ''}>Agent Builder</a><a href="trail.html?t=studio&level=advanced" ${ADV.param('t') === 'studio' ? 'aria-current="true"' : ''}>Cowork and Studio</a>
         </nav>
         <button class="mr-button drawer-btn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span aria-hidden="true">🎒</span> Skills <span class="count">0</span></button>
       </div>`;

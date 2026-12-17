@@ -24,8 +24,9 @@
 <script src="assets/skills-data.js"></script>
 <script src="assets/facts-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/app.js?v=control-tower-1"></script>
 <script src="assets/agent-data.js?v=interview-guidance"></script>
+<script src="assets/studio-data.js?v=control-tower-1"></script>
 <script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
@@ -39,14 +40,14 @@
     ((x.waiting && x.waiting.ideas) || []).map(([l, q]) => [q, tag + ' · while you wait: ' + l]));
   const PATH = { agent: ' · with Agent Builder', prompts: ' · without Agent Builder' };
   const stepPrompts = (st) => st.tasks.flatMap((x, i) => taskPrompts(x, 'ABCDEFGH'[i] + ' · ' + x.title + (x.path ? PATH[x.path] : ''))).concat(st.yours && st.yours.prompt ? [[st.yours.prompt, 'Make it yours']] : []);
-  const order = ['xls', 'ppt', 'agent'];
+  const order = ['xls', 'ppt', 'agent', 'studio'];
   ADV.$('#jump').innerHTML = order.map((k) => `<a class="btn small ghost" href="#t-${k}">${ADV.trails[k].app}</a>`).join('') + '<a class="btn small ghost" href="#more">More ideas</a>';
   ADV.$('#lib').innerHTML = order.map((k) => {
     const T = ADV.trails[k];
     const steps = T.steps.map((st, i) => `<div class="lib-step"><h3><a href="trail.html?t=${k}&s=${i + 1}">Step ${i + 1} · ${esc(st.title)}</a></h3><div class="grid three">${stepPrompts(st).map(([p, l]) => card(p, l)).join('')}</div></div>`).join('');
     const quests = T.sideQuests.filter((q) => q.prompt).map((q) => card(q.prompt, q.title)).join('')
       + (T.byo ? card(T.byo.prompt, 'Bring your own skill') + card(T.byo.builder, 'Bring your own skill · no file') : '');
-    return `<div class="lib-group" id="t-${k}"><p class="eyebrow">Group 1 · ${T.app}</p><h2 style="font-size:36px">${T.name}</h2>${steps}
+    return `<div class="lib-group" id="t-${k}"><p class="eyebrow">Group ${T.group || 1} · ${T.app}</p><h2 style="font-size:36px">${T.name}</h2>${steps}
       ${quests ? `<div class="lib-step"><h3><a href="trail.html?t=${k}&s=quests">Side quests</a></h3><div class="grid three">${quests}</div></div>` : ''}</div>`;
   }).join('') + `<div class="lib-group" id="more"><p class="eyebrow">Works on anything</p><h2 style="font-size:36px">More ideas</h2>${ADV.library.map((g) => `<div class="lib-step"><h3>${g.mood}</h3><div class="grid three">${g.items.map(([p, out]) => card(p, 'You’ll get: ' + out)).join('')}</div></div>`).join('')}
     <div class="lib-step"><h3>Copilot Workspaces (Advanced focus)</h3><div class="grid three">${ADV.bonus.prompts.map((x) => card(x, 'In a Workspace')).join('')}</div></div>

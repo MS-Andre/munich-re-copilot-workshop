@@ -1,0 +1,35 @@
+Test Data 3 - Planner Test Plan
+Fictitious test data for the hackathon use case "Management Control Tower Agent". Used in Challenge 3 (Approve and Execute). It describes the Planner test plan your team writes to, the naming conventions and the tasks that already exist in the plan.
+The test plan
+Each team gets its own Planner plan from the facilitator. The plan belongs to a Microsoft 365 group in which all team members are members.
+Item | Value
+Plan name | ILT Control Tower - Team [team number]
+Group | Hackathon Control Tower - Team [team number]
+Group ID and Plan ID | Given to you by the facilitator (the Plan ID is also in the Planner URL after "plan/")
+Buckets | Cloud & FinOps; Workplace & Copilot; Security & Compliance; Data & Core Systems; Service Management; Leadership
+
+Naming and content conventions
+Planner field | Convention | Example
+Title | [Topic ID] Short verb phrase - Owner | [T4] Impact analysis data platform go-live - Julia Hoffmann
+Bucket | From Test Data 2, by owner | Data & Core Systems
+Start date | Today (Tuesday, 19 January 2027) | 2027-01-19
+Due date | From the approved proposal | 2027-01-28
+Priority | From the approved proposal (Urgent, Important, Medium) | Urgent
+Description | Source topic, one-sentence quote from the notes, "Approved by the leader on [date]" | Source: T4. "Julia prepares an impact analysis..." Approved by the leader on 19 Jan 2027.
+Assigned to | See "Assignments in the hackathon" below | Your own account
+
+Assignments in the hackathon
+The people in Test Data 2 are fictitious and do not exist in the directory. In the hackathon, each team maps every fictitious owner to a real team member (stand-in) or leaves the task unassigned. The owner's name always stays in the task title, so the owner is visible in any case.
+Fictitious owner | Stand-in in your team
+You (leader) | Team member 1
+Anna Berger | Team member 2
+Tobias Klein | Team member 3
+Mehmet Yilmaz | Team member 4
+Julia Hoffmann, Lukas Wagner, Sophie Richter | Team member 1 or unassigned
+
+Tasks already in the plan
+The facilitator has created these tasks before the session. The agent must check them before creating new tasks, so that nothing is created twice.
+ID | Title | Bucket | Due | Status
+P1 | Complete DORA register of information (3 missing contracts) - Mehmet Yilmaz | Security & Compliance | Fri 29 Jan 2027 | Not started
+P2 | Book venue for ILT offsite - You | Leadership | Fri 26 Feb 2027 | Not started
+P3 | Q4 cloud cost report - Anna Berger | Cloud & FinOps | Fri 15 Jan 2027 | Completed

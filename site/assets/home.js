@@ -6,6 +6,7 @@
     xls: { name: 'Excel', logo: 'excel.png', steps: 5 },
     ppt: { name: 'PowerPoint', logo: 'powerpoint.png', steps: 4 },
     agent: { name: 'Agent Builder', logo: 'microsoft-copilot.png', steps: 7 },
+    studio: { name: 'Cowork and Studio', logo: 'microsoft-copilot.png', steps: 5 },
   };
   const AGENT_STEPS = 7;
   const AGENT_KEYS = ['munich-re-agent-stages-v1', 'munich-re-ready-agents-v1', 'munich-re-agent-builder-v1', 'munich-re-agent-checks-v1', 'munich-re-agent-modes-v1', 'munich-re-agent-opened-v1'];

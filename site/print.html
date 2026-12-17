@@ -33,8 +33,9 @@
 <script src="assets/skills-data.js"></script>
 <script src="assets/facts-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/app.js?v=control-tower-1"></script>
 <script src="assets/agent-data.js?v=interview-guidance"></script>
+<script src="assets/studio-data.js?v=control-tower-1"></script>
 <script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
@@ -73,7 +74,7 @@
       ${P(T.byo.prompt)}${P(T.byo.builder, 'No time to edit a file')}<p>${T.byo.success}</p></section>` : '';
   const quests = T.sideQuests.filter((q) => q.prompt).map((q) => `<h3>${esc(q.title)}</h3><p class="meta">${q.what}</p>${P(q.prompt)}`).join('');
   document.getElementById('pv').innerHTML = `<div class="pv-bar"><button class="btn red small" type="button" onclick="window.print()">Print / save as PDF</button>
-      ${['xls', 'ppt', 'agent'].map((k) => `<a class="btn small ghost" href="print.html?t=${k}">${ADV.trails[k].app}</a>`).join('')}<a class="btn small ghost" href="trail.html?t=${key}">Back to the trail</a></div>
+      ${['xls', 'ppt', 'agent', 'studio'].map((k) => `<a class="btn small ghost" href="print.html?t=${k}">${ADV.trails[k].app}</a>`).join('')}<a class="btn small ghost" href="trail.html?t=${key}">Back to the trail</a></div>
     <p class="eyebrow">Munich Re Copilot Workshop · Group ${T.group || 1} · ${T.app} · ${esc(T.useCase)}</p>
     <h1>${T.name}</h1><p>${T.mission}</p>
     <h2>Before you start</h2><ul>${ADV.basicsFor(key).map(([, h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ul>
