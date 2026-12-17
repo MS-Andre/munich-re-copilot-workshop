@@ -7,25 +7,38 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/workshop.css?v=agent-trail">
-  <link rel="stylesheet" href="assets/escape-room.css?v=1">
-  <script type="module" src="assets/escape-room.js?v=1"></script>
+  <link rel="stylesheet" href="assets/escape-room.css?v=signal1">
+  <script type="module" src="assets/escape-room.js?v=signal1"></script>
 </head>
 <body class="workshop escape-game">
   <a class="mr-skip" href="#main">Skip to content</a>
   <header class="mr-bar">
     <div class="mr-wrap">
       <a class="mr-brand" href="index.html"><img src="assets/img/munich-re-logo.png" alt="Munich Re" width="95" height="22"><span aria-hidden="true">×</span><img src="assets/img/microsoft-header-logo.png" alt="Microsoft" width="112" height="22"></a>
-      <nav class="mr-nav" aria-label="Workshop"><a href="index.html">Workshop home</a><a href="#room-map">Room map</a><a href="downloads/escape-room-kit.zip" download>Download the game kit</a></nav>
+      <nav class="mr-nav" aria-label="Workshop"><a href="index.html">Workshop home</a><a href="#signal-console">Room map</a><a href="downloads/escape-room-kit.zip" download>Download the game kit</a></nav>
     </div>
   </header>
   <main id="main">
     <section class="mr-hero escape-hero">
-      <div class="mr-wrap">
-        <p class="mr-kicker">Optional side quest · Learn by playing</p>
-        <h1>The Lost Launch</h1>
-        <p class="mr-lede">The demo vault is locked. Six rooms hold the pieces of a reliable launch pack. Your teammate? Copilot. Your real superpower? Checking its work.</p>
-        <p>Chat · Excel · Pages · Notebooks · Create · PowerPoint</p>
-        <div class="escape-tags"><span>Solo or a pair</span><span>No timer</span><span>Pause for days</span><span>Fictional data only</span></div>
+      <div class="mr-wrap escape-hero-grid">
+        <div class="escape-hero-copy">
+          <p class="mr-kicker">Signal 06 / After-hours transmission</p>
+          <h1>The Lost Launch</h1>
+          <p class="mr-lede">The launch pack is missing. Six rooms hold the fragments that open the vault. Work with Copilot, but trust the evidence.</p>
+          <button type="button" class="mr-button primary" id="signal-cta" hidden>Enter room 01</button>
+          <p class="escape-hero-note">30–45 min total · Solo or in pairs · No timer<br>Fictional files only. You can come back later.</p>
+        </div>
+        <nav class="escape-console" id="signal-console" aria-labelledby="signal-title" tabindex="-1" hidden>
+          <div class="escape-console-header">
+            <h2 id="signal-title">Signal receiver</h2>
+            <span id="signal-state">Listening</span>
+          </div>
+          <ol id="room-map" class="escape-map"></ol>
+          <div class="escape-progress">
+            <label for="game-progress" id="progress-text">0 of 6 fragments recovered</label>
+            <progress id="game-progress" max="6" value="0">0 of 6</progress>
+          </div>
+        </nav>
       </div>
     </section>
     <section class="mr-section">
@@ -45,15 +58,11 @@
           <p class="mr-meta">Feature guidance checked December 2026. Each room links to Microsoft’s instructions; labels and availability can change.</p>
         </details>
         <p id="storage-warning" class="escape-warning" role="alert" hidden></p>
-        <div class="escape-progress">
-          <label for="game-progress" id="progress-text">0 of 6 rooms cleared</label>
-          <progress id="game-progress" max="6" value="0">0 of 6</progress>
-          <button id="restart" class="mr-button" type="button">Start over</button>
-        </div>
         <p id="game-status" class="escape-status" role="status" aria-live="polite"></p>
-        <div class="escape-layout">
-          <nav aria-label="Escape room progress"><ol id="room-map" class="escape-map"></ol></nav>
-          <article id="mission" class="mr-card escape-mission" aria-labelledby="room-title"></article>
+        <article id="mission" class="mr-card escape-mission" aria-labelledby="room-title" hidden></article>
+        <div class="escape-tools" hidden>
+          <a href="#signal-console">Back to the signal receiver ↑</a>
+          <button id="restart" class="mr-button" type="button">Start over</button>
         </div>
         <noscript><p class="escape-warning">This game needs JavaScript for progress and answer checks. You can still <a href="downloads/escape-room-kit.zip" download>download the fictional kit</a> and explore the exercises with a partner.</p></noscript>
       </div>

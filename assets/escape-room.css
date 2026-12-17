@@ -1,29 +1,73 @@
-.escape-hero { padding-block: clamp(32px, 5vw, 64px); }
-.escape-hero h1 { max-width: 16ch; }
-.escape-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.escape-tags span { padding: 3px 10px; border: 1px solid var(--cp-border-strong); background: var(--cp-surface); font-size: .85rem; }
+.escape-hero {
+  --signal-ink: var(--cp-accent-fg);
+  --signal-tint: var(--cp-highlight);
+  --signal-line: color-mix(in srgb, var(--signal-tint) 35%, var(--cp-text));
+  --signal-mono: Consolas, "Courier New", monospace;
+  padding-block: clamp(32px, 5vw, 64px);
+  background: var(--cp-text);
+  color: var(--signal-ink);
+}
+.escape-hero::before {
+  display: block; inset: 0; width: auto; clip-path: none;
+  background:
+    radial-gradient(ellipse at 82% 40%, color-mix(in srgb, var(--cp-accent) 45%, transparent), transparent 60%),
+    repeating-linear-gradient(0deg, var(--signal-line) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, var(--signal-line) 0 1px, transparent 1px 48px);
+  opacity: .46;
+}
+.escape-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
+.escape-hero h1 { max-width: 11ch; font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; }
+.escape-hero .mr-kicker { color: var(--signal-tint); }
+.escape-hero .escape-hero-note { margin: 16px 0 0; color: var(--signal-tint); font-size: .92rem; }
+.escape-hero #signal-cta { min-height: 48px; padding-inline: 20px; background: var(--signal-ink); color: var(--cp-text); border-color: var(--signal-ink); border-radius: .625rem; }
+.escape-hero #signal-cta:hover { background: var(--signal-tint); border-color: var(--signal-tint); }
+.escape-hero :focus-visible { outline-color: var(--signal-ink); }
+.escape-console {
+  position: relative; overflow: hidden; min-width: 0; padding: clamp(12px, 3vw, 24px); border: 1px solid var(--signal-line);
+  border-radius: 16px; background: var(--cp-text);
+}
+.escape-console::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 40%; pointer-events: none;
+  background: linear-gradient(transparent, var(--signal-line), transparent);
+  animation: escape-trace 1.4s ease-out both;
+}
+@keyframes escape-trace {
+  from { transform: translateY(-100%); opacity: .32; }
+  to { transform: translateY(260%); opacity: 0; }
+}
+.escape-console-header, .escape-progress { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.escape-console-header { margin-bottom: 16px; }
+.escape-console-header h2, .escape-console-header span, .escape-progress {
+  margin: 0; color: var(--signal-tint); font: 700 .78rem/1.5 var(--signal-mono); letter-spacing: .08em; text-transform: uppercase;
+}
+#signal-state::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 8px; border-radius: 50%; background: currentColor; }
+.escape-progress { margin-top: 16px; }
+.escape-progress progress { flex: 1; min-width: 80px; height: 8px; accent-color: var(--signal-tint); }
 .escape-intro { margin-bottom: 24px; padding: 16px 20px; border: 1px solid var(--cp-border); background: var(--cp-surface-soft); }
 .escape-intro summary { font-weight: 700; cursor: pointer; }
 .escape-intro[open] summary { margin-bottom: 16px; }
 .escape-intro li + li { margin-top: 8px; }
-.escape-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.escape-progress label { font-weight: 700; }
-.escape-progress progress { flex: 1; min-width: 100px; height: 14px; accent-color: var(--cp-success); }
-.escape-progress .mr-button { font-size: .9rem; }
-.escape-status { min-height: 1.6em; margin-block: 12px !important; color: var(--cp-text-muted); }
-.escape-layout { display: grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); align-items: start; gap: 24px; }
-.escape-map { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.escape-status { color: var(--cp-text-muted); }
+.escape-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .escape-map button {
-  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px;
-  border: 1px solid var(--cp-border); background: var(--cp-surface); color: var(--cp-text);
-  text-align: left; font: inherit; cursor: pointer;
+  position: relative; display: grid; justify-items: start; align-content: end; gap: 4px; width: 100%; height: 100%; min-height: 48px;
+  padding: 10px; border: 1px solid var(--signal-line); border-radius: .625rem;
+  background: color-mix(in srgb, var(--signal-tint) 8%, var(--cp-text)); color: var(--signal-ink); text-align: left; font: inherit; cursor: pointer;
 }
-.escape-map button:hover:not(:disabled) { background: var(--cp-surface-soft); }
-.escape-map [aria-current] { border-inline-start: 4px solid var(--cp-accent); background: var(--cp-accent-soft); }
-.escape-map button:disabled { color: var(--cp-text-muted); background: var(--cp-surface-soft); cursor: not-allowed; }
-.escape-room-number { min-width: 2ch; font-size: 1.2rem; font-weight: 700; color: var(--cp-accent-hover); }
-.escape-map small { display: block; font-size: .78rem; }
-.escape-mission { min-width: 0; }
+.escape-map button:hover:not(:disabled) { background: var(--signal-line); }
+.escape-map [aria-current] { border-color: var(--signal-tint); box-shadow: inset 0 0 0 1px var(--signal-tint); }
+.escape-map button:disabled { background: var(--cp-text); color: var(--signal-tint); cursor: not-allowed; }
+.escape-map .is-recovered { background: var(--signal-line); }
+.escape-signal-number { position: absolute; inset: 9px 10px auto auto; color: var(--signal-tint); font: .78rem/1 var(--signal-mono); }
+.escape-signal-fragment { color: var(--signal-tint); font: 700 2rem/1.1 var(--signal-mono); }
+.is-recovered .escape-signal-fragment { color: var(--signal-ink); }
+.escape-signal-app { overflow-wrap: anywhere; font-size: .9rem; font-weight: 650; line-height: 1.15; }
+.escape-map small { color: var(--signal-tint); font: .75rem/1.3 var(--signal-mono); }
+.escape-signal-exit { grid-column: 1 / -1; }
+.escape-signal-exit button { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
+.escape-mission { min-width: 0; max-width: 880px; margin-inline: auto; }
+.escape-intro, .escape-status, .escape-tools { max-width: 880px; margin-inline: auto; }
+.escape-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .escape-mission h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .escape-mission h3 { margin-top: 28px; }
 .escape-mission .mr-lede { font-size: 1.12rem; }
@@ -58,7 +102,7 @@
 .escape-hints .mr-button { margin: 4px 8px 4px 0; }
 .escape-success { margin-block: 24px; padding: 20px; border: 1px solid var(--cp-success); border-inline-start-width: 4px; background: var(--cp-surface-soft); }
 .escape-success > strong { display: block; margin-bottom: 12px; color: var(--cp-success); }
-.escape-warning, .escape-error { padding: 12px 16px; border: 1px solid #a4262c; border-inline-start-width: 4px; background: var(--cp-surface); color: #a4262c; }
+.escape-warning, .escape-error { padding: 12px 16px; border: 1px solid var(--cp-text); border-inline-start-width: 4px; background: var(--cp-surface); color: var(--cp-text); }
 .escape-game [hidden] { display: none; }
 .escape-fragments { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 24px 0; padding: 0; list-style: none; }
 .escape-fragments li { text-align: center; }
@@ -69,14 +113,15 @@
 .escape-passport p { margin: 4px 0 0; }
 .escape-bonus-title { margin-top: 32px !important; }
 .escape-game dialog { max-width: min(560px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--cp-border-strong); background: var(--cp-surface); color: var(--cp-text); }
-.escape-game dialog::backdrop { background: #0f1e3280; }
+.escape-game dialog::backdrop { background: color-mix(in srgb, var(--cp-text) 50%, transparent); }
 .escape-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 800px) {
-  .escape-layout { grid-template-columns: minmax(0, 1fr); }
-  .escape-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .escape-map button { height: 100%; }
+  .escape-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
   .escape-route, .escape-checks, .escape-answer { padding: 12px; }
   .escape-fragments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .escape-console::after { animation: none; display: none; }
 }

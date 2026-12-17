@@ -7,8 +7,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/workshop.css?v=agent-trail">
-  <link rel="stylesheet" href="assets/home.css?v=escape-room">
-  <script src="assets/home.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v=signal1">
+  <script src="assets/home.js?v=signal1" defer></script>
 </head>
 <body class="workshop">
   <a class="mr-skip" href="#main">Skip to content</a>
@@ -34,23 +34,25 @@
         <div class="home-paths">
           <article class="home-path" id="basic" aria-labelledby="basic-title">
             <span class="home-num" aria-hidden="true">01</span>
-            <p class="mr-kicker">Group 1 · Getting started</p>
-            <h3 id="basic-title">Copilot Skills</h3>
-            <p>Use Copilot in Excel and PowerPoint with fictional practice files. Start with the basics or skip straight to an advanced exercise.</p>
-            <div class="home-cols">
-              <div class="home-col">
-                <p class="hm-cap">Start with the basics</p>
-                <a class="mr-button" href="trail.html?t=xls&amp;level=basic"><img src="assets/img/brands/excel.png" alt="" width="24" height="24"><span>Set up Excel</span><span class="home-prog" data-prog="xls"></span></a>
-                <a class="mr-button" href="trail.html?t=ppt&amp;level=basic"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>Set up PowerPoint</span><span class="home-prog" data-prog="ppt"></span></a>
+            <div class="home-path-body">
+              <p class="mr-kicker">Group 1 · Getting started</p>
+              <h3 id="basic-title">Copilot Skills</h3>
+              <p>Use Copilot in Excel and PowerPoint with fictional practice files. Start with the basics or skip straight to an advanced exercise.</p>
+              <div class="home-cols">
+                <div class="home-col">
+                  <p class="hm-cap">Start with the basics</p>
+                  <a class="mr-button" href="trail.html?t=ppt&amp;level=basic"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>Set up PowerPoint</span><span class="home-prog" data-prog="ppt"></span></a>
+                </div>
+                <div class="home-col">
+                  <p class="hm-cap">Skip to advanced</p>
+                  <a class="mr-button" href="trail.html?t=xls&amp;level=advanced&amp;s=5"><img src="assets/img/brands/excel.png" alt="" width="24" height="24"><span>Excel: Dashboard</span></a>
+                  <a class="mr-button" href="trail.html?t=ppt&amp;level=advanced&amp;s=3"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>PowerPoint: Layout and animation</span></a>
+                </div>
               </div>
-              <div class="home-col">
-                <p class="hm-cap">Skip to advanced</p>
-                <a class="mr-button" href="trail.html?t=xls&amp;level=advanced&amp;s=5"><img src="assets/img/brands/excel.png" alt="" width="24" height="24"><span>Excel: Dashboard</span></a>
-                <a class="mr-button" href="trail.html?t=ppt&amp;level=advanced&amp;s=3"><img src="assets/img/brands/powerpoint.png" alt="" width="24" height="24"><span>PowerPoint: Layout and animation</span></a>
-              </div>
+              <p class="home-sub">New to the advanced PowerPoint exercise? Grab the <a href="trail.html?t=ppt&amp;s=1&amp;level=advanced">practice deck and skills from step 1</a>.</p>
+              <p class="mr-meta">One room for the whole group · Room to be confirmed</p>
             </div>
-            <p class="home-sub">New to the advanced PowerPoint exercise? Grab the <a href="trail.html?t=ppt&amp;s=1&amp;level=advanced">practice deck and skills from step 1</a>.</p>
-            <p class="mr-meta">One room for the whole group · Room to be confirmed</p>
+            <a class="mr-button primary home-start" href="trail.html?t=xls&amp;level=basic"><span>Set up Excel</span><span class="home-prog" data-prog="xls"></span></a>
             <div class="home-facilitators">
               <p class="mr-meta">Facilitators</p>
               <ul class="home-people">
@@ -61,9 +63,21 @@
           </article>
           <article class="home-path" id="agents" aria-labelledby="agents-title">
             <span class="home-num" aria-hidden="true">02</span>
-            <p class="mr-kicker">Group 2 · Building agents</p>
-            <h3 id="agents-title">Agent Builder</h3>
-            <p>Try Microsoft's ready-made agents, then build four practice agents from Munich Re use cases. Seven short steps, with the first agent in full detail and the rest in a compact format.</p>
+            <div class="home-path-body">
+              <p class="mr-kicker">Group 2 · Building agents</p>
+              <h3 id="agents-title">Agent Builder</h3>
+              <p>Try Microsoft's ready-made agents, then build four practice agents from Munich Re use cases. Seven short steps, with the first agent in full detail and the rest in a compact format.</p>
+              <ul class="home-cases" aria-label="Agent exercises">
+                <li><a href="trail.html?t=agent&amp;level=basic&amp;s=1">Basic Agent: foundations</a></li>
+                <li><a href="trail.html?t=agent&amp;level=basic&amp;s=3">Executive Briefing Agent</a></li>
+                <li><a href="trail.html?t=agent&amp;level=basic&amp;s=4">Leadership Insights Agent</a></li>
+                <li><a href="trail.html?t=agent&amp;level=basic&amp;s=5">Interview Agent</a></li>
+                <li><a href="trail.html?t=agent&amp;level=basic&amp;s=6">People Development Agent</a></li>
+              </ul>
+              <div class="home-bar" hidden><span></span></div>
+              <p class="home-barlabel" hidden></p>
+            </div>
+            <a class="mr-button primary home-start" href="trail.html?t=agent&amp;level=basic">Start the agent session</a>
             <div class="home-facilitators">
               <p class="mr-meta">Facilitators</p>
               <ul class="home-people">
@@ -71,23 +85,16 @@
                 <li><a class="home-person" href="https://www.linkedin.com/in/lisa-bestle/" target="_blank" rel="noopener noreferrer"><img src="assets/img/facilitators/lisa-bestle.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span>Lisa Bestle<small class="home-org">Munich Re</small><span class="mr-sr"> on LinkedIn (opens in a new tab)</span></span></a></li>
               </ul>
             </div>
-            <ul class="home-cases" aria-label="Agent exercises">
-              <li><a href="trail.html?t=agent&amp;level=basic&amp;s=1">Basic Agent: foundations</a></li>
-              <li><a href="trail.html?t=agent&amp;level=basic&amp;s=3">Executive Briefing Agent</a></li>
-              <li><a href="trail.html?t=agent&amp;level=basic&amp;s=4">Leadership Insights Agent</a></li>
-              <li><a href="trail.html?t=agent&amp;level=basic&amp;s=5">Interview Agent</a></li>
-              <li><a href="trail.html?t=agent&amp;level=basic&amp;s=6">People Development Agent</a></li>
-            </ul>
-            <div class="home-bar" hidden><span></span></div>
-            <p class="home-barlabel" hidden></p>
-            <a class="mr-button primary" href="trail.html?t=agent&level=basic">Start the agent session</a>
           </article>
           <article class="home-path is-soon" id="studio" aria-labelledby="studio-title">
             <span class="home-num" aria-hidden="true">03</span>
-            <p class="home-badge">Coming soon</p>
-            <h3 id="studio-title">Cowork and Studio</h3>
-            <p>Session outline and exercises to come.</p>
-            <p>Planned exercise: <strong>Management Control Tower Agent</strong>.</p>
+            <div class="home-path-body">
+              <p class="mr-kicker">Group 3</p>
+              <h3 id="studio-title">Cowork and Studio</h3>
+              <p>Session outline and exercises to come.</p>
+              <p>Planned exercise: <strong>Management Control Tower Agent</strong>.</p>
+            </div>
+            <span class="home-start is-unavailable">Coming soon</span>
             <div class="home-facilitators">
               <p class="mr-meta">Facilitators</p>
               <ul class="home-people">
@@ -99,18 +106,19 @@
         </div>
       </div>
     </section>
-    <section class="mr-section home-escape" aria-labelledby="escape-title">
-      <div class="mr-wrap">
-        <div>
-          <p class="mr-kicker">Optional · Play afterwards, or come back days later</p>
-          <h2 id="escape-title">The Lost Launch: a Copilot escape room</h2>
-          <p>Six rooms. One lost demo pack. Use Chat, Excel, Pages, Notebooks, Create and PowerPoint to recover the evidence, build the handover and open the exit.</p>
-          <p class="mr-meta">Solo or a pair · No timer · Progress saved in this browser · Alternatives for unavailable features</p>
-        </div>
-        <a class="mr-button primary" href="escape.html">Play or resume the escape room →</a>
-      </div>
-    </section>
   </main>
-  <footer class="mr-footer"><div class="mr-wrap">Munich Re × Microsoft · Copilot Workshop</div></footer>
+  <footer class="mr-footer">
+    <div class="mr-wrap home-footer">
+      <span>Munich Re × Microsoft · Copilot Workshop</span>
+      <details class="home-signal">
+        <summary><span class="home-signal-light" aria-hidden="true"></span> Signal 06</summary>
+        <div class="home-transmission">
+          <strong>Recovered transmission</strong>
+          <p>The workshop is over. The launch vault is still locked.</p>
+          <a href="escape.html">Follow the signal <span aria-hidden="true">→</span><span class="mr-sr"> to The Lost Launch escape room</span></a>
+        </div>
+      </details>
+    </div>
+  </footer>
 </body>
 </html>
