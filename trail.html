@@ -27,8 +27,9 @@
 <script src="assets/facts-data.js"></script>
 <script src="assets/clips-data.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/app.js?v=agent-trail"></script>
+<script src="assets/app.js?v=control-tower-1"></script>
 <script src="assets/agent-data.js?v=interview-guidance"></script>
+<script src="assets/studio-data.js?v=control-tower-1"></script>
 <script src="assets/fx.js?v=agent-trail"></script>
 <script>
 (function () {
@@ -170,7 +171,7 @@
         <ol class="muted">${T.setup.map((x) => `<li>${x}</li>`).join('')}</ol>
         ${clipBox(clipsFor(0, null))}
         ${clickGuide(T.clickGuide)}
-        <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
+        <p class="small muted">${T.setupNote || (T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.')}</p></div></div>
       <div class="beat"><h3><b>3</b>The route</h3><div>
         <p class="muted">${T.route || 'Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task, such as cleaning an Excel register or styling a PowerPoint deck. In Microsoft 365 Copilot, a <a href="trail.html?t=agent&level=basic&s=1">plugin</a> can package skills, agents, or both.'}</p>
         <div class="path-line">${stops.map(({ id, title, step }) => {
@@ -179,7 +180,7 @@
           return `<a class="node ${T.hero === id ? 'showcase' : ''}" href="${url(id)}"><b>${regular ? `${id}. ` : ''}${esc(title)}</b><span>${detail}</span></a>`;
         }).join('')}</div>
         ${levelNote()}
-        <p class="small muted">${T.hero ? `Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.` : 'Start at Step 1 or go straight to the agent selection.'}</p></div></div>
+        <p class="small muted">${T.routeNote || (T.hero ? `Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.` : 'Start at Step 1 or go straight to the agent selection.')}</p></div></div>
       ${trouble()}
       <p class="small muted" style="margin-top:18px"><a href="print.html?t=${key}">Print view or PDF of this trail</a> · <a href="clicks.html#t-${key}">All click-throughs</a> · <a href="library.html#t-${key}">Prompt library</a> · <a href="anatomy.html?next=${key}">What is a skill? (3 min)</a></p>
       ${nav(['index.html', 'Start'], [url(1), 'Step 1: ' + T.steps[0].title])}`;

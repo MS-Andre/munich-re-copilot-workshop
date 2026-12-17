@@ -1,0 +1,19 @@
+Test Data 4 - Task Status Snapshot
+Fictitious test data for the hackathon use case "Management Control Tower Agent". Used in Challenge 4 (Track). It is an export of the Planner plan two weeks later, on Monday, 1 February 2027, 09:00, the morning of the next ILT. Teams that read their live Planner plan in Challenge 4 can use this file to compare results. Each task has an ID (S1 to S10).
+ID | Title | Owner | Due | Status | Progress note
+S1 | [T1] Cloud savings plan | Anna Berger | Fri 29 Jan 2027 | In progress (50%) | Draft ready, waiting for figures from two business units
+S2 | [T1] Inform development teams about environment freeze | Anna Berger | Mon 25 Jan 2027 | Completed (22 Jan) | Mail sent to all development leads
+S3 | [T2] Champion training plan wave 3 | Tobias Klein | Fri 12 Feb 2027 | In progress (30%) | Training dates reserved
+S4 | [T2] Wave 3 communication draft | Tobias Klein | Fri 26 Feb 2027 | Not started | Kick-off with Group Communications on 8 Feb
+S5 | [T3] Complete DORA register entries (P1) | Mehmet Yilmaz | Fri 29 Jan 2027 | Completed (28 Jan) | All three contracts entered
+S6 | [T3] Options for external register support | Mehmet Yilmaz | Mon 1 Feb 2027 | In progress (80%) | Cost estimate from one provider still open
+S7 | [T4] Impact analysis data platform go-live | Julia Hoffmann | Thu 28 Jan 2027 | Not started | No note
+S8 | [T5] Mainframe partner shortlist | Lukas Wagner | Fri 19 Feb 2027 | Not started | Partner list requested from Procurement
+S9 | [T6] Root cause analysis service desk backlog | Tobias Klein (deputy for Sophie Richter) | Fri 5 Feb 2027 | In progress (40%) | Reassigned by the leader on 19 Jan
+S10 | [T7] Send poll for ILT offsite dates | You | Mon 25 Jan 2027 | Not started | No note
+
+Agenda of today's ILT (Monday, 1 February 2027, 14:00)
+Decision: data platform go-live April or June (needs S7)
+Decision: external support for the DORA register (needs S6)
+Cloud savings plan (S1)
+Service desk backlog: first measures (S9)
