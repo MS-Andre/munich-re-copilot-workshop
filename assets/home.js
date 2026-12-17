@@ -34,8 +34,8 @@
     bar.hidden = false;
     label.textContent = `${agentDone} of ${AGENT_STEPS} steps done`;
     label.hidden = false;
-    const cta = agentCard.querySelector('.mr-button.primary');
-    cta.textContent = nextStep ? `Continue: step ${nextStep}` : 'Review the agent path';
+    const cta = agentCard.querySelector('.home-start');
+    cta.querySelector('span').textContent = nextStep ? `Continue: step ${nextStep}` : 'Review the agent path';
     cta.href = `trail.html?t=agent&level=basic${nextStep ? `&s=${nextStep}` : ''}`;
     links.push({ href: cta.href, text: `Agent Builder · ${label.textContent}`, cta: nextStep ? 'Continue' : 'Review', name: 'Agent Builder', keys: AGENT_KEYS, onReset: () => pruneTrail(['agent-']) });
   }
