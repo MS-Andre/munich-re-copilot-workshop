@@ -108,18 +108,29 @@ function setup() {
 
   function renderMap() {
     const count = solvedCount();
+    const exitReady = count === ROOMS.length;
+    const current = state.rooms[count];
+    const started = Boolean(count || current?.checks.some(Boolean)
+      || current?.hints || current?.revealed || current?.mode === 'alternative');
     $('#game-progress').value = count;
-    $('#progress-text').textContent = `${count} of ${ROOMS.length} rooms cleared`;
+    $('#progress-text').textContent = `${count} of ${ROOMS.length} fragments recovered`;
+    $('#signal-state').textContent = state.escaped ? 'Vault open' : exitReady ? 'Signal complete' : count ? 'Receiving' : 'Listening';
+    const cta = $('#signal-cta');
+    cta.textContent = state.escaped ? 'View learning passport' : exitReady ? 'Open the vault'
+      : `${started ? 'Resume' : 'Enter'} room ${String(count + 1).padStart(2, '0')}`;
     $('#room-map').innerHTML = ROOMS.map((room, index) => {
       const saved = state.rooms[index];
-      return `<li><button type="button" data-room="${index}" ${canOpenRoom(state, index) ? '' : 'disabled'}
-        ${state.active === index ? 'aria-current="step"' : ''}>
-        <span class="escape-room-number">${saved.solved ? '✓' : String(index + 1).padStart(2, '0')}</span>
-        <span>${esc(room.app)}<small>${saved.solved ? `Cleared · ${room.fragment}` : canOpenRoom(state, index) ? 'Available' : 'Locked'}</small></span>
+      const available = canOpenRoom(state, index);
+      return `<li><button type="button" data-room="${index}" ${available ? '' : 'disabled'}
+        class="${saved.solved ? 'is-recovered' : ''}" ${state.active === index ? 'aria-current="step"' : ''}>
+        <span class="escape-signal-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <span class="escape-signal-fragment" aria-hidden="true">${saved.solved ? room.fragment : '·'}</span>
+        <span class="escape-signal-app">${esc(room.app)}</span>
+        <small>${saved.solved ? `Recovered <span class="escape-sr">fragment ${room.fragment}</span>` : available ? 'Available' : 'Locked'}</small>
       </button></li>`;
-    }).join('') + `<li><button type="button" data-room="${ROOMS.length}" ${count === ROOMS.length ? '' : 'disabled'}
-      ${state.active === ROOMS.length ? 'aria-current="step"' : ''}><span class="escape-room-number">→</span>
-      <span>The exit<small>${state.escaped ? 'Escaped' : count === ROOMS.length ? 'Ready to open' : 'Recover six fragments'}</small></span></button></li>`;
+    }).join('') + `<li class="escape-signal-exit"><button type="button" data-room="${ROOMS.length}" ${exitReady ? '' : 'disabled'}
+      ${state.active === ROOMS.length ? 'aria-current="step"' : ''}>The vault
+      <small>${state.escaped ? 'Open' : exitReady ? 'Ready to open' : 'Recover six fragments'}</small></button></li>`;
   }
 
   function renderRoom() {
@@ -224,6 +235,7 @@ function setup() {
     const button = event.target.closest('[data-room]');
     if (button) enter(Number(button.dataset.room));
   });
+  $('#signal-cta').addEventListener('click', () => enter(solvedCount()));
   panel.addEventListener('input', event => {
     if (event.target.name === 'answer') drafts[state.active] = event.target.value;
   });
@@ -316,6 +328,7 @@ function setup() {
     announce('A fresh escape game is ready. Your main workshop progress was not changed.');
   });
   render();
+  for (const selector of ['#signal-console', '#signal-cta', '#mission', '.escape-tools']) $(selector).hidden = false;
 }
 
 if (typeof document !== 'undefined') setup();

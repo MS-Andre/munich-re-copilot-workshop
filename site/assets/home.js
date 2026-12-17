@@ -24,9 +24,9 @@
   const doneKeys = Object.keys(basic && typeof basic.done === 'object' && basic.done ? basic.done : {});
   const agentDoneKeys = doneKeys.filter((key) => key.startsWith('agent-'));
   const agentDone = agentDoneKeys.length;
-  const nextStep = Array.from({ length: AGENT_STEPS }, (_, i) => i + 1).find((n) => !basic.done[`agent-${n}`]);
   const agentCard = document.querySelector('#agents');
   if (agentDone && agentCard) {
+    const nextStep = Array.from({ length: AGENT_STEPS }, (_, i) => i + 1).find((n) => !basic.done[`agent-${n}`]);
     agentCard.classList.add('is-active');
     const bar = agentCard.querySelector('.home-bar');
     const label = agentCard.querySelector('.home-barlabel');
