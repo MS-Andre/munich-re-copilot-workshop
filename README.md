@@ -16,7 +16,7 @@ The shared light palette takes its cues from [Munich Re's homepage](https://www.
 
 The start page uses local, cropped 192 × 192 WebP portraits from `site/assets/img/facilitators/`, linked to each facilitator's LinkedIn profile, with their organisation shown below their name. The uploaded originals remain in `site/assets/img/`; LinkedIn is not contacted to load the images.
 
-Agent Builder has six steps with quick checks, a progress bar and Done and Skip controls. Progress stays in the current browser. Any one customer case completes the use-case step, and all four unlock the optional challenge.
+Agent Builder has two introductory steps and four practice cases you can do in any order. The first case you open starts in Guided mode; the others start in Compact mode. The in-trail agent selection shows which cases you completed and links to the optional two-agent exercise. Progress stays in the current browser.
 
 The Executive Briefing and People Development instructions use the current runtime date. Their dated practice files and answer keys use an explicit fictional test context, pasted before each test in a fresh Preview chat. All four cases include an after-hackathon guide for replacing test sources and updating instructions and skills together; the existing HR and data protection guardrails still apply.
 

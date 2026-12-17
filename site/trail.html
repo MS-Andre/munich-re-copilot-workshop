@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trail · Munich Re Copilot Workshop</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=agent-trail2">
+<link rel="stylesheet" href="assets/app.css?v=agent-choice">
 <link rel="stylesheet" href="assets/fx.css?v=agent-trail">
 </head>
 <body>
@@ -45,9 +45,19 @@
     st.level = level;
   });
   const sParam = ADV.param('s');
-  const s = sParam === 'quests' || sParam === 'share' ? sParam : Math.max(0, Math.min(T.steps.length, parseInt(sParam || '0', 10) || 0));
+  const isAgent = key === 'agent';
+  const s = sParam === 'quests' || sParam === 'share' || (isAgent && sParam === 'agents')
+    ? sParam : Math.max(0, Math.min(T.steps.length, parseInt(sParam || '0', 10) || 0));
   const url = (x) => `trail.html?t=${key}&level=${level}&s=${x}`;
   const isDone = (i) => !!ADV.state.done[`${key}-${i}`];
+  const numberedStops = T.steps.map((step, i) => ({ id: i + 1, title: step.title, step }));
+  const agentCases = isAgent ? numberedStops.filter(({ step }) => step.toggle?.id) : [];
+  const isAgentCase = (n) => agentCases.some(({ id }) => id === n);
+  const chooser = { id: 'agents', title: 'Choose an agent' };
+  const stops = numberedStops.flatMap((stop) => !isAgentCase(stop.id) ? [stop] : stop === agentCases[0] ? [chooser] : []);
+  const stopDone = (id) => id === chooser.id ? agentCases.every((stop) => isDone(stop.id)) : isDone(id);
+  const activeStop = isAgentCase(s) ? chooser.id : s;
+  const caseChoice = [url(chooser.id), chooser.title];
   document.title = `${T.name} · Munich Re Copilot Workshop`;
 
   // ---------- progress rail ----------
@@ -55,16 +65,15 @@
   $('#rail-app').textContent = T.app;
   $('#rail-level').textContent = ADV.levels[level];
   const rail = () => {
-    const items = [['0', 'Base camp', null]].concat(T.steps.map((st, i) => [String(i + 1), st.title, i + 1]), [['quests', 'Side quests', 'q'], ['share', 'Share-out', 'share']]);
+    const items = [{ id: 0, title: 'Base camp' }, ...stops, { id: 'quests', title: 'Side quests' }, { id: 'share', title: 'Share-out' }];
     const list = $('#rail');
-    list.innerHTML = items.map(([id, label, n]) => {
-      const done = n === 'q' ? T.sideQuests.some((q) => ADV.state.quests[q.id]) : n === 'share' ? !!ADV.state.seen[`${key}-share`] : n ? isDone(n) : false;
-      const opt = false;
-      const cur = String(s) === id;
-      const icon = done ? '✓' : n === 'q' ? '★' : n === 'share' ? '🎤' : n || '⌂';
-      return `<li class="${done ? 'done' : ''} ${opt ? 'opt' : ''}"><a href="${url(id)}" ${cur ? 'aria-current="step"' : ''}><span class="dot" aria-hidden="true">${icon}</span><span>${esc(label)}</span>${done ? '<span class="sr-only">(done)</span>' : ''}</a></li>`;
+    list.innerHTML = items.map(({ id, title }) => {
+      const done = id === 'quests' ? T.sideQuests.some((q) => ADV.state.quests[q.id]) : id === 'share' ? !!ADV.state.seen[`${key}-share`] : id !== 0 && stopDone(id);
+      const cur = activeStop === id ? `aria-current="${s === id ? 'step' : 'location'}"` : '';
+      const icon = done ? '✓' : id === 'quests' ? '★' : id === 'share' ? '🎤' : id === chooser.id ? '◇' : isAgent && id === T.steps.length ? '✦' : id || '⌂';
+      return `<li class="${done ? 'done' : ''}"><a href="${url(id)}" ${cur}><span class="dot" aria-hidden="true">${icon}</span><span>${esc(title)}</span>${done ? '<span class="sr-only">(done)</span>' : ''}</a></li>`;
     }).join('');
-    const current = list.querySelector('[aria-current="step"]');
+    const current = list.querySelector('[aria-current]');
     if (current) {
       const step = current.getBoundingClientRect();
       const viewport = list.getBoundingClientRect();
@@ -119,18 +128,20 @@
       <p class="small" style="margin-top:12px"><b>Check:</b> find the skill under Custom skills, select Refresh after an upload, and choose it explicitly from the picker. A chat answer about available skills is not enough to prove it loaded.</p></div>`;
   };
   // Progress bar: one dot per step, joined by a line that turns red as steps are done. Replaces the old altitude chart.
-  const trailBar = (n) => {
+  const trailBar = () => {
     const info = ADV.fx.altitude(key);
-    const dots = T.steps.map((x, i) => {
-      const k = i + 1, d = isDone(k), on = k === n, hero = T.hero === k;
-      return `<li class="${d ? 'done' : ''} ${on ? 'on' : ''} ${hero ? 'showcase' : ''}"><a href="${url(k)}" ${on ? 'aria-current="step"' : ''} title="Step ${k}: ${esc(x.title)}${hero ? ' (showcase)' : ''}${d ? ' (done)' : ''}"><span aria-hidden="true">${d ? '✓' : k}</span><span class="sr-only">Step ${k}: ${esc(x.title)}${d ? ', done' : ''}</span></a></li>`;
+    const dots = stops.map(({ id, title }) => {
+      const d = stopDone(id), on = id === activeStop, hero = T.hero === id;
+      const icon = id === chooser.id ? '◇' : isAgent && id === T.steps.length ? '✦' : id;
+      const label = icon === id ? `Step ${id}: ${title}` : title;
+      return `<li class="${d ? 'done' : ''} ${on ? 'on' : ''} ${hero ? 'showcase' : ''}"><a href="${url(id)}" ${on ? `aria-current="${s === id ? 'step' : 'location'}"` : ''} title="${esc(label)}${hero ? ' (showcase)' : ''}${d ? ' (done)' : ''}"><span aria-hidden="true">${d ? '✓' : icon}</span><span class="sr-only">${esc(label)}${d ? ', done' : ''}</span></a></li>`;
     }).join('');
     return `<nav class="trailbar" aria-label="Your progress on this trail"><ol>
-        <li class="done tb-base ${n === 0 ? 'on' : ''}"><a href="${url(0)}" title="Base camp" ${n === 0 ? 'aria-current="step"' : ''}><span aria-hidden="true">⌂</span><span class="sr-only">Base camp</span></a></li>${dots}
+        <li class="done tb-base ${s === 0 ? 'on' : ''}"><a href="${url(0)}" title="Base camp" ${s === 0 ? 'aria-current="step"' : ''}><span aria-hidden="true">⌂</span><span class="sr-only">Base camp</span></a></li>${dots}
         <li class="tb-quest"><a href="${url('quests')}" title="Side quests"><span aria-hidden="true">★</span><span class="sr-only">Side quests</span></a></li></ol>
       <p class="tb-read" aria-live="polite"><span aria-hidden="true">⛰️</span> <b>${info.alt.toLocaleString('en-GB')} m</b> · ${info.core} of ${info.total} done</p></nav>`;
   };
-  const refreshBar = () => { const b = document.querySelector('.trailbar'); if (b) b.outerHTML = trailBar(typeof s === 'number' ? s : -1); };
+  const refreshBar = () => { const b = document.querySelector('.trailbar'); if (b) b.outerHTML = trailBar(); };
   const levelNote = () => {
     if (!T.levels) return '';
     const rows = Object.entries(T.levels).map(([k, v]) => `<li class="${level === k ? 'mine' : ''}"><b>${ADV.levels[k]}</b>${level === k ? ' <span class="pill red">you</span>' : ''}: ${v}</li>`).join('');
@@ -141,7 +152,7 @@
   const baseCamp = () => {
     return `<header class="step-head bc-head"><div><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Group ${T.group || 1} · ${T.app}</span><span class="pill">${esc(T.useCase)}</span></div>
       <h1 class="display">${T.name}</h1><p class="lede">${T.mission}</p></div><div data-fx="duo"></div></header>
-      ${trailBar(0)}
+      ${trailBar()}
       <div class="beat"><h3><b>1</b>Before you start</h3><div>
         <div class="basics">${ADV.basicsFor(key).map(([ic, h, t]) => `<div class="basic"><span aria-hidden="true">${ic}</span><div><b>${h}</b><p>${t}</p></div></div>`).join('')}</div>
         <p class="row" style="margin-top:18px"><a class="btn red" href="${T.web[1]}" target="_blank" rel="noopener">Open ${T.web[0]} ↗</a></p></div></div>
@@ -154,9 +165,13 @@
         <p class="small muted">${T.workbook ? 'Prepared <b>_Ready</b> sheets in the same workbook let you skip ahead without the earlier results.' : T.startFile ? 'You can skip ahead at any time: every step works in this one deck.' : 'You can skip ahead at any time: every step works with the files in the kit.'}</p></div></div>
       <div class="beat"><h3><b>3</b>The route</h3><div>
         <p class="muted">${T.route || 'Prompts first, skills later. A <b>skill</b> gives Copilot reusable instructions for a task, such as cleaning an Excel register or styling a PowerPoint deck. In Microsoft 365 Copilot, a <a href="trail.html?t=agent&level=basic&s=1">plugin</a> can package skills, agents, or both.'}</p>
-        <div class="path-line">${T.steps.map((x, i) => `<a class="node ${T.hero === i + 1 ? 'showcase' : ''}" href="${url(i + 1)}"><b>${i + 1}. ${x.title}</b><span>${x.time} min · ${ADV.taskCount(x)} task${ADV.taskCount(x) > 1 ? 's' : ''}${T.hero === i + 1 ? ' · ⭐ showcase' : ''}</span></a>`).join('')}</div>
+        <div class="path-line">${stops.map(({ id, title, step }) => {
+          const regular = step && (!isAgent || id !== T.steps.length);
+          const detail = regular ? `${step.time} min · ${ADV.taskCount(step)} task${ADV.taskCount(step) > 1 ? 's' : ''}${T.hero === id ? ' · ⭐ showcase' : ''}` : step ? 'Optional exercise' : `${agentCases.length} cases · any order`;
+          return `<a class="node ${T.hero === id ? 'showcase' : ''}" href="${url(id)}"><b>${regular ? `${id}. ` : ''}${esc(title)}</b><span>${detail}</span></a>`;
+        }).join('')}</div>
         ${levelNote()}
-        <p class="small muted">${T.hero ? `Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.` : 'Start at Step 1, or jump straight to any of the four agents.'}</p></div></div>
+        <p class="small muted">${T.hero ? `Everyone works in the same room. Start at Step 1 or jump to the showcase in Step ${T.hero} once the files and any required skills are ready.` : 'Start at Step 1 or go straight to the agent selection.'}</p></div></div>
       ${trouble()}
       <p class="small muted" style="margin-top:18px"><a href="print.html?t=${key}">Print view or PDF of this trail</a> · <a href="clicks.html#t-${key}">All click-throughs</a> · <a href="library.html#t-${key}">Prompt library</a> · <a href="anatomy.html?next=${key}">What is a skill? (3 min)</a></p>
       ${nav(['index.html', 'Start'], [url(1), 'Step 1: ' + T.steps[0].title])}`;
@@ -209,6 +224,8 @@
   const stepPage = (n) => {
 
     const st = T.steps[n - 1];
+    const practiceCase = isAgentCase(n);
+    const lastAgentStep = isAgent && n === T.steps.length;
     const letters = 'ABCDEFGH';
     const files = st.files || [];
     const wb = T.workbook;
@@ -238,11 +255,14 @@
     const tasks = st.tasks.map((x, i) => `<section class="task ${x.level === 'advanced' ? 'adv' : ''} ${x.extra ? 'extra' : ''}" id="task-${i + 1}" ${x.path ? `data-path="${x.path}"` : ''}><h2 class="task-h"><span class="t-letter">${letterOf(i)}</span>${esc(x.title)}${x.level === 'advanced' ? ' <span class="pill">Advanced</span>' : ''}${x.extra ? ' <span class="pill extra">If you have time</span>' : ''}${x.switchTo ? ` <span class="pill red">↗ ${esc(x.switchTo.pill)}</span>` : ''}</h2>${clipBox(clipsFor(n, 'ABCDEFGH'[i]))}${taskBits(x)}</section>`).join('');
     const must = st.tasks.map((x, i) => (x.level === 'advanced' || x.extra || (st.toggle && x.path && x.path !== active) ? null : letterOf(i))).filter(Boolean);
     const roomChip = `<span class="pill room">Group ${T.group || 1}</span>`;
-    const nextHref = n < T.steps.length ? url(n + 1) : url('quests');
-    const nextLabel = n < T.steps.length ? `Step ${n + 1}: ${T.steps[n].title}` : 'Side quests';
-    return `<header class="step-head"><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">Step ${n} of ${T.steps.length}</span><span class="pill">${st.time} min</span>${must.length && must.length < ADV.taskCount(st) ? `<span class="pill must">Must-do: ${must.join(' + ')}</span>` : `<span class="pill">${ADV.taskCount(st)} task${ADV.taskCount(st) > 1 ? 's' : ''}</span>`}${T.hero === n ? '<span class="pill red">⭐ Showcase step</span>' : ''}${roomChip}</div>
-        <h1 class="display">${st.title}</h1><p class="lede">${st.goal}</p></header>
-      ${trailBar(n)}
+    const [nextHref, nextLabel] = practiceCase ? [caseChoice[0], 'Choose another agent']
+      : isAgentCase(n + 1) ? caseChoice
+      : n < T.steps.length ? [url(n + 1), `Step ${n + 1}: ${T.steps[n].title}`] : [url('quests'), 'Side quests'];
+    const [prevHref, prevLabel] = lastAgentStep ? caseChoice : [url(n - 1), n === 1 ? 'Base camp' : `Step ${n - 1}`];
+    const phase = practiceCase ? 'Agent case' : lastAgentStep ? 'Optional exercise' : isAgent ? `Step ${n}` : `Step ${n} of ${T.steps.length}`;
+    return `<header class="step-head"><div class="meta"><span class="pill app-pill"><img src="${T.logo}" alt="">${phase}</span><span class="pill">${st.time} min</span>${must.length && must.length < ADV.taskCount(st) ? `<span class="pill must">Must-do: ${must.join(' + ')}</span>` : `<span class="pill">${ADV.taskCount(st)} task${ADV.taskCount(st) > 1 ? 's' : ''}</span>`}${T.hero === n ? '<span class="pill red">⭐ Showcase step</span>' : ''}${roomChip}</div>
+        <h1 class="display">${st.title}</h1><p class="lede">${st.goal}</p>${isAgent ? `<a class="btn ghost" href="${caseChoice[0]}">${practiceCase ? 'Switch agent' : chooser.title}</a>` : ''}</header>
+      ${trailBar()}
       ${openBits ? `<div class="beat"><h3><b>①</b>Open</h3><div>${openBits}</div></div>` : ''}
       <div class="beat"><h3><b>${openBits ? '②' : '①'}</b>Ask Copilot</h3><div>
         <div class="tasks-wrap" ${st.toggle ? `data-active="${active}"${st.toggle.id ? ` data-toggle-id="${st.toggle.id}"` : ''}` : ''}>${toggleBox}
@@ -261,9 +281,26 @@
         <p class="muted">Tick what you see. When everything is ticked, the step counts as done.</p><ul class="checks tickable">${st.check.map((c, i) => `<li><label><input type="checkbox" data-check="${key}-${n}-${i}" ${ADV.state.checks && ADV.state.checks[`${key}-${n}-${i}`] ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul>
         <div class="done-row" style="margin-top:22px"><a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a>
         <button class="linkish done-btn ${isDone(n) ? 'is-done' : ''}" type="button" aria-pressed="${isDone(n)}">${isDone(n) ? 'Undo done' : 'Mark as done and stay here'}</button></div>
-        <p class="small muted" style="margin-top:8px">Not finished? <a href="${nextHref}">Skip ahead without marking it done</a>.</p></div></div>
+        <p class="small muted" style="margin-top:8px">Not finished? <a href="${nextHref}">${nextHref === caseChoice[0] ? 'Go to the agent selection without marking this done' : 'Skip ahead without marking it done'}</a>.</p></div></div>
       ${trouble()}
-      <div class="next-nav"><a class="btn ghost" href="${n === 1 ? url(0) : url(n - 1)}">← ${n === 1 ? 'Base camp' : `Step ${n - 1}`}</a><a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a></div>`;
+      <div class="next-nav">${practiceCase ? '<span></span>' : `<a class="btn ghost" href="${prevHref}">← ${esc(prevLabel)}</a>`}<a class="btn red done-next" href="${nextHref}" data-done-next="${n}">${isDone(n) ? '✓ Done' : 'Done'} · ${esc(nextLabel)} →</a></div>`;
+  };
+
+  const chooseAgent = () => {
+    const completed = agentCases.filter(({ id }) => isDone(id)).length;
+    return `<header class="step-head agent-choice-head"><p class="eyebrow">Group ${T.group} · Agent Builder</p>
+        <h1 class="display">${chooser.title}</h1>
+        <p class="lede">Pick any of the four cases. Your first opens with click-by-click instructions. The others open in Compact mode, and you can switch modes anytime.</p></header>
+      ${trailBar()}
+      <p class="small muted">${completed} of ${agentCases.length} agents completed</p>
+      <div class="grid agent-choices">${agentCases.map(({ id, title, step }) => `<article class="card case">
+        <p class="small muted">${step.time} min${isDone(id) ? ' · Completed' : ''}</p>
+        <h2>${esc(title)}</h2><p>${esc(step.goal)}</p>
+        <div class="row"><a class="btn ${isDone(id) ? 'ghost' : 'red'}" href="${url(id)}" aria-label="${isDone(id) ? 'Review' : 'Open'} ${esc(title)}">${isDone(id) ? 'Review case' : 'Open case'} →</a></div></article>`).join('')}</div>
+      <section class="card agent-extra"><h2>One chat, two agents</h2>
+        <p>Optional: once you’ve built Executive Briefing and Leadership Insights, try using both in the same Copilot chat.</p>
+        <a class="btn ghost" href="${url(T.steps.length)}">Open the optional exercise →</a></section>
+      ${nav([url(agentCases[0].id - 1), 'Try Microsoft agents'], [url('quests'), 'Side quests'])}`;
   };
 
   const byoCard = (q) => {
@@ -303,7 +340,7 @@
         <p class="muted">${ADV.bonus.advanced} ${ADV.bonus.text}</p>
         <ol class="use-steps">${ADV.bonus.steps.map((x) => `<li>${x}</li>`).join('')}</ol>
         ${ADV.bonus.prompts.map((x) => ADV.promptBox(x)).join('')}</article>`}</div>
-      ${nav([url(T.steps.length), `Step ${T.steps.length}`], [url('share'), 'Prepare your share-out'])}`;
+      ${nav(isAgent ? caseChoice : [url(T.steps.length), `Step ${T.steps.length}`], [url('share'), 'Prepare your share-out'])}`;
 
   const share = () => {
     const S = ADV.shareOut;
@@ -317,7 +354,7 @@
       ${nav([url('quests'), 'Side quests'], ['finale.html', 'Finale'])}`;
   };
 
-  $('#page').innerHTML = s === 'quests' ? quests() : s === 'share' ? share() : s === 0 ? baseCamp() : stepPage(s);
+  $('#page').innerHTML = s === 'quests' ? quests() : s === 'share' ? share() : s === chooser.id ? chooseAgent() : s === 0 ? baseCamp() : stepPage(s);
   if (s === 'share') ADV.update((st) => { st.seen[`${key}-share`] = true; });
 
   // ---------- behaviour ----------
@@ -406,9 +443,9 @@
     return on ? ADV.collectSkills(ADV.stepSkills(T.steps[n - 1]), { quiet: true }) : '';
   };
   const celebrate = (n, gear) => {
-    const all = T.steps.every((x, i) => ADV.state.done[`${key}-${i + 1}`]);
+    const all = numberedStops.every(({ id }) => isDone(id));
     if (all && !ADV.state.seen[`${key}-complete`]) { ADV.update((st) => { st.seen[`${key}-complete`] = true; }); ADV.confetti(); fx.highFive(key, 'Summit! Time to prepare your share-out.', gear); }
-    else fx.highFive(key, `High five! Step ${n} done.`, gear);
+    else fx.highFive(key, `High five! ${isAgentCase(n) ? T.steps[n - 1].title : `Step ${n}`} done.`, gear);
   };
   const syncDoneUi = () => {
     const d = isDone(s);
@@ -430,14 +467,14 @@
     const c = e.target.closest('[data-check]'); if (!c || !stepObj) return;
     ADV.update((st) => { st.checks = Object.assign({}, st.checks, { [c.dataset.check]: c.checked }); });
     const boxes = [...document.querySelectorAll('[data-check]')];
-    if (boxes.every((x) => x.checked) && !isDone(s)) { const gear = markDone(s, true); syncDoneUi(); const dot = document.querySelectorAll('#rail .dot')[s]; if (dot) dot.classList.add('stamp'); celebrate(s, gear); }
+    if (boxes.every((x) => x.checked) && !isDone(s)) { const gear = markDone(s, true); syncDoneUi(); $('#rail [aria-current] .dot')?.classList.add('stamp'); celebrate(s, gear); }
   });
   const doneBtn = $('.done-btn:not([data-quest])');
   if (doneBtn && stepObj) doneBtn.addEventListener('click', () => {
     const now = !isDone(s);
     const gear = markDone(s, now);
     syncDoneUi();
-    if (now) { const dot = document.querySelectorAll('#rail .dot')[s]; if (dot) dot.classList.add('stamp'); celebrate(s, gear); }
+    if (now) { $('#rail [aria-current] .dot')?.classList.add('stamp'); celebrate(s, gear); }
     else ADV.toast('Marked as not done.');
   });
   // Long rails scroll: keep the current step in view.
