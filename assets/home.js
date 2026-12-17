@@ -27,6 +27,7 @@
   const agentCard = document.querySelector('#agents');
   if (agentDone && agentCard) {
     const nextStep = Array.from({ length: AGENT_STEPS }, (_, i) => i + 1).find((n) => !basic.done[`agent-${n}`]);
+    const chooseCase = basic.firstCase || !nextStep || nextStep >= 3;
     agentCard.classList.add('is-active');
     const bar = agentCard.querySelector('.home-bar');
     const label = agentCard.querySelector('.home-barlabel');
@@ -35,8 +36,8 @@
     label.textContent = `${agentDone} of ${AGENT_STEPS} steps done`;
     label.hidden = false;
     const cta = agentCard.querySelector('.home-start');
-    cta.querySelector('span').textContent = nextStep ? `Continue: step ${nextStep}` : 'Review the agent path';
-    cta.href = `trail.html?t=agent&level=basic${nextStep ? `&s=${nextStep}` : ''}`;
+    cta.querySelector('span').textContent = !nextStep ? 'Review the agent path' : chooseCase ? 'Continue: choose an agent' : `Continue: step ${nextStep}`;
+    cta.href = `trail.html?t=agent&level=basic&s=${chooseCase ? 'agents' : nextStep}`;
     links.push({ href: cta.href, text: `Agent Builder · ${label.textContent}`, cta: nextStep ? 'Continue' : 'Review', name: 'Agent Builder', keys: AGENT_KEYS, onReset: () => pruneTrail(['agent-']) });
   }
 

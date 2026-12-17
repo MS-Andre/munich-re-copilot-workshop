@@ -198,9 +198,9 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
   .rail-layout ol { padding-block-start: 5px; }
 }
 .rail li { flex: 0 0 auto; }
-.rail a { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; padding: 6px 8px; border-radius: 10px; white-space: nowrap; }
+.rail a { position: relative; display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; padding: 6px 8px; border-radius: 10px; white-space: nowrap; }
 .rail a:hover { background: rgba(0, 0, 0, .04); color: var(--text); }
-.rail a[aria-current="step"] { background: var(--cp-accent-soft); color: var(--cp-link); box-shadow: 0 0 0 1px var(--line); }
+.rail a[aria-current] { background: var(--cp-accent-soft); color: var(--cp-link); box-shadow: 0 0 0 1px var(--line); }
 .rail .dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--faint); display: grid; place-items: center; font-size: 11px; flex: none; transition: all .4s var(--ease); }
 .rail .opt .dot { border-style: dashed; }
 .rail .done .dot { background: var(--red-deep); border-color: var(--red-deep); color: #fff; }
@@ -216,6 +216,12 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
 .step-head .display { font-size: clamp(2.25rem, 6vw, 4.5rem); letter-spacing: -.035em; font-weight: 600; }
 .step-head .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .step-head .lede { margin-bottom: 18px; }
+.agent-choice-head { padding: clamp(20px, 3vw, 36px); }
+.agent-choice-head .lede { max-width: 64ch; margin-bottom: 0; }
+.agent-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 24px; }
+.agent-choices h2 { margin: 0 0 6px; font-size: 19px; }
+.agent-extra { margin-bottom: 30px; }
+@media (max-width: 640px) { .agent-choices { grid-template-columns: 1fr; } }
 .beat { padding: 28px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 180px 1fr; gap: 28px; }
 .beat > div { min-width: 0; }
 .beat > h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); margin-top: 6px; }
