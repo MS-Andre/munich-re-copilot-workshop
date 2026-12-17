@@ -23,9 +23,9 @@ ADV.config = {
 ADV.label = 'Illustrative figures for training purposes, not Munich Re results';
 
 ADV.rooms = [
-  { group: 1, room: 'To be confirmed', path: 'Copilot Skills: Excel and PowerPoint' },
-  { group: 2, room: 'To be confirmed', path: 'Agent Builder' },
-  { group: 3, room: 'To be confirmed', path: 'Cowork and Studio' },
+  { group: 1, room: 'Großer Saal (planned)', path: 'Copilot Skills: Excel and PowerPoint' },
+  { group: 2, room: 'Thalhausen (planned)', path: 'Agent Builder' },
+  { group: 3, room: 'Turm (planned)', path: 'Cowork and Studio' },
 ];
 ADV.levels = { basic: 'Basic', advanced: 'Advanced' };
 

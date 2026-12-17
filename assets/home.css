@@ -5,6 +5,17 @@
 .home-hero .mr-lede { margin-bottom: 0; }
 .home-hero .mr-wrap { z-index: 1; }
 
+.home-agenda { margin-top: 24px; border: 1px solid var(--cp-border); background: var(--cp-surface); }
+.home-agenda summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 14px 18px; cursor: pointer; }
+.home-agenda summary span { color: var(--cp-text-muted); }
+.home-agenda summary strong::after { content: ' +'; }
+.home-agenda[open] summary strong::after { content: ' −'; }
+.home-agenda-body { padding: 0 18px 18px; }
+.home-agenda-body ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; list-style: none; padding: 0; margin: 14px 0; }
+.home-agenda-body li { display: flex; gap: 10px; padding: 10px; background: var(--cp-surface-soft); }
+.home-agenda-body time { flex: none; font-weight: 700; }
+.home-agenda-body p { margin: 0; }
+
 .home-resume {
   margin: 26px 0 0; padding: clamp(18px, 2.5vw, 28px);
   background: var(--cp-surface); border: 1px solid var(--cp-border); border-inline-start: 4px solid var(--cp-success);
